@@ -17,7 +17,7 @@
     "F.3",
     "F.4"
   ],
-  "next_action": "Full development runs (assoc, scenario, sens, loo, devcv) running in background; then single release run for release_test + glass",
+  "next_action": "Finish dev runs (assoc/scenario/loo/devcv running; class-specific + GDP sens queued), collect_results; then ONE release run: run_all.py --mode full --only release_test glass --release --reason \"pre-registered release run 1\"",
   "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
   "topic": "Coherence of EU 2030 antimicrobial consumption and resistance targets: lagged asymmetric country-panel models of consumption -> resistant BSI incidence (MRSA, 3GC-R E. coli, CR K. pneumoniae), validated out-of-sample, with target scenarios",
@@ -39,5 +39,5 @@
   "session_seq": 1,
   "working_branch": "claude/amazing-albattani-bepjw7",
   "last_commit": null,
-  "updated_utc": "2026-12-01T17:44:05Z"
+  "updated_utc": "2026-12-01T22:14:39Z"
 }

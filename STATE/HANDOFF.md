@@ -16,10 +16,16 @@ Health (Infectious Diseases: Epidemiology and Prevention). Pre-registration: exp
 - F.2 pre-registration v1 (+3 deviations logged before any analysis).
 - G.1 code: src/amrtargets, run_all.py (quick ≈2 min on CPU), 9 unit tests, CI, get_data.py.
 
+## Interim development findings (2010–2019; not test data)
+- Total J01 vs resistant proportion, within country (two-way FE): MRSA β_cum ≈ −1.97 (negative; null once
+  country-specific trends are added), 3GCREC ≈ −0.6 to −1.0 (negative), CRKP ≈ +3 (wide CI). Placebo leads null.
+- Implication: H1's positive association is NOT supported for MRSA/3GCREC at total-consumption level; class-specific
+  exposures (pre-registered) are being run to interpret this. Report honestly; no reframing to hide the null.
+
 ## Running
-- Subagent extracting ESAC-Net consumption tables from ECDC annual report PDFs into data/derived/
-  (esac_consumption_long.csv, esac_consumption_panel.csv, ESAC_EXTRACTION_REPORT.md). If a new session finds
-  these files missing, re-run the extraction (scripts/esac/) — the ECDC Power BI dashboard must not be scraped.
+- Background dev runs (results/logs/dev_*.log). If the worker restarts, relaunch with the same commands
+  (run_all.py skips runs that have DONE): assoc loo scenario | sens | devcv (two pair groups).
+- Subagent collecting real public peer-review reports (REVIEW/real_reviewer_patterns.md).
 
 ## Next three actions
 1. Review ESAC extraction (spot-check values vs PDFs), write data/DATASETS.md and data/LEAKAGE_AUDIT.md,
