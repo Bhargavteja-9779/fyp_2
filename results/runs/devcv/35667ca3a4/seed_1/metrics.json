@@ -1,0 +1,18 @@
+{
+  "pair": "3GCRKP",
+  "model": "M4",
+  "best_cfg": {
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "max_iter": 100,
+    "min_samples_leaf": 10,
+    "l2_regularization": 0.0
+  },
+  "inner_mae_pp": 4.838945535324178,
+  "scales": {
+    "1": 0.2970749175621529,
+    "2": 0.3864440364913946,
+    "3": 0.42817589196858263
+  },
+  "runtime_s": 26.18
+}
