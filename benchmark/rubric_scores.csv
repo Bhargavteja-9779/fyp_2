@@ -1,0 +1,22 @@
+ref_id,source,novelty,gap,data,baselines,sensitivity,statistics,robustness,insight,reproducibility,significance,clarity,total,n_datasets,n_settings_countries,n_baselines,n_sensitivity_analyses,n_seeds_or_bootstrap,n_figures,n_tables,n_references,approx_words,one_line_justification
+REF01,fulltext,3,3,2,2,1,3,2,3,2,3,3,27,1,1,2,0,0,4,5,23,5500,"Prospective two-hospital BSI cost cohort in Pakistan; small n, no regression adjustment, simple comparisons."
+REF02,fulltext,2,3,3,1,1,3,2,2,2,3,3,25,1,204,0,0,0,3,1,50,5800,Routine GBD 2021 joinpoint/AAPC description of Klebsiella LRTI burden; no validation or sensitivity.
+REF03,fulltext,3,4,1,1,1,1,1,3,1,4,4,24,0,6,0,0,0,0,1,60,6000,Narrative review/argument for mandatory automated bacteremia surveillance; no empirical analysis.
+REF04,fulltext,2,3,3,1,2,4,3,3,2,3,4,30,1,1,0,1,0,7,3,59,7500,"Provincial ITS on 2,292 institutions' procurement data; sound segmented regression with autocorrelation checks, no control series."
+REF05,fulltext,3,3,2,4,2,4,3,4,2,3,4,34,1,1,8,1,0,7,7,43,7300,"Single-centre CRKP ICU prediction, LASSO+7 ML models, calibration, DCA, SHAP; no external validation, 63 events."
+REF06,fulltext,3,3,3,1,3,4,3,3,2,4,3,32,1,1,0,2,1,12,2,36,8600,"National Serbian campaign ITS with Prais-Winsten, bootstrap CIs, exclusion-of-COVID sensitivity; no control group."
+REF07,fulltext,4,4,4,1,1,1,2,3,3,5,4,32,3,37,0,0,0,1,1,58,4100,"Describes EURGen-Net multi-country genomic survey design and rapid-joint-analysis approach; methodological, minimal statistics."
+REF08,fulltext,3,4,1,1,1,1,1,3,1,4,3,23,0,10,0,0,0,0,0,11,2400,Perspective arguing for measurable targets in AMR NAPs; policy-relevant but non-empirical.
+REF09,fulltext,2,2,2,4,1,3,2,2,1,2,3,24,1,1,10,0,0,4,4,41,6000,"Single-city Klebsiella susceptibility ML with ~10 models; no external validation, no code, limited tuning detail."
+REF10,fulltext,3,4,3,1,1,2,2,3,3,3,3,28,2,6,0,0,0,3,4,38,5600,"First One Health pharmacovigilance search of VigiBase and EudraVigilance Veterinary; descriptive, reporting biases acknowledged."
+REF11,fulltext,3,4,4,2,3,3,3,3,3,3,3,34,4,91,2,4,0,3,1,53,6500,Compares pharmacovigilance with GLASS and EFSA/ECDC surveillance across 91 countries; four stratified sensitivity analyses.
+REF12,fulltext,2,3,1,1,1,3,2,2,1,3,3,22,1,1,0,0,0,2,3,41,4100,Single-hospital cross-sectional MRSA study in Rwanda with adjusted mortality association; small and descriptive.
+REF13,fulltext,3,3,3,1,1,3,2,4,2,4,4,30,1,1,0,0,0,4,3,39,5800,"Spanish RedLabRA VRE network: 86 hospitals, WGS of 317 isolates, cgMLST clusters; no denominators or incidence."
+REF14,fulltext,3,3,2,2,1,3,2,3,2,3,3,27,2,2,0,0,0,0,2,82,8100,"RAND/UCLA consensus comparison of global vs South African AWaRe indicators; panel-based, no outcome data."
+REF15,fulltext,2,3,3,1,1,2,1,2,1,3,3,22,1,1,0,0,0,5,2,25,4000,"Ten-year provincial trend in pre-antibiotic specimen testing; descriptive chi-square trends, no adjustment."
+REF16,fulltext,2,2,3,1,2,3,1,2,2,3,3,24,1,204,0,1,0,6,0,40,4750,"GBD DR-TB EAPC and auto-ARIMA forecast to 2030; one sensitivity analysis, no model comparison."
+REF17,fulltext,2,2,3,2,1,3,1,2,2,3,3,24,1,204,2,0,0,8,2,47,5650,"GBD smoking-attributable MDR-TB burden with ARIMA and ES forecasts to 2050; routine, no validation of forecasts."
+REF18,fulltext,3,3,3,1,2,4,2,3,2,3,3,29,1,204,0,1,0,7,1,63,4900,"GBD MDR-TB joinpoint, Moran's I/Getis-Ord with Bonferroni, Bayesian APC to 2035 with LOOCV and credible intervals."
+REF19,fulltext,2,3,2,3,2,3,2,2,1,2,3,25,1,1,4,0,0,7,1,22,4300,"Single-hospital MDRO forecasting comparing SARIMA, ETS, Prophet, NNETAR on 2024 hold-out with residual diagnostics."
+REF20,fulltext,2,3,3,1,1,3,2,3,2,3,3,26,1,204,0,0,0,6,2,48,7200,GBD 2021 MDR/XDR-TB and HIV co-burden EAPC description with risk-factor attribution; no forecasting or sensitivity.
+REF21,fulltext,4,5,3,1,2,2,2,4,3,5,4,35,4,194,0,1,0,3,1,16,3200,"Quantified status of seven UNGA 2030 AMR targets with GRAM forecast vs target path; linear interpolation, no uncertainty propagation."
