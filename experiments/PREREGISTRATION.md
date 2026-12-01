@@ -178,3 +178,7 @@ used where relevant to the forecasting comparison.
   ADDED, NOT pre-registered (exploratory, labelled as such): hospital carbapenem consumption (J01DH) for
   carbapenem-resistant K. pneumoniae, P. aeruginosa and Acinetobacter. Motivation: the total-J01 association for
   MRSA and 3GCREC was negative within countries, so a class-matched exposure is needed to interpret it.
+- 2026-12-01 (before any forecast results): M4 (HistGradientBoostingRegressor) is deterministic at our sample size
+  (early stopping is inactive below 10 000 rows, so random_state has no effect; verified: max prediction difference
+  0.0 between seeds 0 and 7). M4 is therefore run with seeds 0 and 1 (to document determinism) instead of 10
+  identical replicates; its SD over seeds is 0 by construction.

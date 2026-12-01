@@ -23,7 +23,7 @@ Health (Infectious Diseases: Epidemiology and Prevention). Pre-registration: exp
   exposures (pre-registered) are being run to interpret this. Report honestly; no reframing to hide the null.
 
 ## Running
-- Background dev runs (results/logs/dev_*.log). If the worker restarts, relaunch with the same commands
+- Background dev runs (results/logs/dev_*.log). If the worker restarts: bash scripts/launch_dev_runs.sh
   (run_all.py skips runs that have DONE): assoc loo scenario | sens | devcv (two pair groups).
 - Subagent collecting real public peer-review reports (REVIEW/real_reviewer_patterns.md).
 

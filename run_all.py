@@ -267,7 +267,7 @@ def exp_devcv(mode, args, pairs, n_boot):
     panel, _ = build_panel(ears, cons)
     for pair in pairs:
         for name in ("M0", "M1", "M2", "M3", "M4", "M5", "M6"):
-            seeds = range(10) if (name == "M4" and mode == "full") else range(2 if name == "M4" else 1)
+            seeds = range(2) if name == "M4" else range(1)
             for seed in seeds:
                 cfg = {"exp": "devcv", "mode": mode, "pair": pair, "model": name}
                 d = run_dir("devcv", cfg, seed)
@@ -302,7 +302,7 @@ def exp_release_test(mode, args, pairs, n_boot):
         pp = panel[panel["pair"] == pair]
         train, test = pp[pp["year"] <= DEV_END], pp[pp["year"] > DEV_END]
         for name in ("M0", "M1", "M2", "M3", "M4", "M5", "M6"):
-            seeds = range(10) if (name == "M4" and mode == "full") else range(2 if name == "M4" else 1)
+            seeds = range(2) if name == "M4" else range(1)
             for seed in seeds:
                 cfg = {"exp": "release_test", "mode": mode, "pair": pair, "model": name}
                 d = run_dir("release_test", cfg, seed)
