@@ -146,7 +146,7 @@ STROBE + RECORD (routinely collected aggregated data) checklist as supplementary
 used where relevant to the forecasting comparison.
 
 ## Deviations
-(none yet)
+(dated entries below)
 - 2026-12-01 (before any data analysis; consumption not yet extracted): the wild cluster bootstrap in Analysis A is
   replaced by a country-level pairs cluster bootstrap (resample countries with replacement, refit the GLM, 1 999
   replicates, seed 20261201, percentile CI). Reason: the wild cluster bootstrap is defined for linear models; its
@@ -161,3 +161,10 @@ used where relevant to the forecasting comparison.
 - 2026-12-01 (before any data analysis): prediction intervals for all EU models use horizon-specific SDs of
   logit-scale errors from the inner rolling-origin validation (one rule for all models), replacing the separate
   parametric/empirical rules in Analysis C, so that interval comparisons are like-for-like.
+- 2026-12-01 (exposure construction, before any outcome analysis): ESAC-Net values are taken only from
+  machine-readable sources (AER 2025 and AER 2021 PDF text tables; AER 2019 xlsx annex, with total = community +
+  hospital where needed), newest vintage first (scripts/build_exposure.py → data/derived/esac_exposure_machine.csv).
+  Values hand-transcribed from image-only report tables are used only as a cross-check (96% agree within 5%).
+  Before 2010 fewer than 25 countries have total consumption, so in practice exposure series start 2008–2010
+  and outcome years start 2010–2012 (covered by §4: "If ESAC data for a country start later, its series starts
+  later"); the development period therefore spans roughly 2010–2019.

@@ -1,0 +1,61 @@
+country_code,country_name,report_year,community_source,hospital_source,ltcf_inclusion,legend,source_file,source_table,source_page
+AT,Austria,2024,R,S,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+BE,Belgium,2024,R,R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+BG,Bulgaria,2024,S,S,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+HR,Croatia,2024,R,R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+CY,Cyprus,2024,R,S/R,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+CZ,Czechia,2024,S/R,S/R,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+DK,Denmark,2024,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+EE,Estonia,2024,S,S,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+FI,Finland,2024,S,S,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+FR,France,2024,S,S,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+DE,Germany,2024,R,Other,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+EL,Greece,2024,S/R,S,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+HU,Hungary,2024,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+IS,Iceland,2024,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+IE,Ireland,2024,S,S,Partly(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+IT,Italy,2024,S/R,R,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+LV,Latvia,2024,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+LI,Liechtenstein,2024,ND,ND,ND,"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+LT,Lithuania,2024,S,S,Yes(H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+LU,Luxembourg,2024,R,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+MT,Malta,2024,S/R,S/R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+NL,Netherlands,2024,S,S,No,"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+NO,Norway,2024,S/R,S,Partly(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+PL,Poland,2024,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+PT,Portugal,2024,R,S/R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+RO,Romania,2024,S,R,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+SK,Slovakia,2024,S,S,Yes(C/H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+SI,Slovenia,2024,S/R,S/R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+ES,Spain,2024,S/R,S/R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+SE,Sweden,2024,ND,ND,ND,"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector","ESAC-Net-AER-2024_rev2.pdf (image, transcribed)",Table 1,6
+AT,Austria,2025,R,S,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+BE,Belgium,2025,S+R,R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+BG,Bulgaria,2025,S,S,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+HR,Croatia,2025,R,R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+CY,Cyprus,2025,R,S+R,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+CZ,Czechia,2025,S+R,S+R,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+DK,Denmark,2025,S,S,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+EE,Estonia,2025,S,S,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+FI,Finland,2025,S,S,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+FR,France,2025,S,S,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+DE,Germany,2025,R,Other,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+EL,Greece,2025,S+R,S,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+HU,Hungary,2025,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+IS,Iceland,2025,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+IE,Ireland,2025,S,S,Not_included,"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+IT,Italy,2025,S+R,R,Yes(C+H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+LV,Latvia,2025,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+LI,Liechtenstein,2025,ND,S+R,Not_included,"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+LT,Lithuania,2025,S,S,Yes(H),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+LU,Luxembourg,2025,R,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+MT,Malta,2025,S+R,S+R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+NL,Netherlands,2025,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+NO,Norway,2025,S+R,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+PL,Poland,2025,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+PT,Portugal,2025,R,S+R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+RO,Romania,2025,S,S+R,Not_included,"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+SK,Slovakia,2025,S,S,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+SI,Slovenia,2025,S+R,S+R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+ES,Spain,2025,S+R,S+R,Yes(C),"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4
+SE,Sweden,2025,ND,ND,ND,"S=sales, R=reimbursement, ND=no data; C/H=LTCF in community/hospital sector",ESAC-Net-AER-2025.pdf,Table 1,4

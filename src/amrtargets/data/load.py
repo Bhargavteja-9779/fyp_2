@@ -12,7 +12,7 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 EARS_FILE = os.path.join(ROOT, "data", "raw", "ecdc_atlas", "ears_net_2025_amr_yearly_sdw9.csv")
-ESAC_PANEL = os.path.join(ROOT, "data", "derived", "esac_consumption_panel.csv")
+ESAC_PANEL = os.path.join(ROOT, "data", "derived", "esac_exposure_machine.csv")
 
 # pair key -> EARS-Net Atlas "population" string (pre-registered, PREREGISTRATION.md section 5)
 PAIRS = {

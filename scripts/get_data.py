@@ -79,7 +79,7 @@ def main():
             h, p = line.split()
             expected[p] = h
     lines, bad = [], []
-    for rel in list(FILES) + ["data/derived/esac_consumption_panel.csv"]:
+    for rel in list(FILES) + ["data/derived/esac_consumption_panel.csv", "data/derived/esac_exposure_machine.csv"]:
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             continue
