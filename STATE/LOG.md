@@ -9,3 +9,4 @@
 - 2026-12-01T16:33:10Z E.1 searches (20 queries) logged; E.2 17 candidates; E.3 kill test -> candidate 1 (EU target coherence) survives.
 - 2026-12-01T16:34:14Z E.5 novelty map v1: target-coherence gap confirmed (ECDC/OECD monitor or microsimulate only).
 - 2026-12-01T16:43:52Z F.2 pre-registration v1 committed before any exposure-outcome analysis (consumption data not yet extracted).
+- 2026-12-01T16:44:44Z E.4 literature matrix: 55 papers, 55 DOIs verified via Crossref; no paper tests target coherence.
