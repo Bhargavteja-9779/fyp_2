@@ -1,0 +1,5 @@
+exp: sens
+max_lag: 1
+mode: full
+pair: FQREC
+sens: lags01

@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Aggregate results/runs/** (mode=full) into results/metrics.json, results/statistics.json and
+results/raw_results.csv. All manuscript numbers are read from metrics.json via placeholders."""
+import glob
+import json
+import os
+
+import numpy as np
+import pandas as pd
+import yaml
+from statsmodels.stats.multitest import multipletests
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R = os.path.join(ROOT, "results")
+
+
+def runs(exp):
+    out = []
+    for c in glob.glob(os.path.join(R, "runs", exp, "*", "seed_*", "config.yaml")):
+        cfg = yaml.safe_load(open(c))
+        d = os.path.dirname(c)
+        if cfg.get("mode") != "full" or not os.path.exists(os.path.join(d, "DONE")):
+            continue
+        m = json.load(open(os.path.join(d, "metrics.json")))
+        out.append((cfg, m, d))
+    return out
+
+
+def r(x, k=3):
+    return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), k)
+
+
+def main():
+    M, S, raw = {}, {}, []
+    # Analysis A/B
+    pv = {}
+    for cfg, m, _ in runs("assoc"):
+        p = cfg["pair"]
+        s, a = m["symmetric"], m["asymmetric"]
+        bc = s["beta_cum"]
+        M[f"assoc.{p}"] = {"beta_cum": r(bc["est"]), "lo": r(bc["lo"]), "hi": r(bc["hi"]), "p": r(bc["p"], 4),
+                           "boot_lo": r(s["beta_cum_boot"]["lo"]), "boot_hi": r(s["beta_cum_boot"]["hi"]),
+                           "or_10pct": r(np.exp(bc["est"] * np.log(1.1))), "n_countries": s["n_countries"],
+                           "n_rows": s["n_rows"], "n_isolates": int(s["n_isolates"]),
+                           "beta_pos": r(a["beta_pos"]["est"]), "beta_pos_lo": r(a["beta_pos"]["lo"]),
+                           "beta_pos_hi": r(a["beta_pos"]["hi"]), "beta_neg": r(a["beta_neg"]["est"]),
+                           "beta_neg_lo": r(a["beta_neg"]["lo"]), "beta_neg_hi": r(a["beta_neg"]["hi"]),
+                           "asym_diff": r(a["pos_minus_neg"]["est"]), "asym_p": r(a["pos_minus_neg"]["p"], 4)}
+        raw.append({"analysis": "assoc", "pair": p, **M[f"assoc.{p}"]})
+        pv[p] = (bc["p"], a["pos_minus_neg"]["p"])
+        if p in ("MRSA", "3GCREC", "CRKP"):
+            M["flow"] = m["flow"]
+    prim = [p for p in ("MRSA", "3GCREC", "CRKP") if p in pv]
+    if prim:
+        for j, lab in ((0, "beta_cum"), (1, "asymmetry")):
+            rej, padj, _, _ = multipletests([pv[p][j] for p in prim], method="holm")
+            for p, pa, rj in zip(prim, padj, rej):
+                S[f"holm.{lab}.{p}"] = {"p_raw": r(pv[p][j], 4), "p_holm": r(pa, 4), "reject_0.05": bool(rj)}
+                M[f"assoc.{p}"][f"p_holm_{lab}"] = r(pa, 4)
+    # Analysis E
+    for cfg, m, _ in runs("scenario"):
+        key = f"scenario.{cfg['pair']}.{cfg['model']}"
+        rr = m["required_reduction_boot"]
+        M[key] = {"eu_change_pct": r(100 * m["eu_change"], 2), "lo_pct": r(100 * m["eu_change_boot"]["lo"], 2),
+                  "hi_pct": r(100 * m["eu_change_boot"]["hi"], 2), "target_pct": r(100 * m["target"], 1),
+                  "p_meets_target": r(m["eu_change_boot"]["p_meets_target"], 3), "verdict": m["verdict"],
+                  "required_reduction_pct": r(None if m["required_reduction"] is None else -100 * m["required_reduction"], 1),
+                  "required_median_pct": r(None if rr["median"] is None else -100 * rr["median"], 1),
+                  "required_lo_pct": r(None if rr["hi"] is None else -100 * rr["hi"], 1),
+                  "required_hi_pct": r(None if rr["lo"] is None else -100 * rr["lo"], 1),
+                  "share_unreachable": r(rr["share_nan_unreachable"], 3), "share_within_20": r(rr["share_within_20pct"], 3),
+                  "n_countries": m["n_countries"], "eu_change_equal_w_pct": r(100 * m["eu_change_equal_w"], 2)}
+        raw.append({"analysis": "scenario", "pair": cfg["pair"], "model": cfg["model"], **M[key]})
+    # Analysis F
+    for cfg, m, _ in runs("sens"):
+        if "beta_cum" not in m:
+            M[f"sens.{cfg['sens']}.{cfg['pair']}"] = {"status": m.get("status")}
+            continue
+        e = {"beta_cum": r(m["beta_cum"]["est"]), "lo": r(m["beta_cum"]["lo"]), "hi": r(m["beta_cum"]["hi"]),
+             "n_countries": m["n_countries"], "n_rows": m["n_rows"]}
+        if "beta_leads" in m:
+            e.update(lead=r(m["beta_leads"]["est"]), lead_lo=r(m["beta_leads"]["lo"]), lead_hi=r(m["beta_leads"]["hi"]),
+                     lead_p=r(m["beta_leads"]["p"], 4))
+        if "permutation" in m:
+            e.update(perm_p=r(m["permutation"]["p_two_sided"], 4), perm_n=m["permutation"]["n"])
+        M[f"sens.{cfg['sens']}.{cfg['pair']}"] = e
+        raw.append({"analysis": "sens", "sens": cfg["sens"], "pair": cfg["pair"], **e})
+    for cfg, m, _ in runs("loo"):
+        M[f"loo.{cfg['pair']}"] = {"min": r(m["min"]), "max": r(m["max"])}
+    # Analysis C (dev inner CV)
+    for cfg, m, _ in runs("devcv"):
+        k = f"devcv.{cfg['pair']}.{cfg['model']}"
+        M.setdefault(k, {"inner_mae_pp": []})["inner_mae_pp"].append(m["inner_mae_pp"])
+    for k, v in list(M.items()):
+        if k.startswith("devcv."):
+            vals = v["inner_mae_pp"]
+            M[k] = {"inner_mae_pp": r(np.mean(vals), 3), "sd": r(np.std(vals), 3), "n_seeds": len(vals)}
+    # Analysis C (locked test) and D
+    rt = {}
+    for cfg, m, d in runs("release_test"):
+        rt.setdefault((cfg["pair"], cfg["model"]), []).append((m, d))
+    for (p, mod), lst in rt.items():
+        ms = [x[0] for x in lst]
+        M[f"test.{p}.{mod}"] = {k: r(np.mean([x[k] for x in ms]), 3) for k in
+                                ("mae_pp", "wmae_pp", "cover80", "cover95", "mean_log_score")}
+        M[f"test.{p}.{mod}"]["mae_sd"] = r(np.std([x["mae_pp"] for x in ms]), 3)
+        M[f"test.{p}.{mod}"]["n"] = ms[0]["n"]
+    # paired comparison: best proposed (M5/M6) vs best consumption-free (M0-M3), cluster bootstrap by country
+    for p in {k[0] for k in rt}:
+        preds = {}
+        for mod in ("M0", "M1", "M2", "M3", "M5", "M6"):
+            if (p, mod) in rt:
+                preds[mod] = pd.read_csv(os.path.join(rt[(p, mod)][0][1], "predictions.csv"))
+        if not preds:
+            continue
+        base = min((m for m in ("M0", "M1", "M2", "M3") if m in preds), key=lambda m: preds[m]["abs_err_pp"].mean())
+        prop = min((m for m in ("M5", "M6") if m in preds), key=lambda m: preds[m]["abs_err_pp"].mean())
+        j = preds[prop][["country", "year", "abs_err_pp"]].merge(preds[base][["country", "year", "abs_err_pp"]],
+                                                                 on=["country", "year"], suffixes=("_p", "_b"))
+        j["diff"] = j["abs_err_pp_p"] - j["abs_err_pp_b"]
+        rng = np.random.default_rng(20261201)
+        cs = j["country"].unique()
+        g = {c: x["diff"].to_numpy() for c, x in j.groupby("country")}
+        bs = [np.mean(np.concatenate([g[c] for c in rng.choice(cs, len(cs))])) for _ in range(1999)]
+        M[f"test_cmp.{p}"] = {"proposed": prop, "baseline": base, "diff_pp": r(j["diff"].mean()),
+                              "lo": r(np.percentile(bs, 2.5)), "hi": r(np.percentile(bs, 97.5))}
+    for cfg, m, _ in runs("glass"):
+        a = m["assoc"]
+        M[f"glass.{cfg['pair']}"] = {"beta_cum": r(a["beta_cum"]["est"]), "lo": r(a["beta_cum"]["lo"]),
+                                     "hi": r(a["beta_cum"]["hi"]), "boot_lo": r(a["beta_cum_boot"]["lo"]),
+                                     "boot_hi": r(a["beta_cum_boot"]["hi"]), "n_countries": m["n_countries"],
+                                     "n_rows": m["n_rows"], **{f"hold_{k}": r(v["mae_pp"]) for k, v in m["holdout"].items()}}
+    acc = os.path.join(R, "test_access_log.csv")
+    M["n_test_evaluations"] = int(len(pd.read_csv(acc))) if os.path.exists(acc) else 0
+    json.dump(M, open(os.path.join(R, "metrics.json"), "w"), indent=1, sort_keys=True)
+    json.dump(S, open(os.path.join(R, "statistics.json"), "w"), indent=1, sort_keys=True)
+    pd.DataFrame(raw).to_csv(os.path.join(R, "raw_results.csv"), index=False)
+    print(f"collected {len(M)} metric groups")
+
+
+if __name__ == "__main__":
+    main()
