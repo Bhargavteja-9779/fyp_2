@@ -152,3 +152,12 @@ used where relevant to the forecasting comparison.
   replicates, seed 20261201, percentile CI). Reason: the wild cluster bootstrap is defined for linear models; its
   score-based variant for GLMs with many fixed effects is not implemented in the pinned software, and an ad hoc
   version would be harder to verify. CR1 cluster-robust intervals are reported alongside.
+- 2026-12-01 (before any data analysis): Analysis D details fixed. GLASS outcome is a reported percentage, modelled
+  as a fractional logit (quasi-binomial GLM on proportion with pseudo-denominator 100, scale by Pearson X2), country
+  and year fixed effects, lags 0–1. Countries with ≥ 4 country-years having current and previous-year consumption.
+  The EU comparator for β_cum is the EU lags 0–1 sensitivity model ("lags01") for like-for-like comparison.
+  GLASS holdout (fit ≤ 2021, forecast 2022–2023) uses fixed, untuned configurations: M0; M1 window 5, φ=1;
+  M3 and M5 year-effect extrapolation k=3, φ=1. Interval widths are not evaluated for GLASS (MAE only).
+- 2026-12-01 (before any data analysis): prediction intervals for all EU models use horizon-specific SDs of
+  logit-scale errors from the inner rolling-origin validation (one rule for all models), replacing the separate
+  parametric/empirical rules in Analysis C, so that interval comparisons are like-for-like.

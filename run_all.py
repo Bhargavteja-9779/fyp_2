@@ -307,8 +307,50 @@ def exp_release_test(mode, args, pairs, n_boot):
         print(f"[release_test] {pair} done", flush=True)
 
 
+def exp_glass(mode, args, pairs, n_boot):
+    """Analysis D (external, locked): non-EU WHO GLASS replication and 2022-2023 holdout."""
+    if mode != "full":
+        return
+    if not args.release or not args.reason:
+        print("[glass] REFUSED: external validation needs --release and --reason", flush=True)
+        return
+    from amrtargets.data.glass import load_glass
+    from amrtargets.evaluation.forecast import evaluate as ev_fn
+    log_test_access("glass", args.reason, mode)
+    terms = ["x", "x_l1"]
+    for pair in ("MRSA", "3GCREC"):
+        cfg = {"exp": "glass", "mode": mode, "pair": pair, "n_boot": n_boot}
+        d = run_dir("glass", cfg, 0)
+        if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+            continue
+        t0 = time.time()
+        g = load_glass(pair)
+        a = A.fit_assoc(g, terms)
+        boot = A.cluster_bootstrap(g, terms, n_boot, 20261201, A.beta_cum_from_state)
+        ok = boot[~np.isnan(boot)]
+        a["beta_cum_boot"] = {"lo": float(np.percentile(ok, 2.5)), "hi": float(np.percentile(ok, 97.5)), "n_ok": int(len(ok))}
+        tr, te = g[g["year"] <= 2021], g[g["year"] >= 2022]
+        hold = {}
+        preds = []
+        from amrtargets.models import models as M
+        fixed = {"M0": ("M0", {}), "M1": ("M1", {"window": 5, "phi": 1.0}), "M3": ("M3", {"k": 3, "phi": 1.0})}
+        for lab, (name, c) in fixed.items():
+            e = ev_fn(tr, te, name, c, {1: 0.3, 2: 0.4})
+            hold[lab] = {"mae_pp": float(e["abs_err_pp"].mean()), "n": int(len(e))}
+            preds.append(e)
+        M.MODELS["M5g"] = (lambda trn, c: M.fe_fit(trn, c, terms), M.fe_predict)
+        e = ev_fn(tr, te, "M5g", {"k": 3, "phi": 1.0}, {1: 0.3, 2: 0.4})
+        hold["M5"] = {"mae_pp": float(e["abs_err_pp"].mean()), "n": int(len(e))}
+        preds.append(e)
+        m = {"pair": pair, "n_rows": int(len(g)), "n_countries": int(g["country"].nunique()),
+             "countries": sorted(g["country"].unique().tolist()), "assoc": strip_state(a), "holdout": hold}
+        save_run(d, cfg, m, pd.concat(preds), [], t0)
+        print(f"[glass] {pair}: beta_cum={a['beta_cum']['est']:.3f} holdout={hold}", flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
-               "devcv": exp_devcv, "release_test": exp_release_test}
+               "devcv": exp_devcv, "release_test": exp_release_test,
+               "glass": exp_glass}
 
 
 def main():
