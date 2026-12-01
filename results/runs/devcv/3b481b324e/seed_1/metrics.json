@@ -1,0 +1,18 @@
+{
+  "pair": "CRPA",
+  "model": "M4",
+  "best_cfg": {
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "max_iter": 100,
+    "min_samples_leaf": 10,
+    "l2_regularization": 0.0
+  },
+  "inner_mae_pp": 4.327930209578926,
+  "scales": {
+    "1": 0.44009221773300067,
+    "2": 0.46346706481481986,
+    "3": 0.49763474937055296
+  },
+  "runtime_s": 24.42
+}
