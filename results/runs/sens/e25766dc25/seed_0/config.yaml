@@ -1,0 +1,9 @@
+exp: sens
+indicator: J01D_community
+mode: full
+pair: CRKP
+pairs:
+- 3GCREC
+- CRKP
+- 3GCRKP
+sens: class_J01D

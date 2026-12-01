@@ -1,0 +1,7 @@
+exp: sens
+indicator: J01M_community
+mode: full
+pair: FQREC
+pairs:
+- FQREC
+sens: class_J01M
