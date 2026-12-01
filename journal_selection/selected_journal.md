@@ -1,18 +1,18 @@
-# Selected journal
-- TARGET JOURNAL: Frontiers in Microbiology
+# Selected journal (revised 2026-12-01, D-005)
+- TARGET JOURNAL: Frontiers in Public Health
 - PUBLISHER: Frontiers Media SA (Lausanne, Switzerland) — not MDPI
-- SECTION: Antimicrobials, Resistance and Chemotherapy (fallback journal: Frontiers in Public Health, Infectious Diseases: Epidemiology and Prevention)
-- ISSN: 1664-302X (electronic)
-- JCR CATEGORY: Microbiology
-- QUARTILE: Q1 (JCR 2025, June 2026 release; per publisher impact page; rank 38/163 per aggregator, unverified)
-- JIF (2025): 5.8
-- MEASURED MEDIAN SUBMISSION→ACCEPTANCE: 61 days (n=207 research articles with abstract, IQR 44–84.5); AMR-topic subset 61.5 days (n=120, IQR 46.5–86)
-- % ≤ 60 d: 49.3% ; % ≤ 90 d: 80.7% (all research items)
-- APC: CHF 3,150 for Original Research (secondary source; verify in D.6)
+- SECTION: Infectious Diseases: Epidemiology and Prevention (Specialty Chief Editor: Chiara de Waure)
+- ISSN: 2296-2565 (electronic)
+- JCR CATEGORY: Public, Environmental & Occupational Health (SCIE and SSCI editions)
+- QUARTILE: Q1 (JCR 2025, June 2026 release, per publisher impact page https://www.frontiersin.org/about/impact; category rank NOT verified on Clarivate)
+- JIF (2025): 4.1
+- MEASURED MEDIAN SUBMISSION→ACCEPTANCE: 70 days (n=236 research articles with abstract, IQR 48.5–105, P10–P90 35.5–140.5); AMR-topic subset 68.5 days (n=120, IQR 49–100.25)
+- % ≤ 60 d: 42.8% ; % ≤ 90 d: 64.0% (AMR subset 43.3% / 63.3%)
+- APC: CHF 3,150 (A-type, Original Research), LMIC discounts possible
 - ARTICLE TYPE: Original Research
-- WORD LIMIT: 12,000 (secondary source; verify in D.6)
-- KEY AUTHOR GUIDELINES: see author_guidelines.md (D.6)
-- REQUIRED REPORTING GUIDELINES: to be determined by design (STROBE/RECORD for routinely collected surveillance data; TRIPOD+AI if a prediction model)
-- KEY REJECTION RISKS: perceived as "descriptive surveillance"; microbiology reviewers expecting molecular data (excluded by B2); Frontiers' high-volume reputation does not affect the Q1 filter but humans may weigh it.
-- UNVERIFIABLE ITEMS: JCR category rank from Clarivate directly; WoS hold status (no public list); published-papers-only timeline bias (true author experience is longer).
-- Limitation: timelines are from accepted papers only and therefore underestimate the time to a decision for all submissions.
+- WORD LIMIT: 12,000 (excluding abstract, captions, tables, references)
+- KEY AUTHOR GUIDELINES: author_guidelines.md — IMRaD; 5–8 keywords; Harvard or Vancouver refs; figures 300 dpi, 85/180 mm; data availability statement mandatory; code to GitHub/Code Ocean with persistent ID; generative-AI use disclosed in Acknowledgements and Methods with name, version, model, source; 200-word scope statement at submission.
+- REQUIRED REPORTING GUIDELINES: "strongly encouraged" (STROBE + RECORD for routinely collected data; TRIPOD+AI if prediction model; PRISMA for reviews); checklists uploaded as supplementary.
+- KEY REJECTION RISKS: (1) Frontiers policy: computational studies of public data must include independent validation (independent cohorts) or risk being "unsuitable"; (2) clinically-focused work without public-health relevance is transferred; (3) descriptive surveillance with no decision relevance; (4) high-volume journal — reviewers are heterogeneous.
+- UNVERIFIABLE ITEMS: Clarivate category rank; WoS hold status (no public list); timelines are from accepted papers only (true author experience is longer).
+- Measured speed meets the ≤ 90-day filter but NOT the ≤ 60-day preference (median 70). No Q1 journal with a confirmed fit met ≤ 60 days; Frontiers in Microbiology (61 d) was rejected on scope. Flagged in HANDOFF.md.

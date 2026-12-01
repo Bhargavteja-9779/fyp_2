@@ -1,15 +1,16 @@
 {
-  "phase": "P1_guidelines",
-  "step": "1_author_guidelines",
+  "phase": "P2_landscape",
+  "step": "2_landscape",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
     "0.1",
     "0.2",
-    "0.3"
+    "0.3",
+    "1"
   ],
-  "next_action": "D.6: extract Frontiers in Microbiology author guidelines (Original Research, AI policy, data policy, fees) to journal_selection/author_guidelines.md",
-  "target_journal": "Frontiers in Microbiology",
+  "next_action": "E.2b sibling check (fyp_1) then E.1 landscape searches logged to literature/search_log.csv",
+  "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
   "topic": null,
   "datasets": [],
@@ -26,5 +27,5 @@
   "session_seq": 1,
   "working_branch": "claude/amazing-albattani-bepjw7",
   "last_commit": null,
-  "updated_utc": "2026-12-01T16:24:20Z"
+  "updated_utc": "2026-12-01T16:27:57Z"
 }

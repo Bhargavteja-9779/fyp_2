@@ -1,7 +1,7 @@
 journal,hard_filter_status,scope_fit,speed,jif_rank,similarity,reviewer_risk,notes,weighted
-FrontMicrobiol,pass,4,5,5,4,3,JIF 5.8 Q1 (JCR 2025; 38/163 Microbiology per aggregator); many population-level AMR papers; reviewers microbiology-oriented,4.25
-FrontPH,pass,4,4,3,4,4,JIF 4.1 Q1 (JCR 2025) PEOH; rank not verified; fewer AMR papers,3.8
+FrontPH,pass,5,4,3,4,4,JIF 4.1 Q1 (JCR 2025) PEOH; rank not verified; fewer AMR papers,4.1
 ASHE,fail_Q1,4,4,1,4,4,ESCI/Q3 per aggregator,3.4
+FrontMicrobiol,pass,1,5,5,2,3,"AMR section excludes epidemiological prevalence studies without biological insight and computational predictions without experimental validation (verbatim, section page)",3.05
 IJID,fail_Q1_unverified,3,4,2,3,3,JCR quartile not confirmed Q1 (aggregators suggest Q2),3.0
 LancetID,pass_but_scope_weak,2,4,5,2,1,Q1 certain; very few computational AMR research articles; very high rejection rate,2.85
 IJMI,fail_scope,1,4,3,1,3,3 population AMR papers/12 months,2.3
