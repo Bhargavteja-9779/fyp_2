@@ -8,3 +8,4 @@
 [assoc] VREFM: beta_cum=-1.003 boot95=(-6.295,2.340)
 [scenario] MRSA symmetric: EU change +31.166% (95% +10.120%,+56.655%) target -15% -> incoherent; required nan
 [scenario] MRSA asymmetric: EU change +37.985% (95% -4.739%,+69.110%) target -15% -> incoherent; required nan
+[scenario] 3GCREC symmetric: EU change +15.973% (95% +4.711%,+32.960%) target -10% -> incoherent; required nan
