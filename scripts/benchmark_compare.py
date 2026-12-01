@@ -2,8 +2,11 @@
 """E.6.4 gate: compare benchmark/our_scores.csv against benchmark/rubric_scores.csv.
 Gate: every item >= reference median; novelty AND >=2 other items >= reference 75th percentile.
 Usage: python scripts/benchmark_compare.py <version_k>  -> benchmark/benchmark_report_v<k>.md"""
-import os, sys
+import os
+import sys
+
 import pandas as pd
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ITEMS = ["novelty", "gap", "data", "baselines", "sensitivity", "statistics", "robustness", "insight",
          "reproducibility", "significance", "clarity"]

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """D.3: summarise submission->acceptance from timeline_samples/*.csv into timeline_summary.csv."""
-import glob, os
+import glob
+import os
+
 import numpy as np
 import pandas as pd
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rows = []
 for p in sorted(glob.glob(os.path.join(ROOT, "journal_selection/timeline_samples/*.csv"))):

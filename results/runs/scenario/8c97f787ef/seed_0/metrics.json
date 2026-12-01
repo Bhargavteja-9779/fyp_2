@@ -1,0 +1,24 @@
+{
+  "pair": "3GCREC",
+  "model": "symmetric",
+  "target": -0.1,
+  "eu_change": -0.10903418123608744,
+  "eu_change_equal_w": -0.10970916374912465,
+  "eu_change_boot": {
+    "lo": -0.13642585930903384,
+    "hi": -0.08677608515221617,
+    "n_ok": 20,
+    "p_meets_target": 0.7
+  },
+  "verdict": "indeterminate",
+  "required_reduction": -0.185,
+  "required_reduction_boot": {
+    "median": -0.1875,
+    "lo": -0.36775,
+    "hi": -0.16225,
+    "share_nan_unreachable": 0.0,
+    "share_within_20pct": 0.8
+  },
+  "n_countries": 12,
+  "runtime_s": 1.64
+}

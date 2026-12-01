@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Run all pre-registered analyses (PREREGISTRATION.md).
+
+    python run_all.py --mode quick            # synthetic data, every code path, CPU, minutes
+    python run_all.py --mode full             # real data, development analyses only
+    python run_all.py --mode full --release --reason "pre-registered release run 1"
+                                              # additionally evaluates the LOCKED test periods
+
+Runs are written to results/runs/<experiment>/<config_hash>/seed_<k>/ with config.yaml, metrics.json,
+predictions.csv, log.txt, env.json and DONE; finished runs are skipped (--resume is the default).
+Every locked-test access is appended to results/test_access_log.csv.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+import yaml
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+from amrtargets.data.load import PAIRS, PRIMARY, SECONDARY, load_ears, load_esac, synthetic_panel
+from amrtargets.evaluation.forecast import evaluate, inner_cv, interval_scale
+from amrtargets.models.models import ASYM_TERMS, DL_TERMS
+from amrtargets.preprocessing.panel import DEV_END, build_panel
+from amrtargets.statistics import association as A
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RUNS = os.path.join(ROOT, "results", "runs")
+ACCESS_LOG = os.path.join(ROOT, "results", "test_access_log.csv")
+
+
+def git_commit():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def env_info():
+    import sklearn
+    import statsmodels
+    return {"python": sys.version.split()[0], "platform": platform.platform(), "machine": platform.machine(),
+            "cpu_count": os.cpu_count(), "device": "cpu", "numpy": np.__version__, "pandas": pd.__version__,
+            "statsmodels": statsmodels.__version__, "sklearn": sklearn.__version__, "commit": git_commit()}
+
+
+def run_dir(exp, cfg, seed):
+    h = hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:10]
+    return os.path.join(RUNS, exp, h, f"seed_{seed}")
+
+
+def save_run(d, cfg, metrics, preds, log_lines, t0):
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "config.yaml"), "w") as f:
+        yaml.safe_dump(cfg, f, sort_keys=True)
+    metrics["runtime_s"] = round(time.time() - t0, 2)
+    with open(os.path.join(d, "metrics.json"), "w") as f:
+        json.dump(metrics, f, indent=2, default=float)
+    (preds if preds is not None else pd.DataFrame()).to_csv(os.path.join(d, "predictions.csv"), index=False)
+    with open(os.path.join(d, "log.txt"), "w") as f:
+        f.write("\n".join(log_lines) + "\n")
+    with open(os.path.join(d, "env.json"), "w") as f:
+        json.dump(env_info(), f, indent=2)
+    open(os.path.join(d, "DONE"), "w").close()
+
+
+def log_test_access(exp, reason, mode):
+    new = not os.path.exists(ACCESS_LOG)
+    os.makedirs(os.path.dirname(ACCESS_LOG), exist_ok=True)
+    with open(ACCESS_LOG, "a") as f:
+        if new:
+            f.write("time_utc,commit,experiment,method_version,mode,reason\n")
+        f.write(f"{dt.datetime.now(dt.UTC).isoformat()},{git_commit()},{exp},amrtargets-0.1.0,{mode},\"{reason}\"\n")
+
+
+def strip_state(o):
+    return {k: v for k, v in o.items() if not k.startswith("_")}
+
+
+# ------------------------------------------------------------------------------------------------
+def load_data(mode, indicator="J01_total"):
+    if mode == "quick":
+        ears, cons = synthetic_panel()
+    else:
+        ears, cons = load_ears(), load_esac(indicator=indicator)
+    return ears, cons
+
+
+def exp_assoc(mode, args, pairs, n_boot):
+    """Analyses A and B on development data (2005-2019)."""
+    ears, cons = load_data(mode)
+    panel, flow = build_panel(ears, cons)
+    for pair in pairs:
+        cfg = {"exp": "assoc", "mode": mode, "pair": pair, "n_boot": n_boot, "period": "dev", "lags": 2}
+        d = run_dir("assoc", cfg, 0)
+        if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+            continue
+        t0 = time.time()
+        df = panel[(panel["pair"] == pair) & (panel["period"] == "dev")]
+        if df["country"].nunique() < 3:
+            continue
+        a = A.fit_assoc(df, DL_TERMS)
+        b = A.fit_assoc(df, ASYM_TERMS)
+        boot = A.cluster_bootstrap(df, DL_TERMS, n_boot, 20261201, A.beta_cum_from_state)
+        ok = boot[~np.isnan(boot)]
+        a["beta_cum_boot"] = {"lo": float(np.percentile(ok, 2.5)), "hi": float(np.percentile(ok, 97.5)),
+                              "n_ok": len(ok), "p_le0": float(np.mean(ok <= 0))}
+        m = {"pair": pair, "flow": flow, "symmetric": strip_state(a), "asymmetric": strip_state(b),
+             "countries": sorted(df["country"].unique().tolist())}
+        save_run(d, cfg, m, None, [f"{pair}: rows={len(df)}"], t0)
+        print(f"[assoc] {pair}: beta_cum={a['beta_cum']['est']:.3f} boot95=({a['beta_cum_boot']['lo']:.3f},"
+              f"{a['beta_cum_boot']['hi']:.3f})", flush=True)
+
+
+def exp_scenario(mode, args, pairs, n_boot):
+    """Analysis E (development fit; base year 2019)."""
+    ears, cons = load_data(mode)
+    panel, _ = build_panel(ears, cons)
+    for pair in [p for p in pairs if p in A.TARGETS]:
+        for model, terms in (("symmetric", DL_TERMS), ("asymmetric", ASYM_TERMS)):
+            cfg = {"exp": "scenario", "mode": mode, "pair": pair, "model": model, "n_boot": n_boot}
+            d = run_dir("scenario", cfg, 0)
+            if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+                continue
+            t0 = time.time()
+            df = panel[(panel["pair"] == pair) & (panel["period"] == "dev")]
+            st = A.fe_fit(df, {}, terms)
+            eu, tab = A.scenario_change(st, df, terms=terms)
+            eu_pop, _ = A.scenario_change(st, df, terms=terms, weights="equal")
+            req = A.required_reduction(st, df, A.TARGETS[pair], terms=terms)
+            bs = A.cluster_bootstrap(df, terms, n_boot, 20261201,
+                                     lambda s, bd, terms=terms: A.scenario_change(s, bd, terms=terms)[0])
+            br = A.cluster_bootstrap(df, terms, max(n_boot // 4, 10), 20261203,
+                                     lambda s, bd, pair=pair, terms=terms: A.required_reduction(s, bd, A.TARGETS[pair], terms=terms))
+            ok = bs[~np.isnan(bs)]
+            tgt = A.TARGETS[pair]
+            lo, hi = float(np.percentile(ok, 2.5)), float(np.percentile(ok, 97.5))
+            verdict = "coherent" if hi <= tgt else ("incoherent" if lo > tgt else "indeterminate")
+            m = {"pair": pair, "model": model, "target": tgt, "eu_change": eu, "eu_change_equal_w": eu_pop,
+                 "eu_change_boot": {"lo": lo, "hi": hi, "n_ok": len(ok), "p_meets_target": float(np.mean(ok <= tgt))},
+                 "verdict": verdict, "required_reduction": req,
+                 "required_reduction_boot": {"median": float(np.nanmedian(br)) if np.any(~np.isnan(br)) else None,
+                                             "lo": float(np.nanpercentile(br, 2.5)) if np.any(~np.isnan(br)) else None,
+                                             "hi": float(np.nanpercentile(br, 97.5)) if np.any(~np.isnan(br)) else None,
+                                             "share_nan_unreachable": float(np.mean(np.isnan(br))),
+                                             "share_within_20pct": float(np.mean(br >= -0.20))},
+                 "n_countries": len(tab)}
+            save_run(d, cfg, m, tab, [f"{pair} {model}: EU change {eu:.4f}"], t0)
+            print(f"[scenario] {pair} {model}: EU change {eu:+.3%} (95% {lo:+.3%},{hi:+.3%}) target {tgt:+.0%} "
+                  f"-> {verdict}; required {req}", flush=True)
+
+
+SENS = {
+    "lags01": {"max_lag": 1}, "lags04": {"max_lag": 4}, "level_exposure": {"level": True},
+    "community": {"indicator": "J01_community"}, "hospital": {"indicator": "J01_hospital"},
+    "country_trends": {"country_trends": True}, "y2011": {"year_min": 2011}, "min100": {"min_isolates": 100},
+    "leads_placebo": {"leads": True}, "permutation": {"permute": 999},
+}
+
+
+def exp_sensitivity(mode, args, pairs, n_boot):
+    from amrtargets.preprocessing.panel import build_panel as bp
+    for name, s in SENS.items():
+        for pair in pairs:
+            cfg = {"exp": "sens", "mode": mode, "pair": pair, "sens": name, **s}
+            d = run_dir("sens", cfg, 0)
+            if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+                continue
+            t0 = time.time()
+            try:
+                ears, cons = load_data(mode, s.get("indicator", "J01_total"))
+            except Exception as e:  # indicator not available
+                save_run(d, cfg, {"pair": pair, "sens": name, "status": f"unavailable: {e}"}, None, [], t0)
+                continue
+            if s.get("level"):
+                cons = cons.assign(ddd=np.exp(cons["ddd"] / cons["ddd"].mean()))  # x = ddd / mean(ddd)
+            L = s.get("max_lag", 2)
+            panel, _ = bp(ears, cons, max_lag=L, min_isolates=s.get("min_isolates", 30),
+                          year_min=s.get("year_min", 2005))
+            df = panel[(panel["pair"] == pair) & (panel["period"] == "dev")].copy()
+            if df["country"].nunique() < 3:
+                save_run(d, cfg, {"pair": pair, "sens": name, "status": "too few countries"}, None, [], t0)
+                continue
+            terms = ["x"] + [f"x_l{lag}" for lag in range(1, L + 1)]
+            if s.get("leads"):
+                df = df.dropna(subset=["x_f1", "x_f2"])
+                terms = terms + ["x_f1", "x_f2"]
+            if s.get("country_trends"):
+                for c in sorted(df["country"].unique())[1:]:
+                    df[f"tr_{c}"] = (df["country"] == c) * (df["year"] - 2012.0)
+                terms = terms + [f"tr_{c}" for c in sorted(df["country"].unique())[1:]]
+            st = A.fe_fit(df, {}, terms)
+            lag_terms = [t for t in terms if t == "x" or t.startswith("x_l")]
+            res = {"pair": pair, "sens": name, "n_rows": len(df), "n_countries": int(df["country"].nunique()),
+                   "beta_cum": A.lincomb(st["res"], lag_terms)}
+            if s.get("leads"):
+                res["beta_leads"] = A.lincomb(st["res"], ["x_f1", "x_f2"])
+            if s.get("permute"):
+                rng = np.random.default_rng(20261202)
+                obs = res["beta_cum"]["est"]
+                cs = df["country"].unique()
+                perm = []
+                nperm = s["permute"] if mode == "full" else 19
+                xcols = ["x", "x_l1", "x_l2"]
+                for _ in range(nperm):
+                    mapping = dict(zip(cs, rng.permutation(cs)))
+                    src = df.set_index(["country", "year"])[xcols]
+                    pdf = df.copy()
+                    keys = list(zip(pdf["country"].map(mapping), pdf["year"]))
+                    vals = src.reindex(keys).to_numpy()
+                    pdf[xcols] = vals
+                    pdf = pdf.dropna(subset=xcols)
+                    try:
+                        perm.append(sum(A.fe_fit(pdf, {}, DL_TERMS, cov="none")["res"].params[t] for t in DL_TERMS))
+                    except Exception:
+                        pass
+                perm = np.array(perm)
+                res["permutation"] = {"n": len(perm), "p_two_sided": float((np.sum(np.abs(perm) >= abs(obs)) + 1) / (len(perm) + 1))}
+            save_run(d, cfg, res, None, [], t0)
+        print(f"[sens] {name} done", flush=True)
+
+
+def exp_loo(mode, args, pairs, n_boot):
+    ears, cons = load_data(mode)
+    panel, _ = build_panel(ears, cons)
+    for pair in pairs:
+        cfg = {"exp": "loo", "mode": mode, "pair": pair}
+        d = run_dir("loo", cfg, 0)
+        if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+            continue
+        t0 = time.time()
+        df = panel[(panel["pair"] == pair) & (panel["period"] == "dev")]
+        rows = []
+        for c in sorted(df["country"].unique()):
+            st = A.fe_fit(df[df["country"] != c], {}, DL_TERMS)
+            rows.append({"left_out": c, "beta_cum": A.lincomb(st["res"], DL_TERMS)["est"]})
+        t = pd.DataFrame(rows)
+        save_run(d, cfg, {"pair": pair, "min": float(t.beta_cum.min()), "max": float(t.beta_cum.max())}, t, [], t0)
+    print("[loo] done", flush=True)
+
+
+def exp_devcv(mode, args, pairs, n_boot):
+    """Inner rolling-origin tuning for M0-M6 (development data only); stores best configs + scales."""
+    ears, cons = load_data(mode)
+    panel, _ = build_panel(ears, cons)
+    for pair in pairs:
+        for name in ("M0", "M1", "M2", "M3", "M4", "M5", "M6"):
+            seeds = range(10) if (name == "M4" and mode == "full") else range(2 if name == "M4" else 1)
+            for seed in seeds:
+                cfg = {"exp": "devcv", "mode": mode, "pair": pair, "model": name}
+                d = run_dir("devcv", cfg, seed)
+                if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+                    continue
+                t0 = time.time()
+                pp = panel[panel["pair"] == pair]
+                best, err = inner_cv(pp, name, seed=seed)
+                mae = float(np.mean(np.abs(1 / (1 + np.exp(-err["eta"])) - err["R"] / err["N"]))) * 100
+                save_run(d, cfg, {"pair": pair, "model": name, "best_cfg": best, "inner_mae_pp": mae,
+                                  "scales": {int(k): float(v) for k, v in interval_scale(err).items()}},
+                         err, [], t0)
+        print(f"[devcv] {pair} done", flush=True)
+
+
+def load_devcv(mode, pair, name, seed):
+    cfg = {"exp": "devcv", "mode": mode, "pair": pair, "model": name}
+    with open(os.path.join(run_dir("devcv", cfg, seed), "metrics.json")) as f:
+        m = json.load(f)
+    return m["best_cfg"], {int(k): v for k, v in m["scales"].items()}
+
+
+def exp_release_test(mode, args, pairs, n_boot):
+    """Analysis C locked test: fit on 2005-2019, forecast 2020-2024 (conditional on observed consumption)."""
+    if not args.release or not args.reason:
+        print("[release_test] REFUSED: locked test needs --release and --reason", flush=True)
+        return
+    log_test_access("release_test", args.reason, mode)
+    ears, cons = load_data(mode)
+    panel, _ = build_panel(ears, cons)
+    for pair in pairs:
+        pp = panel[panel["pair"] == pair]
+        train, test = pp[pp["year"] <= DEV_END], pp[pp["year"] > DEV_END]
+        for name in ("M0", "M1", "M2", "M3", "M4", "M5", "M6"):
+            seeds = range(10) if (name == "M4" and mode == "full") else range(2 if name == "M4" else 1)
+            for seed in seeds:
+                cfg = {"exp": "release_test", "mode": mode, "pair": pair, "model": name}
+                d = run_dir("release_test", cfg, seed)
+                if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+                    continue
+                t0 = time.time()
+                best, scales = load_devcv(mode, pair, name, seed)
+                ev = evaluate(train, test, name, best, scales, seed=seed)
+                m = {"pair": pair, "model": name, "cfg": best, "n": len(ev),
+                     "mae_pp": float(ev["abs_err_pp"].mean()),
+                     "wmae_pp": float(np.average(ev["abs_err_pp"], weights=ev["N"])),
+                     "cover80": float(ev["cover80"].mean()), "cover95": float(ev["cover95"].mean()),
+                     "mean_log_score": float(ev["log_score"].mean())}
+                save_run(d, cfg, m, ev, [], t0)
+        print(f"[release_test] {pair} done", flush=True)
+
+
+EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
+               "devcv": exp_devcv, "release_test": exp_release_test}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["quick", "full"], default="quick")
+    ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--pairs", nargs="*", default=None)
+    ap.add_argument("--release", action="store_true")
+    ap.add_argument("--reason", default="")
+    ap.add_argument("--no-resume", dest="resume", action="store_false")
+    args = ap.parse_args()
+    pairs = args.pairs or (PRIMARY + SECONDARY if args.mode == "full" else PRIMARY)
+    pairs = [p for p in pairs if p in PAIRS]
+    n_boot = 1999 if args.mode == "full" else 20
+    for name, fn in EXPERIMENTS.items():
+        if args.only and name not in args.only:
+            continue
+        fn(args.mode, args, pairs, n_boot)
+
+
+if __name__ == "__main__":
+    main()

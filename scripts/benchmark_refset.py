@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """E.6.1: candidate reference set = Front Public Health research articles (Dec 2024-Nov 2026)
 on population-level AMR / antibiotic consumption, ranked by OpenAlex citations. Writes benchmark/reference_candidates.csv."""
-import csv, os, time, requests, xml.etree.ElementTree as ET
+import csv
+import os
+import time
+import xml.etree.ElementTree as ET
+
+import requests
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 Q = ('"Front Public Health"[ta] AND 2024/12/01:2026/11/30[dp] AND hasabstract NOT (review[pt] OR systematic review[pt] OR meta-analysis[pt]) '

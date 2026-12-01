@@ -48,20 +48,20 @@ def build_panel(ears: pd.DataFrame, cons: pd.DataFrame, max_lag: int = 2, min_is
     """Return (panel, flow) where flow counts rows dropped at each pre-registered step."""
     flow = {}
     e = ears[~ears["country"].isin(EXCLUDED_COUNTRIES)].copy()
-    flow["ears_rows_all"] = int(len(e))
+    flow["ears_rows_all"] = len(e)
     e = e[(e["year"] >= year_min) & (e["year"] <= year_max)]
-    flow["after_year_window"] = int(len(e))
+    flow["after_year_window"] = len(e)
     e = e[e["N"] >= min_isolates]
-    flow["after_min_isolates"] = int(len(e))
+    flow["after_min_isolates"] = len(e)
     x = add_exposure_terms(cons, max_lag=max_lag)
     m = e.merge(x, on=["country", "year"], how="inner")
-    flow["after_merge_consumption"] = int(len(m))
+    flow["after_merge_consumption"] = len(m)
     need = ["x"] + [f"x_l{lag}" for lag in range(1, max_lag + 1)]
     m = m.dropna(subset=need)
-    flow["after_complete_lags"] = int(len(m))
+    flow["after_complete_lags"] = len(m)
     dev_years = m[m["year"] <= DEV_END].groupby(["pair", "country"])["year"].nunique()
     ok = dev_years[dev_years >= MIN_DEV_YEARS].index
     m = m.set_index(["pair", "country"]).loc[lambda d: d.index.isin(ok)].reset_index()
-    flow["after_min_dev_years"] = int(len(m))
+    flow["after_min_dev_years"] = len(m)
     m["period"] = np.where(m["year"] <= DEV_END, "dev", "test")
     return m.sort_values(["pair", "country", "year"]).reset_index(drop=True), flow

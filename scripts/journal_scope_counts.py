@@ -2,7 +2,12 @@
 """D.4 scope fit: count recent (2025-12..2026-11) PubMed articles per journal that are
 population-level/computational AMR studies (surveillance, consumption, stewardship,
 time series, prediction models). Writes journal_selection/scope_counts.csv."""
-import csv, os, time, requests
+import csv
+import os
+import time
+
+import requests
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Q = ('(antimicrobial resistance[tiab] OR antibiotic resistance[tiab] OR antimicrobial consumption[tiab] OR antibiotic use[tiab] OR stewardship[tiab]) '
      'AND (surveillance[tiab] OR time series[tiab] OR forecast*[tiab] OR machine learning[tiab] OR prediction model*[tiab] OR ecological[tiab] OR consumption[tiab] OR interrupted[tiab] OR trend*[tiab])')

@@ -1,0 +1,24 @@
+{
+  "pair": "MRSA",
+  "model": "symmetric",
+  "target": -0.15,
+  "eu_change": -0.10091578975706361,
+  "eu_change_equal_w": -0.10788073172917978,
+  "eu_change_boot": {
+    "lo": -0.13103964486314656,
+    "hi": -0.07233969185233641,
+    "n_ok": 20,
+    "p_meets_target": 0.0
+  },
+  "verdict": "incoherent",
+  "required_reduction": -0.29,
+  "required_reduction_boot": {
+    "median": -0.295,
+    "lo": -0.37,
+    "hi": -0.24612499999999998,
+    "share_nan_unreachable": 0.0,
+    "share_within_20pct": 0.0
+  },
+  "n_countries": 12,
+  "runtime_s": 1.76
+}
