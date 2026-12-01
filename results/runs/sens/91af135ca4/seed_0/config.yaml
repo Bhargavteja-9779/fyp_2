@@ -1,0 +1,5 @@
+country_trends: true
+exp: sens
+mode: full
+pair: FQREC
+sens: country_trends
