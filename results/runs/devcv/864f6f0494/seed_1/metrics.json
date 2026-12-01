@@ -1,0 +1,18 @@
+{
+  "pair": "VREFM",
+  "model": "M4",
+  "best_cfg": {
+    "learning_rate": 0.03,
+    "max_depth": null,
+    "max_iter": 300,
+    "min_samples_leaf": 10,
+    "l2_regularization": 0.0
+  },
+  "inner_mae_pp": 4.801616486436913,
+  "scales": {
+    "1": 0.931371902887933,
+    "2": 1.1411320856522544,
+    "3": 1.2285200251222281
+  },
+  "runtime_s": 20.96
+}

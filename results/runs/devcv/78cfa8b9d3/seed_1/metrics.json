@@ -1,0 +1,18 @@
+{
+  "pair": "CRKP",
+  "model": "M4",
+  "best_cfg": {
+    "learning_rate": 0.1,
+    "max_depth": null,
+    "max_iter": 300,
+    "min_samples_leaf": 10,
+    "l2_regularization": 1.0
+  },
+  "inner_mae_pp": 2.1208488455489114,
+  "scales": {
+    "1": 1.04316598562012,
+    "2": 1.3418949370814715,
+    "3": 1.3967633479038588
+  },
+  "runtime_s": 26.72
+}

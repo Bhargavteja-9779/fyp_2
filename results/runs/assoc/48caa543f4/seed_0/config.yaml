@@ -1,0 +1,6 @@
+exp: assoc
+lags: 2
+mode: full
+n_boot: 1999
+pair: CRPA
+period: dev
