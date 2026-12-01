@@ -5,3 +5,4 @@
 - 2026-12-01T16:24:27Z P0: timelines for 29 journals; 6 with median <=90 d; Front Microbiol (61 d, JIF 5.8 Q1) selected; Front PH fallback.
 - 2026-12-01T16:24:27Z Env fyp_2 extended with journal/Clarivate hosts (user-approved).
 - 2026-12-01T16:27:57Z D.6 done; target switched to Frontiers in Public Health (IDEP section) after scope exclusions found in Front Microbiol section page.
+- 2026-12-01T16:28:45Z E.2b: siblings fyp_1 (Front PH, no topic) and fyp_3 (P0) read; no overlap yet.
