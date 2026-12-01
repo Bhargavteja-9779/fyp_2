@@ -1,0 +1,149 @@
+# Pre-registration v1 — committed 2026-12-01 (tag `prereg-v1`)
+
+Status at registration: EARS-Net resistance data downloaded and inspected for structure only (variables, years,
+countries; one country's MRSA counts viewed to check format). Consumption data (ESAC-Net) NOT yet extracted. No
+exposure–outcome association, model fit or forecast had been computed. Any later change goes in "Deviations".
+
+## 1. Hypothesis
+H1. Within EU/EEA countries, year-to-year changes in total human antibacterial consumption (ATC J01, DDD per
+1 000 inhabitants per day) are positively associated with the resistant proportion of the three EU-target
+bloodstream-infection (BSI) pathogen–drug pairs over the following 0–2 years, but the association is too weak for
+the −20% consumption target alone to deliver the 2030 resistance-incidence targets (−15% MRSA, −10% 3GC-resistant
+*E. coli*, −5% carbapenem-resistant *K. pneumoniae*), with the shortfall largest for carbapenem-resistant *K. pneumoniae*.
+
+## 2. Research questions → analyses
+- RQ1 (association). What is the within-country association (elasticity) between total J01 consumption and the
+  log-odds of resistance for each target pair, accounting for lags 0–2? → Analysis A (primary model).
+- RQ2 (asymmetry). Does resistance respond less to consumption decreases than to increases? → Analysis B.
+- RQ3 (predictive validity). Does adding consumption improve out-of-sample forecasts of resistance over
+  consumption-free baselines, in a locked later period that contains the 2020–2021 consumption drop and in an
+  independent non-EU dataset? → Analyses C and D.
+- RQ4 (target coherence). If each country follows a linear path to −20% consumption by 2030 (vs 2019), what change
+  in resistant-BSI incidence is implied, and how does it compare with each resistance target? What consumption
+  reduction would be needed for each target via consumption alone? → Analysis E.
+- RQ5 (robustness). Are conclusions stable to lag length, exposure definition (sector/class), sample restrictions,
+  covariates, country-specific trends and placebo tests? → Analysis F.
+
+## 3. Data (versions pinned)
+- Resistance: ECDC Surveillance Atlas, EARS-Net dataset `2025.AMR.YEARLY.SDW9` (Atlas dataset Id 2080),
+  downloaded 2026-12-01, sha256 644176b2…99cf (data/raw_manifest.csv). Counts of resistant (R) and tested isolates
+  from invasive (blood/CSF) isolates. Licence CC BY 4.0.
+- Consumption: ESAC-Net values transcribed from ECDC annual epidemiological reports (newest vintage per
+  country-year; provenance per value in data/derived/esac_consumption_long.csv). Primary exposure: total J01
+  (community + hospital); where a country reports total care only, that total is used (flagged).
+- Independent validation: WHO GHO indicators `AMR_INFECT_MRSA`, `AMR_INFECT_ECOLI` (GLASS, % resistant among BSI,
+  2016–2023) and `GLASSAMC_TC` (total antibiotic consumption, DDD/1000/day, 2016–2024), restricted to countries
+  NOT in EU/EEA/UK (to keep the set independent of EARS-Net/ESAC-Net).
+- Population (for incidence translation): EARS-Net does not report surveillance population coverage; incidence
+  is therefore handled by decomposition (Section 8), not by dividing isolate counts by population.
+
+## 4. Units, inclusion and exclusion
+- Unit of analysis: country-year for each pathogen–drug pair.
+- Countries: EU/EEA countries reporting to both networks; Liechtenstein excluded (not in ESAC-Net); UK included
+  for years reported to both networks.
+- Years: 2005–2024 (earlier years excluded: early EARS-Net coverage and reporting were heterogeneous). If ESAC
+  data for a country start later, its series starts later.
+- Country-year included if ≥ 30 tested isolates for that pair and exposure available for lags 0–2.
+- Pair–country series included in the model if ≥ 8 included years in the development period.
+- 2025 EARS-Net values are excluded (consumption for 2025 unavailable; 2025 data may be provisional).
+
+## 5. Pathogen–drug pairs and outcome definitions
+Primary (EU targets): *S. aureus* meticillin-resistant (MRSA); *E. coli* resistant to third-generation
+cephalosporins (3GCREC); *K. pneumoniae* resistant to carbapenems (CRKP).
+Secondary: *E. coli* fluoroquinolone-R; *K. pneumoniae* 3GC-R; *P. aeruginosa* carbapenem-R; *Acinetobacter* spp.
+carbapenem-R; *E. faecium* vancomycin-R.
+Outcome: number resistant R out of N tested, as reported by EARS-Net (category R; I not counted as resistant).
+Breakpoints: country laboratories used CLSI or EUCAST of the time; EARS-Net reports interpreted results. Breakpoint
+heterogeneity is addressed by country fixed effects (time-invariant part) and a sensitivity analysis restricted
+to 2011–2024 (after most laboratories adopted EUCAST) and one excluding 2019 onwards for *K. pneumoniae*
+carbapenems (EUCAST 2019 category redefinition affects I, not R; check is a sensitivity only).
+
+## 6. Exposure
+x_ct = ln(total J01 DDD/1000/day). Lags 0, 1, 2 (primary). Effects summarised as the cumulative coefficient
+β_cum = β0 + β1 + β2 (change in log-odds per unit change in log consumption sustained for 3 years).
+
+## 7. Models
+Analysis A (primary). Binomial GLM with logit link, quasi-likelihood overdispersion, weights N:
+logit p_ct = α_c + γ_t + Σ_{l=0..2} β_l x_{c,t−l}
+α_c country fixed effects; γ_t year fixed effects (common shocks, EU-wide breakpoint/reporting changes).
+Inference: country-clustered standard errors (CR1) and wild cluster bootstrap (Rademacher weights, 1 999 replicates,
+seed 20261201) for β_cum; the bootstrap CI is primary when they differ. Fitted separately per pair.
+Analysis B (asymmetry). Partial-sum decomposition: x_ct = x_c,t0 + Σ Δ⁺ + Σ Δ⁻ (positive and negative year-on-year
+changes); model with X⁺ and X⁻ cumulative sums at lags 0–2 replacing x; test β⁺_cum = β⁻_cum (Wald, cluster-robust).
+Analysis C (temporal predictive validation, locked). Development: 2005–2019. Locked test: 2020–2024. Each model is
+fitted on development data only and forecasts 2020–2024 using observed consumption (conditional forecasts; the
+question is whether the exposure–response explains realised resistance). Metrics: mean absolute error in
+percentage points of resistant proportion (primary), isolate-weighted MAE, coverage of 80% and 95% prediction
+intervals (parametric bootstrap from the binomial-overdispersion model; empirical residual quantiles for ML),
+log predictive score (binomial). Comparison per pair via paired differences in absolute error over country-years,
+with cluster bootstrap CI (by country, 1 999 reps).
+Models compared (identical data, same development period, same tuning budget of 20 configurations each, tuned
+by rolling-origin inner validation within 2005–2019: train to year Y, validate Y+1..Y+3 for Y = 2013..2016):
+ M0 persistence (last observed proportion);
+ M1 country-specific linear trend on logit scale;
+ M2 local-level/linear-trend exponential smoothing per series (ETS on logit);
+ M3 two-way FE binomial model without consumption (country effects + year effects; future year effects
+    extrapolated by the mean change over the last 3 development years);
+ M4 gradient boosting (scikit-learn HistGradientBoostingRegressor) on logit p with lagged outcome, lagged
+    consumption, country one-hot and year;
+ M5 proposed: Analysis A model (FE + distributed-lag consumption), year effects extrapolated as in M3;
+ M6 proposed asymmetric: Analysis B model.
+ (Current practice for target monitoring = M0/M1-type extrapolation, as used in ECDC progress reports.)
+Analysis D (independent validation, non-EU GLASS). Fit Analysis A model (lags 0–1 given short series) to WHO GLASS
+non-EU country-years 2016–2023 for MRSA and 3GCREC (CRKP not available) using GLASS-AMC total consumption; outcome
+is the reported %, modelled with a fractional logit (no counts available). Compare β_cum with the EU estimate
+(difference and 95% CI). Also: temporal holdout 2022–2023 with models fitted to 2016–2021 (M0, M1, M3, M5).
+Analysis E (target scenarios). For each country with 2019 data: scenario S1 consumption declines linearly from
+2019 level to 0.8 × 2019 by 2030; counterfactual S0 consumption held at the 2019 level. Predicted p_c,2030 under S1
+and S0 from Analysis A (development fit), all other terms equal (country effect, year effect frozen at 2019).
+Consumption-attributable relative change in resistant-BSI incidence for country c:
+ ΔR_c = p_c,2030(S1)/p_c,2030(S0) − 1, under the assumption that total BSI incidence (resistant + susceptible) is
+ unaffected by consumption. EU-level: weighted by 2019 resistant isolate counts (sensitivity: population weights).
+ Compare ΔR_EU with target (−15%, −10%, −5%). Uncertainty: cluster bootstrap over countries (1 999 reps).
+ Inverse problem: consumption reduction r* such that ΔR_EU = target; report r* with bootstrap CI and the share of
+ bootstrap replicates with r* ≤ 20%.
+ Supplementary: S2 = asymmetric model (decrease coefficients), S3 = full-period (2005–2024) refit.
+Analysis F (robustness/sensitivity; all on development data unless stated): lags 0–1 and 0–4; level exposure
+(DDD) instead of log; community-only and hospital-only exposure; class-specific exposure where available
+(J01D for 3GCREC/CRKP, J01M for E. coli FQ-R, J01C/J01F for MRSA); country-specific linear trends added;
+covariate adjustment (ln GDP per capita, if obtainable from an open source); excluding countries with total-care-only
+or reimbursement-only consumption data; restricted to 2011–2024; minimum isolates 100; leave-one-country-out
+influence on β_cum; placebo leads (x_{t+1}, x_{t+2} added — expect null); permutation placebo (consumption series
+randomly reassigned across countries, 999 permutations, seed 20261202).
+
+## 8. Confounding (DAG, text form)
+Consumption_t → Resistance_t+l. Common causes: health-system/infection-control capacity (IPC), economic
+development, population age structure, surveillance coverage/testing intensity, laboratory standards. Time-invariant
+components absorbed by country FE; EU-wide shocks by year FE. Time-varying IPC and testing intensity remain
+unmeasured → ecological, conditional association; no causal claim. Reverse causation (resistance → broader
+consumption) is possible; placebo leads diagnose it. Interpretation will use "associated with"/"implied by the
+model", never "caused".
+
+## 9. Multiplicity
+Three primary pairs: Holm correction for the three β_cum tests (H0: β_cum = 0) and for the three asymmetry tests.
+Secondary pairs and sensitivity analyses reported as estimates with 95% CIs, unadjusted, labelled exploratory.
+
+## 10. Missing data
+No imputation of outcome or exposure. Country-years lacking either are excluded; numbers excluded at each step are
+reported in the flow diagram. Sensitivity: none planned beyond restriction analyses.
+
+## 11. Seeds
+Bootstrap seed 20261201; permutation seed 20261202; ML seeds 0–9 (M4 reported as mean ± SD over 10 seeds).
+
+## 12. Stopping rules and failure criteria
+- RQ1 "supported" if Holm-adjusted p < 0.05 and β_cum > 0; "not supported" otherwise (reported as a null).
+- RQ3: consumption "adds predictive value" for a pair if M5 or M6 MAE is lower than the best consumption-free model
+  (M0–M3) with the 95% CI of the paired difference excluding 0. Otherwise reported as no added value.
+- RQ4: "targets coherent" for a pair if the upper 95% bound of ΔR_EU is below (more negative than or equal to) the
+  target reduction; "incoherent" if the lower 95% bound is above it; else "indeterminate".
+- Failure of the study as designed: fewer than 15 countries with ≥ 8 development years for a primary pair → that
+  pair is reported descriptively only.
+- Locked test (2020–2024) and the independent GLASS holdout are evaluated only in release runs; every access is
+  logged in results/test_access_log.csv; `run_all.py` refuses without `--release --reason`.
+
+## 13. Reporting
+STROBE + RECORD (routinely collected aggregated data) checklist as supplementary material; TRIPOD+AI items
+used where relevant to the forecasting comparison.
+
+## Deviations
+(none yet)

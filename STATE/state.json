@@ -1,6 +1,6 @@
 {
-  "phase": "P4_literature",
-  "step": "4.1_matrix",
+  "phase": "P5_data",
+  "step": "F.3_datasets",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -10,9 +10,11 @@
     "1",
     "2",
     "3",
-    "4.2"
+    "4.2",
+    "4.3",
+    "F.2"
   ],
-  "next_action": "E.4 literature matrix (>=40 papers) via subagent; data feasibility review; then E.6 benchmark reference set",
+  "next_action": "Await ESAC-Net extraction (subagent); then DATASETS.md, get_data.py, preprocessing, leakage audit, run_all.py",
   "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
   "topic": "Coherence of EU 2030 antimicrobial consumption and resistance targets: lagged asymmetric country-panel models of consumption -> resistant BSI incidence (MRSA, 3GC-R E. coli, CR K. pneumoniae), validated out-of-sample, with target scenarios",
@@ -33,5 +35,5 @@
   "session_seq": 1,
   "working_branch": "claude/amazing-albattani-bepjw7",
   "last_commit": null,
-  "updated_utc": "2026-12-01T16:34:14Z"
+  "updated_utc": "2026-12-01T16:43:52Z"
 }
