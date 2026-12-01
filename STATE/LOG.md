@@ -12,3 +12,4 @@
 - 2026-12-01T16:44:44Z E.4 literature matrix: 55 papers, 55 DOIs verified via Crossref; no paper tests target coherence.
 - 2026-12-01T16:57:49Z G.1 pipeline complete in quick mode; Analysis D added; HANDOFF refreshed. Waiting for ESAC extraction.
 - 2026-12-01T17:44:05Z ESAC extraction reviewed; exposure rebuilt from machine-readable sources (deviation logged); leakage audit PASS; 21 countries per primary pair.
+- 2026-12-01T22:15:48Z J.2b real reviewer patterns: 69 reports / 19 papers (PLOS, eLife via PMC), 23 patterns.
