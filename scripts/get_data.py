@@ -26,6 +26,8 @@ FILES = {
     "data/raw/who_gho/AMR_INFECT_MRSA.csv": None,
     "data/raw/who_gho/AMR_INFECT_ECOLI.csv": None,
     "data/raw/who_gho/GLASSAMC_TC.csv": None,
+    "data/raw/owid/gdp_pc_worldbank.csv": ["curl", "-s", "-o", "data/raw/owid/gdp_pc_worldbank.csv",
+                                          "https://ourworldindata.org/grapher/gdp-per-capita-worldbank.csv?v=1&csvType=full&useColumnShortNames=true"],
 }
 
 

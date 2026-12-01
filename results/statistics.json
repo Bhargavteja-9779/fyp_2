@@ -1,0 +1,12 @@
+{
+ "holm.asymmetry.MRSA": {
+  "p_holm": 0.4111,
+  "p_raw": 0.4111,
+  "reject_0.05": false
+ },
+ "holm.beta_cum.MRSA": {
+  "p_holm": 0.0002,
+  "p_raw": 0.0002,
+  "reject_0.05": true
+ }
+}

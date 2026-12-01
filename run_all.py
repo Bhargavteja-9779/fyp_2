@@ -163,7 +163,14 @@ SENS = {
     "lags01": {"max_lag": 1}, "lags04": {"max_lag": 4}, "level_exposure": {"level": True},
     "community": {"indicator": "J01_community"}, "hospital": {"indicator": "J01_hospital"},
     "country_trends": {"country_trends": True}, "y2011": {"year_min": 2011}, "min100": {"min_isolates": 100},
-    "leads_placebo": {"leads": True}, "permutation": {"permute": 999},
+    "leads_placebo": {"leads": True}, "permutation": {"permute": 999}, "gdp": {"gdp": True},
+    # class-specific exposure (pre-registered mapping, PREREGISTRATION Analysis F)
+    "class_J01D": {"indicator": "J01D_community", "pairs": ["3GCREC", "CRKP", "3GCRKP"]},
+    "class_J01M": {"indicator": "J01M_community", "pairs": ["FQREC"]},
+    "class_J01C": {"indicator": "J01C_community", "pairs": ["MRSA"]},
+    "class_J01F": {"indicator": "J01F_community", "pairs": ["MRSA"]},
+    # exploratory (not pre-registered): hospital carbapenem use for carbapenem resistance
+    "explor_J01DH": {"indicator": "J01DH_hospital", "pairs": ["CRKP", "CRPA", "CRACI"]},
 }
 
 
@@ -171,6 +178,8 @@ def exp_sensitivity(mode, args, pairs, n_boot):
     from amrtargets.preprocessing.panel import build_panel as bp
     for name, s in SENS.items():
         for pair in pairs:
+            if "pairs" in s and pair not in s["pairs"]:
+                continue
             cfg = {"exp": "sens", "mode": mode, "pair": pair, "sens": name, **s}
             d = run_dir("sens", cfg, 0)
             if os.path.exists(os.path.join(d, "DONE")) and args.resume:
@@ -194,6 +203,10 @@ def exp_sensitivity(mode, args, pairs, n_boot):
             if s.get("leads"):
                 df = df.dropna(subset=["x_f1", "x_f2"])
                 terms = terms + ["x_f1", "x_f2"]
+            if s.get("gdp"):
+                from amrtargets.data.load import load_gdp
+                df = df.merge(load_gdp(), on=["country", "year"], how="left").dropna(subset=["lgdp"])
+                terms = terms + ["lgdp"]
             if s.get("country_trends"):
                 for c in sorted(df["country"].unique())[1:]:
                     df[f"tr_{c}"] = (df["country"] == c) * (df["year"] - 2012.0)

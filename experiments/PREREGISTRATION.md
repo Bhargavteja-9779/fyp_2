@@ -171,3 +171,10 @@ used where relevant to the forecasting comparison.
 - 2026-12-01 (pipeline fix, before any results were viewed): exposure terms use each country's latest contiguous
   run of consumption years (isolated earlier years separated by a gap, e.g. NL 1997–2002, NO 1998, LV 2002,
   IT 2005, are dropped) so that the asymmetric partial sums have a single anchor and all models share one sample.
+- 2026-12-01 (after viewing development-period association results for total J01): implemented the
+  pre-registered class-specific sensitivity analyses (community J01D → 3GCREC, CRKP, 3GCRKP; J01M → FQREC;
+  J01C and J01F → MRSA; class series 2009–2022 from xlsx annexes) and the pre-registered GDP covariate model
+  (ln GDP per capita PPP, World Bank via Our World in Data). These were specified in v1 but not yet coded.
+  ADDED, NOT pre-registered (exploratory, labelled as such): hospital carbapenem consumption (J01DH) for
+  carbapenem-resistant K. pneumoniae, P. aeruginosa and Acinetobacter. Motivation: the total-J01 association for
+  MRSA and 3GCREC was negative within countries, so a class-matched exposure is needed to interpret it.

@@ -47,8 +47,28 @@ def load_ears(path: str = EARS_FILE) -> pd.DataFrame:
     return out.sort_values(["pair", "country", "year"]).reset_index(drop=True)
 
 
-def load_esac(path: str = ESAC_PANEL, indicator: str = "J01_total") -> pd.DataFrame:
-    """Return country, year, ddd (DDD per 1000 inhabitants per day) for one ESAC-Net indicator."""
+ESAC_CLASS = os.path.join(ROOT, "data", "derived", "esac_consumption_panel.csv")
+ISO3_TO_ECDC = {"AUT": "AT", "BEL": "BE", "BGR": "BG", "HRV": "HR", "CYP": "CY", "CZE": "CZ", "DNK": "DK", "EST": "EE",
+                "FIN": "FI", "FRA": "FR", "DEU": "DE", "GRC": "EL", "HUN": "HU", "IRL": "IE", "ITA": "IT", "LVA": "LV",
+                "LTU": "LT", "LUX": "LU", "MLT": "MT", "NLD": "NL", "POL": "PL", "PRT": "PT", "ROU": "RO", "SVK": "SK",
+                "SVN": "SI", "ESP": "ES", "SWE": "SE", "ISL": "IS", "NOR": "NO", "GBR": "UK", "LIE": "LI"}
+
+
+def load_gdp() -> pd.DataFrame:
+    """ln GDP per capita (PPP, constant international $; World Bank via Our World in Data)."""
+    d = pd.read_csv(os.path.join(ROOT, "data", "raw", "owid", "gdp_pc_worldbank.csv"))
+    d = d[d["code"].isin(ISO3_TO_ECDC)].copy()
+    d["country"] = d["code"].map(ISO3_TO_ECDC)
+    d["lgdp"] = np.log(d["ny_gdp_pcap_pp_kd"])
+    return d[["country", "year", "lgdp"]]
+
+
+def load_esac(path: str | None = None, indicator: str = "J01_total") -> pd.DataFrame:
+    """Return country, year, ddd (DDD per 1000 inhabitants per day) for one ESAC-Net indicator.
+    J01 total/community/hospital come from the machine-readable exposure file; class-level
+    indicators (e.g. J01D_community) from the newest-vintage panel (all from xlsx annexes)."""
+    if path is None:
+        path = ESAC_PANEL if indicator in ("J01_total", "J01_community", "J01_hospital") else ESAC_CLASS
     d = pd.read_csv(path)
     d = d[d["indicator"] == indicator].copy()
     d = d.rename(columns={"country_code": "country", "value": "ddd"})
