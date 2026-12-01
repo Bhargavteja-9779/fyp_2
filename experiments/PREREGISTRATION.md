@@ -168,3 +168,6 @@ used where relevant to the forecasting comparison.
   Before 2010 fewer than 25 countries have total consumption, so in practice exposure series start 2008–2010
   and outcome years start 2010–2012 (covered by §4: "If ESAC data for a country start later, its series starts
   later"); the development period therefore spans roughly 2010–2019.
+- 2026-12-01 (pipeline fix, before any results were viewed): exposure terms use each country's latest contiguous
+  run of consumption years (isolated earlier years separated by a gap, e.g. NL 1997–2002, NO 1998, LV 2002,
+  IT 2005, are dropped) so that the asymmetric partial sums have a single anchor and all models share one sample.

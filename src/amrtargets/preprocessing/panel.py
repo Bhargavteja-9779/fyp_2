@@ -23,6 +23,11 @@ def add_exposure_terms(cons: pd.DataFrame, max_lag: int = 2) -> pd.DataFrame:
     """
     out = []
     for c, g in cons.sort_values(["country", "year"]).groupby("country"):
+        # keep the latest contiguous run of years only (partial sums need one anchor per country)
+        yrs = g["year"].to_numpy()
+        breaks = np.where(np.diff(yrs) != 1)[0]
+        if len(breaks):
+            g = g[g["year"] >= yrs[breaks[-1] + 1]]
         g = g.set_index("year").reindex(range(g["year"].min(), g["year"].max() + 1))
         g["country"] = c
         g["x"] = np.log(g["ddd"])
