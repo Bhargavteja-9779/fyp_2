@@ -7,3 +7,4 @@
 - 2026-12-01T16:27:57Z D.6 done; target switched to Frontiers in Public Health (IDEP section) after scope exclusions found in Front Microbiol section page.
 - 2026-12-01T16:28:45Z E.2b: siblings fyp_1 (Front PH, no topic) and fyp_3 (P0) read; no overlap yet.
 - 2026-12-01T16:33:10Z E.1 searches (20 queries) logged; E.2 17 candidates; E.3 kill test -> candidate 1 (EU target coherence) survives.
+- 2026-12-01T16:34:14Z E.5 novelty map v1: target-coherence gap confirmed (ECDC/OECD monitor or microsimulate only).
