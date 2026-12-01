@@ -1,0 +1,18 @@
+{
+  "pair": "CRACI",
+  "model": "M4",
+  "best_cfg": {
+    "learning_rate": 0.03,
+    "max_depth": null,
+    "max_iter": 300,
+    "min_samples_leaf": 10,
+    "l2_regularization": 0.0
+  },
+  "inner_mae_pp": 20.729315761406042,
+  "scales": {
+    "1": 1.8550843963334078,
+    "2": 1.9231669950903096,
+    "3": 2.0604594914500076
+  },
+  "runtime_s": 8.93
+}
