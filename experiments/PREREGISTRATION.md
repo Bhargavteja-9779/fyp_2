@@ -147,3 +147,8 @@ used where relevant to the forecasting comparison.
 
 ## Deviations
 (none yet)
+- 2026-12-01 (before any data analysis; consumption not yet extracted): the wild cluster bootstrap in Analysis A is
+  replaced by a country-level pairs cluster bootstrap (resample countries with replacement, refit the GLM, 1 999
+  replicates, seed 20261201, percentile CI). Reason: the wild cluster bootstrap is defined for linear models; its
+  score-based variant for GLMs with many fixed effects is not implemented in the pinned software, and an ad hoc
+  version would be harder to verify. CR1 cluster-robust intervals are reported alongside.
