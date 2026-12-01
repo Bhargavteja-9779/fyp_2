@@ -1,0 +1,5 @@
+exp: sens
+max_lag: 4
+mode: full
+pair: CRACI
+sens: lags04

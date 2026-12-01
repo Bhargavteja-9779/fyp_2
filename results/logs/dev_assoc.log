@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "/home/user/fyp_2/run_all.py", line 375, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/fyp_2/run_all.py", line 371, in main
+    fn(args.mode, args, pairs, n_boot)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/fyp_2/run_all.py", line 112, in exp_assoc
+    b = A.fit_assoc(df, ASYM_TERMS)
+  File "/home/user/fyp_2/src/amrtargets/statistics/association.py", line 29, in fit_assoc
+    st = fe_fit(df, {}, terms)
+  File "/home/user/fyp_2/src/amrtargets/models/models.py", line 130, in fe_fit
+    mod = sm.GLM(yv, X, family=sm.families.Binomial(), var_weights=train["N"].to_numpy(float))
+  File "/usr/local/lib/python3.13/site-packages/statsmodels/genmod/generalized_linear_model.py", line 335, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        endog,
+        ^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/statsmodels/base/model.py", line 287, in __init__
+    super().__init__(endog, exog, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/statsmodels/base/model.py", line 102, in __init__
+    self.data = self._handle_data(endog, exog, missing, hasconst, **kwargs)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/statsmodels/base/model.py", line 143, in _handle_data
+    data = handle_data(endog, exog, missing, hasconst, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/statsmodels/base/data.py", line 747, in handle_data
+    return klass(endog, exog=exog, missing=missing, hasconst=hasconst, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/statsmodels/base/data.py", line 90, in __init__
+    self._handle_constant(hasconst)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/statsmodels/base/data.py", line 139, in _handle_constant
+    raise MissingDataError("exog contains inf or nans")
+statsmodels.tools.sm_exceptions.MissingDataError: exog contains inf or nans
