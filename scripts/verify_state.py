@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRED = {
     "C.1": ["MASTER_PROMPT.md", "CLAUDE.md", "STATE/project.json", "STATE/HANDOFF.md",
             "STATE/LOG.md", "STATE/DECISIONS.md", "STATE/NEGATIVE_RESULTS.md"],
-    "0.1": ["journal_selection/candidates.csv"],
+    "0.1": ["journal_selection/scores.csv"],
     "0.2": ["journal_selection/timeline_samples/*.csv", "journal_selection/timeline_summary.csv"],
     "0.3": ["journal_selection/journal_comparison.md", "journal_selection/journal_verification.md",
             "journal_selection/selected_journal.md"],

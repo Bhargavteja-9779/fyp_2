@@ -2,3 +2,5 @@
 - 2026-12-01T16:14:14Z C.0: fetched all branches; repo empty, no STATE/state.json anywhere -> new project (C.1).
 - 2026-12-01T16:14:14Z Network limited to package registries; created environment fyp_2 with research hosts (user-approved).
 - 2026-12-01T16:14:14Z C.1: wrote MASTER_PROMPT.md, CLAUDE.md, STATE/project.json, STATE files, scaffold.
+- 2026-12-01T16:24:27Z P0: timelines for 29 journals; 6 with median <=90 d; Front Microbiol (61 d, JIF 5.8 Q1) selected; Front PH fallback.
+- 2026-12-01T16:24:27Z Env fyp_2 extended with journal/Clarivate hosts (user-approved).

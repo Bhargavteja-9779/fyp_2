@@ -1,0 +1,18 @@
+# Selected journal
+- TARGET JOURNAL: Frontiers in Microbiology
+- PUBLISHER: Frontiers Media SA (Lausanne, Switzerland) — not MDPI
+- SECTION: Antimicrobials, Resistance and Chemotherapy (fallback journal: Frontiers in Public Health, Infectious Diseases: Epidemiology and Prevention)
+- ISSN: 1664-302X (electronic)
+- JCR CATEGORY: Microbiology
+- QUARTILE: Q1 (JCR 2025, June 2026 release; per publisher impact page; rank 38/163 per aggregator, unverified)
+- JIF (2025): 5.8
+- MEASURED MEDIAN SUBMISSION→ACCEPTANCE: 61 days (n=207 research articles with abstract, IQR 44–84.5); AMR-topic subset 61.5 days (n=120, IQR 46.5–86)
+- % ≤ 60 d: 49.3% ; % ≤ 90 d: 80.7% (all research items)
+- APC: CHF 3,150 for Original Research (secondary source; verify in D.6)
+- ARTICLE TYPE: Original Research
+- WORD LIMIT: 12,000 (secondary source; verify in D.6)
+- KEY AUTHOR GUIDELINES: see author_guidelines.md (D.6)
+- REQUIRED REPORTING GUIDELINES: to be determined by design (STROBE/RECORD for routinely collected surveillance data; TRIPOD+AI if a prediction model)
+- KEY REJECTION RISKS: perceived as "descriptive surveillance"; microbiology reviewers expecting molecular data (excluded by B2); Frontiers' high-volume reputation does not affect the Q1 filter but humans may weigh it.
+- UNVERIFIABLE ITEMS: JCR category rank from Clarivate directly; WoS hold status (no public list); published-papers-only timeline bias (true author experience is longer).
+- Limitation: timelines are from accepted papers only and therefore underestimate the time to a decision for all submissions.
