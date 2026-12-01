@@ -1,0 +1,10 @@
+data/raw/
+data/restricted/
+*.parquet
+*.zip
+__pycache__/
+*.pyc
+.venv/
+.env
+*.log.tmp
+.ipynb_checkpoints/

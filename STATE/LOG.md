@@ -1,0 +1,4 @@
+# LOG (append-only, UTC)
+- 2026-12-01T16:14:14Z C.0: fetched all branches; repo empty, no STATE/state.json anywhere -> new project (C.1).
+- 2026-12-01T16:14:14Z Network limited to package registries; created environment fyp_2 with research hosts (user-approved).
+- 2026-12-01T16:14:14Z C.1: wrote MASTER_PROMPT.md, CLAUDE.md, STATE/project.json, STATE files, scaffold.
