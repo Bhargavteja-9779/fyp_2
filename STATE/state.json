@@ -1,19 +1,24 @@
 {
-  "phase": "P2_landscape",
-  "step": "2_landscape",
+  "phase": "P4_literature",
+  "step": "4.1_matrix",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
     "0.1",
     "0.2",
     "0.3",
-    "1"
+    "1",
+    "2",
+    "3"
   ],
-  "next_action": "E.2b sibling check (fyp_1) then E.1 landscape searches logged to literature/search_log.csv",
+  "next_action": "Await data feasibility report; E.5 prior-art defence for target-coherence question; E.4 literature matrix (>=40 papers)",
   "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
-  "topic": null,
-  "datasets": [],
+  "topic": "Coherence of EU 2030 antimicrobial consumption and resistance targets: lagged asymmetric country-panel models of consumption -> resistant BSI incidence (MRSA, 3GC-R E. coli, CR K. pneumoniae), validated out-of-sample, with target scenarios",
+  "datasets": [
+    "ECDC EARS-Net (Surveillance Atlas)",
+    "ECDC ESAC-Net consumption"
+  ],
   "review_round": 0,
   "open_fatal": 0,
   "open_major": 0,
@@ -27,5 +32,5 @@
   "session_seq": 1,
   "working_branch": "claude/amazing-albattani-bepjw7",
   "last_commit": null,
-  "updated_utc": "2026-12-01T16:27:57Z"
+  "updated_utc": "2026-12-01T16:33:10Z"
 }
