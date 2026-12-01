@@ -1,0 +1,18 @@
+{
+  "pair": "FQREC",
+  "model": "M4",
+  "best_cfg": {
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "max_iter": 100,
+    "min_samples_leaf": 10,
+    "l2_regularization": 0.0
+  },
+  "inner_mae_pp": 3.368130625855126,
+  "scales": {
+    "1": 0.1972897042674223,
+    "2": 0.2350895752881221,
+    "3": 0.28300360595630236
+  },
+  "runtime_s": 27.14
+}
