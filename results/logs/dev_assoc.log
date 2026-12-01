@@ -2,3 +2,4 @@
 [assoc] 3GCREC: beta_cum=-0.991 boot95=(-1.688,-0.349)
 [assoc] CRKP: beta_cum=3.270 boot95=(-6.549,9.905)
 [assoc] FQREC: beta_cum=-0.629 boot95=(-1.321,0.162)
+[assoc] 3GCRKP: beta_cum=0.054 boot95=(-1.586,1.155)
