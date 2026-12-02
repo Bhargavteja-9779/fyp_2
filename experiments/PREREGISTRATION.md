@@ -206,3 +206,19 @@ A1.5 Previously pre-registered but not yet run: exclusion of countries with tota
      Analysis E; GLASS minus EU β_cum difference with 95% CI. p-values for the primary tests use t(G−1).
 A1.6 (2026-12-02, post hoc, after review R01-2/R02-4): class-specific exposures J01D (community) and J01M
      (community) for MRSA, the classes implicated by earlier European studies.
+
+## Amendment A2 — 2026-12-02T18:26:49Z (after reviews R04–R07; before running the analyses below; all post hoc)
+A2.1 β* sensitivity: equal country weights; immediate sustained −20% cut from 2020 instead of a linear path;
+     lags 0–4 model (refitted β* and β_cum on its own sample).
+A2.2 Multiverse verdict at the specification-set level: share of specifications whose upper 95% bound lies below
+     β* (a one-sided test, at the 2.5% level, of β_cum < β*: "target not supported"), share whose lower bound is at
+     or above β* ("supported"), remainder "not determinable"; reported together with point-estimate shares.
+A2.3 Long-difference estimators: per country, change in empirical logit of resistance vs change in log total J01
+     between 2010 and 2019 (all primary countries) and 2005 and 2019 (countries with data), OLS with HC3 errors,
+     unweighted and isolate-weighted.
+A2.4 Plain-language translation: EU-level change in resistant BSI incidence implied by a −20% cut at (i) the primary
+     upper 95% bound and (ii) the largest estimate in the multiverse ("best case supported by the data").
+A2.5 Influence of weighting: share of total binomial weight held by the three largest countries; primary model
+     refitted without them.
+A2.6 Descriptive: country-level change in total consumption vs change in resistant proportion, 2019 to 2024 (uses
+     test-period outcomes descriptively; logged in the test-access log); Pearson and Spearman correlations.
