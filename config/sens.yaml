@@ -1,0 +1,76 @@
+analyses:
+  class_J01C:
+    indicator: J01C_community
+    pairs:
+    - MRSA
+  class_J01D:
+    indicator: J01D_community
+    pairs:
+    - 3GCREC
+    - CRKP
+    - 3GCRKP
+  class_J01F:
+    indicator: J01F_community
+    pairs:
+    - MRSA
+  class_J01M:
+    indicator: J01M_community
+    pairs:
+    - FQREC
+  community:
+    indicator: J01_community
+  country_trends:
+    country_trends: true
+  explor_J01DH:
+    indicator: J01DH_hospital
+    pairs:
+    - CRKP
+    - CRPA
+    - CRACI
+  gdp:
+    gdp: true
+  hospital:
+    indicator: J01_hospital
+  lags01:
+    max_lag: 1
+  lags04:
+    max_lag: 4
+  leads_placebo:
+    leads: true
+  level_exposure:
+    level: true
+  min100:
+    min_isolates: 100
+  permutation:
+    permute: 999
+  y2011:
+    year_min: 2011
+bootstrap:
+  reps: 1999
+  seed: 20261201
+  type: country pairs cluster bootstrap
+dev_end: 2019
+experiment: sens
+exposure: ln total J01 DDD/1000/day
+lags:
+- 0
+- 1
+- 2
+min_dev_years: 8
+min_isolates: 30
+pairs_primary:
+- MRSA
+- 3GCREC
+- CRKP
+pairs_secondary:
+- FQREC
+- 3GCRKP
+- CRPA
+- CRACI
+- VREFM
+permutation:
+  reps: 999
+  seed: 20261202
+years:
+- 2005
+- 2024

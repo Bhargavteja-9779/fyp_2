@@ -1,0 +1,22 @@
+experiment: glass
+holdout:
+  fixed_configs:
+    M1:
+      phi: 1.0
+      window: 5
+    M3:
+      k: 3
+      phi: 1.0
+    M5:
+      k: 3
+      phi: 1.0
+  test:
+  - 2022
+  - 2023
+  train_to: 2021
+lags:
+- 0
+- 1
+min_years: 4
+model: fractional logit, country+year FE
+source: WHO GHO AMR_INFECT_MRSA, AMR_INFECT_ECOLI, GLASSAMC_TC; non-EU/EEA/UK

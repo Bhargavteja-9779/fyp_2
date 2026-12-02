@@ -1,0 +1,37 @@
+base_year: 2019
+bootstrap:
+  reps: 1999
+  seed: 20261201
+  type: country pairs cluster bootstrap
+consumption_change: -0.2
+dev_end: 2019
+end_year: 2030
+experiment: scenario
+exposure: ln total J01 DDD/1000/day
+lags:
+- 0
+- 1
+- 2
+min_dev_years: 8
+min_isolates: 30
+pairs_primary:
+- MRSA
+- 3GCREC
+- CRKP
+pairs_secondary:
+- FQREC
+- 3GCRKP
+- CRPA
+- CRACI
+- VREFM
+permutation:
+  reps: 999
+  seed: 20261202
+targets:
+  3GCREC: -0.1
+  CRKP: -0.05
+  MRSA: -0.15
+weights: '2019 resistant isolates (sensitivity: equal)'
+years:
+- 2005
+- 2024

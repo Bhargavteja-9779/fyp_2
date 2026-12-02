@@ -1,0 +1,32 @@
+bootstrap:
+  reps: 1999
+  seed: 20261201
+  type: country pairs cluster bootstrap
+dev_end: 2019
+experiment: assoc
+exposure: ln total J01 DDD/1000/day
+lags:
+- 0
+- 1
+- 2
+min_dev_years: 8
+min_isolates: 30
+models:
+- symmetric DL (lags 0-2)
+- asymmetric partial sums
+pairs_primary:
+- MRSA
+- 3GCREC
+- CRKP
+pairs_secondary:
+- FQREC
+- 3GCRKP
+- CRPA
+- CRACI
+- VREFM
+permutation:
+  reps: 999
+  seed: 20261202
+years:
+- 2005
+- 2024
