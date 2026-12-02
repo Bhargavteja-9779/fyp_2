@@ -18,3 +18,4 @@
 - 2026-12-02T08:18:26Z manuscript-v1: ~5,000 words, 133 placeholders, 34 refs (28 Crossref-verified); style_lint 0 failures; check_numbers 0 unmatched.
 - 2026-12-02T08:20:35Z E.6 gate v1 PASSED (ours 39 vs ref median 27, max 35; novelty 3 = P75). similarity: 0 shared 12-grams. config/ YAMLs added. topic-frozen.
 - 2026-12-02T08:28:21Z Review cycle 1 (R0–R3): 45 issues; novelty iteration v2 planned (DECISIONS D-007; PREREGISTRATION Amendment A1 written before running).
+- 2026-12-02T18:21:46Z manuscript v2: reframed around required coefficient beta* and multiverse; 42 refs (36 Crossref-verified); lint/numbers/similarity pass.

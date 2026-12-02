@@ -59,19 +59,21 @@ for p in ORDER:
 save(pd.DataFrame(rows), "table2_associations",
      "Table 2. Within-country associations between log antibacterial consumption (lags 0–2, cumulative) and log-odds of resistance, development period")
 
-# Table 3 - target scenarios
+# Table 3 - required coefficient vs evidence (Amendment A1) + pre-registered scenario verdicts
 rows = []
 for p in ("MRSA", "3GCREC", "CRKP"):
-    for mod in ("symmetric", "asymmetric"):
-        s = M.get(f"scenario.{p}.{mod}")
-        if not s:
-            continue
-        rows.append({"Pathogen–antimicrobial": LABEL[p], "Model": mod, "EU 2030 target (%)": s["target_pct"],
-                     "Implied change with −20% consumption (%)": ci(s["eu_change_pct"], s["lo_pct"], s["hi_pct"], 1),
-                     "P(meets target)": s["p_meets_target"], "Verdict": s["verdict"],
-                     "Replicates where no reduction reaches target": s["share_unreachable"]})
-save(pd.DataFrame(rows), "table3_scenarios",
-     "Table 3. Change in resistant bloodstream-infection incidence implied by meeting the EU consumption target, by 2030")
+    q, mv, s = M[f"a1.required.{p}"], M[f"a1.multiverse.{p}"], M[f"scenario.{p}.symmetric"]
+    rows.append({"Pathogen–antimicrobial": LABEL[p], "EU 2030 target (%)": s["target_pct"],
+                 "Required β* for target from −20% consumption": round(q["beta_star"], 2),
+                 "Primary β_cum (95% CI, t19)": ci(q["beta_cum"], q["lo_t"], q["hi_t"]),
+                 "Required-coefficient verdict": q["verdict"],
+                 "Specifications (n)": mv["n_specs"], "Range of estimates": f"{mv['min']:.2f} to {mv['max']:.2f}",
+                 "Share of estimates ≥ β*": f"{mv['share_est_above_bstar']:.0%}",
+                 "Share of 95% CIs entirely ≥ β*": f"{mv['share_ci_above_bstar']:.0%}",
+                 "Pre-registered scenario: implied change (%)": ci(s["eu_change_pct"], s["lo_pct"], s["hi_pct"], 1),
+                 "Pre-registered verdict": s["verdict"]})
+save(pd.DataFrame(rows), "table3_targets",
+     "Table 3. Coefficient required for the −20% consumption target to deliver each resistance target, compared with the evidence")
 
 # Table 4 - locked test
 NAMES = {"M0": "Persistence", "M1": "Country linear trend", "M2": "Exponential smoothing", "M3": "Two-way FE, no consumption",
@@ -83,7 +85,24 @@ for p in ("MRSA", "3GCREC", "CRKP"):
         if t:
             rows.append({"Pathogen–antimicrobial": LABEL[p], "Model": nm, "MAE (pp)": t["mae_pp"], "Isolate-weighted MAE (pp)": t["wmae_pp"],
                          "80% interval coverage": t["cover80"], "95% interval coverage": t["cover95"], "Mean log score": t["mean_log_score"]})
+for p in ("MRSA", "3GCREC", "CRKP"):
+    for mod in ("M5", "M6"):
+        for lab in ("all", "2022_2024"):
+            n = M.get(f"a1.nested.{p}.{mod}_vs_M3.{lab}")
+            if n:
+                rows.append({"Pathogen–antimicrobial": LABEL[p], "Model": f"{NAMES[mod]} minus FE without consumption ({'2020–2024' if lab == 'all' else '2022–2024, post hoc'})",
+                             "MAE (pp)": f"{n['diff_pp']:+.2f} ({n['lo']:.2f} to {n['hi']:.2f})", "Isolate-weighted MAE (pp)": "",
+                             "80% interval coverage": "", "95% interval coverage": "", "Mean log score": ""})
 save(pd.DataFrame(rows), "table4_locked_test", "Table 4. Out-of-sample accuracy on the locked test period 2020–2024 (models fitted to 2019 and earlier)")
+
+# Supplementary - reconciliation with Toprak Tuncer 2026
+rows = []
+for i in range(7):
+    v = M.get(f"a1.reconcile.S{i}")
+    if v:
+        rows.append({"Step": v["label"], "Estimate (95% CI, t)": ci(v["est"], v["lo"], v["hi"], 3), "Countries": v["G"], "Country-years": v["n"]})
+save(pd.DataFrame(rows), "tableS2_reconciliation",
+     "Table S2. MRSA: from the specification of Toprak Tuncer et al. (2026) to the primary specification, one change at a time (post hoc)")
 
 # Supplementary - sensitivity
 rows = []

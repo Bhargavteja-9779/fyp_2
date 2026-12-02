@@ -20,3 +20,15 @@ MRSA,FE + asymmetric consumption (proposed),4.75,2.723,0.608,0.835,-5.75
 "K. pneumoniae, carbapenem-R",Gradient boosting,3.309,3.763,0.866,0.948,-8.207
 "K. pneumoniae, carbapenem-R",FE + consumption lags (proposed),4.516,4.107,0.938,0.959,-14.188
 "K. pneumoniae, carbapenem-R",FE + asymmetric consumption (proposed),4.419,3.986,0.948,0.959,-17.869
+MRSA,FE + consumption lags (proposed) minus FE without consumption (2020–2024),+0.53 (-0.53 to 1.59),,,,
+MRSA,"FE + consumption lags (proposed) minus FE without consumption (2022–2024, post hoc)",+0.61 (-0.69 to 1.93),,,,
+MRSA,FE + asymmetric consumption (proposed) minus FE without consumption (2020–2024),+0.36 (-0.37 to 1.14),,,,
+MRSA,"FE + asymmetric consumption (proposed) minus FE without consumption (2022–2024, post hoc)",+0.40 (-0.52 to 1.33),,,,
+"E. coli, 3GC-R",FE + consumption lags (proposed) minus FE without consumption (2020–2024),+0.46 (0.15 to 0.78),,,,
+"E. coli, 3GC-R","FE + consumption lags (proposed) minus FE without consumption (2022–2024, post hoc)",+0.59 (0.14 to 1.03),,,,
+"E. coli, 3GC-R",FE + asymmetric consumption (proposed) minus FE without consumption (2020–2024),+0.72 (0.13 to 1.33),,,,
+"E. coli, 3GC-R","FE + asymmetric consumption (proposed) minus FE without consumption (2022–2024, post hoc)",+1.11 (0.28 to 1.92),,,,
+"K. pneumoniae, carbapenem-R",FE + consumption lags (proposed) minus FE without consumption (2020–2024),-0.40 (-2.08 to 0.66),,,,
+"K. pneumoniae, carbapenem-R","FE + consumption lags (proposed) minus FE without consumption (2022–2024, post hoc)",-0.69 (-2.65 to 0.46),,,,
+"K. pneumoniae, carbapenem-R",FE + asymmetric consumption (proposed) minus FE without consumption (2020–2024),-0.49 (-2.44 to 0.71),,,,
+"K. pneumoniae, carbapenem-R","FE + asymmetric consumption (proposed) minus FE without consumption (2022–2024, post hoc)",-0.75 (-3.11 to 0.71),,,,

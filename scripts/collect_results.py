@@ -46,6 +46,7 @@ def main():
                            "beta_pos_hi": r(a["beta_pos"]["hi"]), "beta_neg": r(a["beta_neg"]["est"]),
                            "beta_neg_lo": r(a["beta_neg"]["lo"]), "beta_neg_hi": r(a["beta_neg"]["hi"]),
                            "asym_diff": r(a["pos_minus_neg"]["est"]), "asym_p": r(a["pos_minus_neg"]["p"], 4)}
+        M[f"assoc.{p}"]["countries"] = ", ".join(m["countries"])
         raw.append({"analysis": "assoc", "pair": p, **M[f"assoc.{p}"]})
         pv[p] = (bc["p"], a["pos_minus_neg"]["p"])
         if p in ("MRSA", "3GCREC", "CRKP"):
@@ -170,6 +171,14 @@ def main():
         _, padj, _, _ = multipletests(pt, method="holm")
         for p, pa in zip(("MRSA", "3GCREC", "CRKP"), padj):
             M[f"assoc.{p}"]["p_holm_t"] = r(pa, 4)
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(ROOT, "src"))
+    from amrtargets.data.load import load_ears
+    allc = sorted(set(load_ears()["country"]) - {"LI"})
+    if "assoc.MRSA" in M:
+        inc = M["assoc.MRSA"]["countries"].split(", ")
+        exc = [c for c in allc if c not in inc]
+        M["countries"] = {"n_all": len(allc), "excluded_primary": ", ".join(exc), "n_excluded_primary": len(exc)}
     acc = os.path.join(R, "test_access_log.csv")
     M["n_test_evaluations"] = int(len(pd.read_csv(acc))) if os.path.exists(acc) else 0
     json.dump(M, open(os.path.join(R, "metrics.json"), "w"), indent=1, sort_keys=True)

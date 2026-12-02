@@ -53,7 +53,7 @@ def main():
         text = open(target, encoding="utf-8").read()
     text = re.split(r"\n\s*(?:#+\s*)?References\s*\n", text)[0]
     text = re.sub(r"\[[\d,–\s]+\]", " ", text)  # citation numbers
-    text = text.replace("CC BY 4.0", "CC BY").replace("1 000", "1000")
+    text = text.replace("CC BY 4.0", "CC BY").replace("100 000", "100000").replace("1 000", "1000")
     allowed = set()
     rendered_vals = json.load(open(os.path.join(ROOT, "manuscript", "rendered_values.json")))
     allowed |= {norm(str(v)) for v in rendered_vals}

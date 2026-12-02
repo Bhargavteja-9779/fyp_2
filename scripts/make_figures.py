@@ -82,24 +82,27 @@ ax.legend(loc="upper right", fontsize=7)
 ax.grid(axis="y", visible=False)
 save(fig, "fig2_associations")
 
-# Figure 3: target scenarios ----------------------------------------------------------
-fig, ax = plt.subplots(figsize=(180 * MM, 70 * MM))
-prim = ["MRSA", "3GCREC", "CRKP"]
-for i, p in enumerate(prim):
-    for j, (mod, col, mk) in enumerate((("symmetric", C1, "o"), ("asymmetric", C2, "s"))):
-        s = M[f"scenario.{p}.{mod}"]
-        y = len(prim) - 1 - i + (0.15 if j == 0 else -0.15)
-        ax.errorbar(s["eu_change_pct"], y, xerr=[[s["eu_change_pct"] - s["lo_pct"]], [s["hi_pct"] - s["eu_change_pct"]]],
-                    fmt=mk, color=col, ms=5, capsize=0, lw=1.5, label=f"{mod.capitalize()} lag model" if i == 0 else None)
-    t = M[f"scenario.{p}.symmetric"]["target_pct"]
-    ax.plot([t, t], [len(prim) - 1 - i - 0.35, len(prim) - 1 - i + 0.35], color=INK, lw=2)
-    ax.text(t, len(prim) - 1 - i + 0.38, f"target {t:g}%", ha="center", va="bottom", fontsize=6.5, color=INK)
-ax.axvline(0, color=INK2, lw=0.8)
-ax.set_yticks(range(len(prim))[::-1], [LABEL[p] for p in prim])
-ax.set_xlabel("Change in resistant BSI incidence by 2030 implied by a 20% consumption reduction (%; 95% bootstrap CI)")
-ax.legend(loc="upper right", fontsize=7)
-ax.grid(axis="y", visible=False)
-save(fig, "fig3_scenarios")
+# Figure 3: specification curve vs required coefficient -------------------------------
+mv = pd.read_csv(os.path.join(ROOT, "results", "multiverse_specs.csv")).dropna(subset=["est"])
+fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 70 * MM))
+for ax, p in zip(axes, prim := ["MRSA", "3GCREC", "CRKP"]):
+    d = mv[mv["pair"] == p].sort_values("est").reset_index(drop=True)
+    bstar = M[f"a1.required.{p}"]["beta_star"]
+    prim_mask = (d["exposure"] == "J01_total") & (d["estimator"] == "fe_w") & (d["lags"] == 2) & (d["sample"] == "primary")
+    ax.vlines(d.index, d["lo"], d["hi"], color=C1, alpha=0.35, lw=1)
+    ax.scatter(d.index, d["est"], s=8, color=C1, zorder=3, label="Specification estimate (95% CI)")
+    ax.scatter(d.index[prim_mask], d.loc[prim_mask, "est"], s=30, marker="D", color=C2, zorder=4, label="Primary specification")
+    ax.axhline(bstar, color=INK, lw=1.5, ls="--", label="Required coefficient β*")
+    ax.axhline(0, color=INK2, lw=0.8)
+    ax.set_title(f"{LABEL[p]}\nβ* = {bstar:.2f}", fontsize=8)
+    ax.set_xlabel("Specifications, ranked by estimate")
+    ax.set_ylim(max(d["lo"].min(), -6) - 0.5, min(d["hi"].max(), 12) + 0.5)
+axes[0].set_ylabel("β_cum (log-odds per unit log consumption)")
+axes[0].legend(loc="lower right", fontsize=6)
+for ax in axes:
+    ax.grid(axis="x", visible=False)
+fig.tight_layout()
+save(fig, "fig3_specification_curve")
 
 # Figure 4: locked test accuracy -----------------------------------------------------
 NAMES = {"M0": "Persistence", "M1": "Linear trend", "M2": "Exp. smoothing", "M3": "FE, no consumption",

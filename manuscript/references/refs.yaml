@@ -1,3 +1,5 @@
+ALLEL2023:
+  doi: 10.1016/S2542-5196(23)00026-8
 CAMERON2008:
   doi: 10.1162/rest.90.3.414
 COUNCIL2023:
@@ -5,6 +7,8 @@ COUNCIL2023:
   text: Council of the European Union. Council Recommendation on stepping up EU actions
     to combat antimicrobial resistance in a One Health approach (2023/C 220/01). Official
     Journal of the European Union. 2023;C 220:1–20.
+CRAVO2019:
+  doi: 10.2807/1560-7917.ES.2019.24.20.1800445
 ECDC_ATLAS:
   status: data_source
   text: 'European Centre for Disease Prevention and Control. Surveillance Atlas of
@@ -21,6 +25,16 @@ HOLM1979:
   status: needs_human_check
   text: Holm S. A simple sequentially rejective multiple test procedure. Scand J Stat.
     1979;6(2):65–70.
+JEFFREY2020:
+  doi: 10.12688/wellcomeopenres.16153.1
+KACHALOV2021:
+  doi: 10.1371/journal.pcbi.1008446
+LAWES2015:
+  doi: 10.1016/S1473-3099(15)00315-1
+LAYAN2026:
+  doi: 10.1016/j.landig.2025.100972
+MAUGERI2023:
+  doi: 10.1186/s12992-023-00913-0
 OWID_GDP:
   status: data_source
   text: 'World Bank. GDP per capita, PPP (constant international $), via Our World
@@ -138,15 +152,25 @@ P55:
   doi: 10.1093/jac/dkac247
 PAPKE1996:
   doi: 10.1002/(SICI)1099-1255(199611)11:6<619::AID-JAE418>3.0.CO;2-1
+RAHMAN2023FPH:
+  doi: 10.3389/fpubh.2023.1170426
 RECORD:
   doi: 10.1371/journal.pmed.1001885
 SEABOLD2010:
   doi: 10.25080/Majora-92bf1922-011
+SIMONSOHN2020:
+  doi: 10.1038/s41562-020-0912-z
+STEEGEN2016:
+  doi: 10.1177/1745691616658637
 STROBE:
   doi: 10.1016/S0140-6736(07)61602-X
+VIHTA2024:
+  doi: 10.1038/s43856-024-00606-8
 WHO_GHO:
   status: data_source
   text: 'World Health Organization. Global Health Observatory: indicators AMR_INFECT_MRSA,
     AMR_INFECT_ECOLI and GLASSAMC_TC (Global Antimicrobial Resistance and Use Surveillance
     System). Available from: https://ghoapi.azureedge.net/api/ (accessed 1 December
     2026).'
+ZHANG2019:
+  doi: 10.3389/fphar.2019.01145
