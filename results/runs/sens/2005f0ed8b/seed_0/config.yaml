@@ -1,0 +1,7 @@
+exp: sens
+indicator: J01M_community
+mode: full
+pair: MRSA
+pairs:
+- MRSA
+sens: class_J01M_mrsa

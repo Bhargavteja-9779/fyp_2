@@ -1107,6 +1107,13 @@
   "n_countries": 26,
   "n_rows": 233
  },
+ "sens.class_J01D_mrsa.MRSA": {
+  "beta_cum": 0.347,
+  "hi": 0.826,
+  "lo": -0.132,
+  "n_countries": 27,
+  "n_rows": 243
+ },
  "sens.class_J01F.MRSA": {
   "beta_cum": 0.241,
   "hi": 0.914,
@@ -1118,6 +1125,13 @@
   "beta_cum": 0.295,
   "hi": 0.675,
   "lo": -0.084,
+  "n_countries": 27,
+  "n_rows": 243
+ },
+ "sens.class_J01M_mrsa.MRSA": {
+  "beta_cum": 0.521,
+  "hi": 1.042,
+  "lo": 0.001,
   "n_countries": 27,
   "n_rows": 243
  },

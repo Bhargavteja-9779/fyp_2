@@ -204,3 +204,5 @@ A1.4 Nested forecast comparison: M5 vs M3 and M6 vs M3 (identical except consump
 A1.5 Previously pre-registered but not yet run: exclusion of countries with total-care-only or reimbursement-only
      consumption; CRKP excluding 2019 onwards; full-period (2005–2024) scenario refit (S3); population weights in
      Analysis E; GLASS minus EU β_cum difference with 95% CI. p-values for the primary tests use t(G−1).
+A1.6 (2026-12-02, post hoc, after review R01-2/R02-4): class-specific exposures J01D (community) and J01M
+     (community) for MRSA, the classes implicated by earlier European studies.

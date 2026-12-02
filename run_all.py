@@ -169,6 +169,9 @@ SENS = {
     "class_J01M": {"indicator": "J01M_community", "pairs": ["FQREC"]},
     "class_J01C": {"indicator": "J01C_community", "pairs": ["MRSA"]},
     "class_J01F": {"indicator": "J01F_community", "pairs": ["MRSA"]},
+    # added after review (R01-2, R02-4; post hoc): classes implicated for MRSA in prior studies
+    "class_J01D_mrsa": {"indicator": "J01D_community", "pairs": ["MRSA"]},
+    "class_J01M_mrsa": {"indicator": "J01M_community", "pairs": ["MRSA"]},
     # exploratory (not pre-registered): hospital carbapenem use for carbapenem resistance
     "explor_J01DH": {"indicator": "J01DH_hospital", "pairs": ["CRKP", "CRPA", "CRACI"]},
 }
