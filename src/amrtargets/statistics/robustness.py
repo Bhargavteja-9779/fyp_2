@@ -9,7 +9,7 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 
-from ..models.models import DL_TERMS, elogit, expit
+from ..models.models import elogit, expit
 from .association import scenario_change
 
 
@@ -23,27 +23,38 @@ def t_inference(est, se, G):
 
 
 # ------------------------------------------------------------------ A1.1 required coefficient
-def eu_change_for_beta(st, df, beta, cons_change=-0.20, weights="isolates", base_year=2019, end_year=2030):
-    """EU change implied by a cumulative coefficient `beta` (spread equally over lags 0-2): each country's fitted
-    2019 linear predictor is held fixed and beta/3 x (change in log consumption at each lag) is added, so the
-    country's fitted resistance level is preserved while the exposure effect is set to `beta`."""
+def eu_change_for_beta(st, df, beta, cons_change=-0.20, weights="isolates", base_year=2019, end_year=2030,
+                       path="linear"):
+    """EU change implied by a cumulative coefficient `beta` spread equally over the model's lag terms: each country's
+    fitted 2019 linear predictor is held fixed and beta x (mean change in log consumption over the lag years) is
+    added. path='linear' (pre-registered) or 'immediate' (sustained cut from base_year+1). weights: 'isolates'
+    (2019 resistant isolates), 'equal', or a pandas Series of weights indexed by country."""
     p = st["res"].params
+    L = len(st["terms"])
     base = df[df["year"] == base_year]
+
+    def frac(y):
+        if path == "immediate":
+            return np.log(1 + cons_change)
+        return np.log(1 + cons_change * (y - base_year) / (end_year - base_year))
+
+    d = float(np.mean([frac(end_year - lag) for lag in range(L)]))
     num = den = 0.0
     for _, r in base.iterrows():
         eta0 = p["const"] + p.get(f"c_{r['country']}", 0.0) + st["yeff"].get(base_year, 0.0) + sum(p[t] * r[t] for t in st["terms"])
-        frac = lambda y: np.log(1 + cons_change * (y - base_year) / (end_year - base_year))  # noqa: E731
-        d = (frac(end_year) + frac(end_year - 1) + frac(end_year - 2)) / 3.0
         ratio = expit(eta0 + beta * d) / expit(eta0)
-        w = r["R"] if weights == "isolates" else 1.0
+        if isinstance(weights, pd.Series):
+            w = float(weights.get(r["country"], 0.0))
+        else:
+            w = r["R"] if weights == "isolates" else 1.0
         num += w * ratio
         den += w
     return float(num / den - 1)
 
 
-def required_beta(st, df, target, lo=0.0, hi=30.0, tol=1e-4):
+def required_beta(st, df, target, lo=0.0, hi=30.0, tol=1e-4, **kw):
     """Smallest beta >= 0 whose implied EU change equals the target (bisection; change is monotone in beta)."""
-    f = lambda b: eu_change_for_beta(st, df, b) - target  # noqa: E731
+    f = lambda b: eu_change_for_beta(st, df, b, **kw) - target  # noqa: E731
     if f(hi) > 0:
         return np.nan
     for _ in range(100):

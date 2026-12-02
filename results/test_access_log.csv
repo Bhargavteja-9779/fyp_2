@@ -4,3 +4,4 @@ time_utc,commit,experiment,method_version,mode,reason
 2026-12-02T18:16:30.268216+00:00,cc8665af3098c1ad028acd4381b95ce9a991d8df,a1_reconciliation,amrtargets-0.1.0,full,"Amendment A1.3 reconciliation with Toprak Tuncer 2026 (association, 2013-2023)"
 2026-12-02T18:16:52.367006+00:00,cc8665af3098c1ad028acd4381b95ce9a991d8df,a1_reconciliation,amrtargets-0.1.0,full,"Amendment A1.3 reconciliation with Toprak Tuncer 2026 (association, 2013-2023)"
 2026-12-02T18:17:29.927115+00:00,cc8665af3098c1ad028acd4381b95ce9a991d8df,a1_reconciliation,amrtargets-0.1.0,full,"Amendment A1.3 reconciliation with Toprak Tuncer 2026 (association, 2013-2023)"
+2026-12-02T18:27:28.873867+00:00,9b4376fe5e2a55f592bd0fd4ac7abd83da79fc52,a2_descriptive,amrtargets-0.1.0,full,"Amendment A2.6 descriptive change 2019-2024 (no model fitting)"

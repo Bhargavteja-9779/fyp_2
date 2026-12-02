@@ -519,9 +519,104 @@ def panel_full_years(ears, cons, y0, y1):
     return e.merge(x, on=["country", "year"]).dropna(subset=DL_TERMS)
 
 
+def exp_a2(mode, args, pairs, n_boot):
+    """PREREGISTRATION Amendment A2 (post hoc, after R04-R07)."""
+    import statsmodels.api as sm
+    from scipy import stats as sst
+
+    from amrtargets.data.load import ROOT as DROOT
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a2", "mode": mode, "version": 1}
+    d = run_dir("a2", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    panel4, _ = bp(ears, cons, max_lag=4)
+    mv = pd.read_csv(os.path.join(DROOT, "results", "multiverse_specs.csv")).dropna(subset=["est"])
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = panel[(panel["pair"] == p) & (panel["period"] == "dev")]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        tgt = A.TARGETS[p]
+        bs = {"primary": RB.required_beta(st, df, tgt),
+              "equal_weights": RB.required_beta(st, df, tgt, weights="equal"),
+              "immediate_cut": RB.required_beta(st, df, tgt, path="immediate"),
+              "equal_and_immediate": RB.required_beta(st, df, tgt, weights="equal", path="immediate")}
+        d4 = panel4[(panel4["pair"] == p) & (panel4["period"] == "dev")]
+        t4 = ["x", "x_l1", "x_l2", "x_l3", "x_l4"]
+        st4 = A.fe_fit(d4, {}, t4)
+        e4 = A.lincomb(st4["res"], t4)
+        ti4 = RB.t_inference(e4["est"], e4["se"], d4["country"].nunique())
+        bs["lags04"] = RB.required_beta(st4, d4, tgt)
+        out[f"bstar_sens.{p}"] = {**bs, "lags04_beta_cum": ti4["est"], "lags04_lo": ti4["lo"], "lags04_hi": ti4["hi"],
+                                   "lags04_G": int(d4["country"].nunique()), "min_bstar": float(min(bs.values()))}
+        m = mv[mv["pair"] == p]
+        b0 = bs["primary"]
+        out[f"mv_verdict.{p}"] = {"n": int(len(m)), "share_not_supported": float((m["hi"] < b0).mean()),
+                                  "n_not_supported": int((m["hi"] < b0).sum()),
+                                  "share_supported": float((m["lo"] >= b0).mean()),
+                                  "n_cannot_exclude": int((m["hi"] >= b0).sum()),
+                                  "share_not_supported_min_bstar": float((m["hi"] < bs["equal_and_immediate"]).mean()),
+                                  "n_est_above_min_bstar": int((m["est"] >= min(bs.values())).sum())}
+        ub = A.lincomb(st["res"], DL_TERMS)
+        ti = RB.t_inference(ub["est"], ub["se"], df["country"].nunique())
+        out[f"plain.{p}"] = {"change_at_upper_ci_pct": 100 * RB.eu_change_for_beta(st, df, max(ti["hi"], 0.0)),
+                             "change_at_max_spec_pct": 100 * RB.eu_change_for_beta(st, df, max(float(m["est"].max()), 0.0)),
+                             "upper_ci": ti["hi"], "max_spec": float(m["est"].max()), "target_pct": 100 * tgt}
+        # long differences
+        e = df.copy()
+        e["y"] = elogit(e["R"], e["N"])
+        ld = {}
+        for y0 in (2005, 2010):
+            a = e[e["year"] == y0].set_index("country")
+            b = e[e["year"] == 2019].set_index("country")
+            j = a[["y", "x", "N"]].join(b[["y", "x", "N"]], lsuffix="0", rsuffix="1", how="inner")
+            if len(j) < 5:
+                continue
+            X = sm.add_constant(j["x1"] - j["x0"])
+            for wlab, w in (("ols", None), ("wls", (j["N0"] + j["N1"]).to_numpy(float))):
+                r_ = (sm.WLS(j["y1"] - j["y0"], X, weights=w).fit(cov_type="HC3") if w is not None
+                      else sm.OLS(j["y1"] - j["y0"], X).fit(cov_type="HC3"))
+                est, se = float(r_.params.iloc[1]), float(r_.bse.iloc[1])
+                q = sst.t.ppf(0.975, len(j) - 2)
+                ld[f"{y0}_{wlab}"] = {"est": est, "lo": est - q * se, "hi": est + q * se, "n": int(len(j))}
+        out[f"longdiff.{p}"] = ld
+        # weight influence
+        wsum = df.groupby("country")["N"].sum().sort_values(ascending=False)
+        top3 = list(wsum.index[:3])
+        r3 = RB.fit_spec(df[~df["country"].isin(top3)], DL_TERMS, "fe_w")
+        out[f"weights.{p}"] = {"top3": ", ".join(top3), "top3_share": float(wsum.iloc[:3].sum() / wsum.sum()),
+                               "without_top3_est": r3["est"], "without_top3_lo": r3["lo"], "without_top3_hi": r3["hi"]}
+    # A2.6 descriptive change 2019 -> 2024 (test-period outcomes, descriptive)
+    log_test_access("a2_descriptive", "Amendment A2.6 descriptive change 2019-2024 (no model fitting)", mode)
+    desc = []
+    c = cons.set_index(["country", "year"])["ddd"]
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        e = ears[(ears["pair"] == p) & (ears["N"] >= 30)].set_index(["country", "year"])
+        rows = []
+        for cc in sorted({k[0] for k in e.index}):
+            if all(k in e.index for k in ((cc, 2019), (cc, 2024))) and all(k in c.index for k in ((cc, 2019), (cc, 2024))):
+                rows.append({"pair": p, "country": cc, "dcons_pct": 100 * (c[(cc, 2024)] / c[(cc, 2019)] - 1),
+                             "dres_pp": 100 * (e.loc[(cc, 2024), "p"] - e.loc[(cc, 2019), "p"])})
+        t_ = pd.DataFrame(rows)
+        desc.append(t_)
+        if len(t_) >= 5:
+            out[f"desc.{p}"] = {"n": int(len(t_)), "pearson": float(sst.pearsonr(t_["dcons_pct"], t_["dres_pp"])[0]),
+                                "pearson_p": float(sst.pearsonr(t_["dcons_pct"], t_["dres_pp"])[1]),
+                                "spearman": float(sst.spearmanr(t_["dcons_pct"], t_["dres_pp"])[0]),
+                                "spearman_p": float(sst.spearmanr(t_["dcons_pct"], t_["dres_pp"])[1]),
+                                "n_cons_fell": int((t_["dcons_pct"] < 0).sum()),
+                                "n_cons_fell_20": int((t_["dcons_pct"] <= -20).sum())}
+    save_run(d, cfg, out, pd.concat(desc), [], t0)
+    print("[a2] done", json.dumps(out, default=float)[:2500], flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2}
 
 
 def main():
