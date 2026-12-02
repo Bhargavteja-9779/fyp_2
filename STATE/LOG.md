@@ -14,3 +14,4 @@
 - 2026-12-01T17:44:05Z ESAC extraction reviewed; exposure rebuilt from machine-readable sources (deviation logged); leakage audit PASS; 21 countries per primary pair.
 - 2026-12-01T22:15:48Z J.2b real reviewer patterns: 69 reports / 19 papers (PLOS, eLife via PMC), 23 patterns.
 - 2026-12-02T03:56:03Z G.3 release run 1 complete (2 logged test accesses): consumption adds no predictive value on locked test; GLASS non-EU 3GCREC positive, MRSA null.
+- 2026-12-02T08:13:50Z H.1 tables (4 + S1) and figures (5) generated from results/; visually inspected and fixed.

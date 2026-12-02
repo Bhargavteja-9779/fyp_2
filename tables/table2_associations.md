@@ -1,0 +1,12 @@
+**Table 2. Within-country associations between log antibacterial consumption (lags 0–2, cumulative) and log-odds of resistance, development period**
+
+| Pathogen–antimicrobial           | Total J01, β_cum (95% CI, cluster-robust)   | Bootstrap 95% CI   | Holm-adjusted p   | Increases, β+          | Decreases, β−          | Class-matched exposure, β_cum   | Non-EU GLASS, β_cum   |
+|:---------------------------------|:--------------------------------------------|:-------------------|:------------------|:-----------------------|:-----------------------|:--------------------------------|:----------------------|
+| MRSA                             | -1.97 (-3.01 to -0.93)                      | -3.02 to -0.67     | 0.0006            | -1.33 (-3.54 to 0.88)  | -2.43 (-3.68 to -1.18) | J01C: -0.14 (-1.50 to 1.23)     | -0.25 (-1.58 to 1.08) |
+| E. coli, 3GC-R                   | -0.99 (-1.69 to -0.29)                      | -1.69 to -0.35     | 0.0112            | -1.22 (-2.46 to 0.03)  | -0.95 (-1.76 to -0.14) | J01D: 0.10 (-0.25 to 0.46)      | 0.40 (0.07 to 0.72)   |
+| K. pneumoniae, carbapenem-R      | 3.27 (-0.70 to 7.24)                        | -6.55 to 9.90      | 0.1062            | 3.72 (-2.91 to 10.35)  | 2.90 (-1.57 to 7.36)   | J01D: 2.17 (0.53 to 3.81)       |                       |
+| E. coli, FQ-R                    | -0.63 (-1.38 to 0.12)                       | -1.32 to 0.16      | exploratory       | -0.10 (-1.47 to 1.28)  | -1.14 (-2.17 to -0.11) | J01M: 0.29 (-0.08 to 0.68)      |                       |
+| K. pneumoniae, 3GC-R             | 0.05 (-0.97 to 1.07)                        | -1.59 to 1.16      | exploratory       | -1.75 (-4.32 to 0.80)  | 1.10 (-0.87 to 3.08)   | J01D: -0.22 (-0.73 to 0.28)     |                       |
+| P. aeruginosa, carbapenem-R      | 0.41 (-0.55 to 1.38)                        | -1.43 to 1.47      | exploratory       | -0.23 (-1.79 to 1.33)  | 0.87 (-1.08 to 2.81)   |                                 |                       |
+| Acinetobacter spp., carbapenem-R | 1.79 (0.01 to 3.57)                         | -1.93 to 8.99      | exploratory       | 2.92 (-4.11 to 9.96)   | 1.14 (-6.61 to 8.89)   |                                 |                       |
+| E. faecium, vancomycin-R         | -1.00 (-3.79 to 1.79)                       | -6.29 to 2.34      | exploratory       | -5.67 (-11.84 to 0.50) | 2.53 (-2.43 to 7.49)   |                                 |                       |
