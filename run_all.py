@@ -614,9 +614,47 @@ def exp_a2(mode, args, pairs, n_boot):
     print("[a2] done", json.dumps(out, default=float)[:2500], flush=True)
 
 
+def exp_a2b(mode, args, pairs, n_boot):
+    """Amendment A2.7-A2.9 (post hoc, after R05)."""
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a2b", "mode": mode, "version": 1}
+    d = run_dir("a2b", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    pc, _ = bp(ears, cons, dev_only_contiguity=True)
+    e2, comm = load_data(mode, "J01_community")
+    pcm, _ = bp(e2, comm)
+    pclass = {}
+    for p, ind in (("MRSA", "J01C_community"), ("3GCREC", "J01D_community"), ("CRKP", "J01D_community")):
+        e3, c3 = load_data(mode, ind)
+        pp, _ = bp(e3, c3)
+        pclass[p] = pp[(pp["pair"] == p) & (pp["period"] == "dev")]
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        tgt = A.TARGETS[p]
+        for lab, pan in (("devcontig", pc), ("community", pcm)):
+            df = pan[(pan["pair"] == p) & (pan["period"] == "dev")]
+            st = A.fe_fit(df, {}, DL_TERMS)
+            e = A.lincomb(st["res"], DL_TERMS)
+            ti = RB.t_inference(e["est"], e["se"], df["country"].nunique())
+            b = RB.required_beta(st, df, tgt)
+            out[f"{lab}.{p}"] = {"beta_cum": ti["est"], "lo": ti["lo"], "hi": ti["hi"], "beta_star": b,
+                                 "G": int(df["country"].nunique()), "n": int(len(df)),
+                                 "countries": ", ".join(sorted(df["country"].unique())),
+                                 "verdict": "supported" if ti["lo"] >= b else ("not supported" if ti["hi"] < b else "not determinable")}
+        df = pclass[p]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        out[f"classsample_bstar.{p}"] = {"beta_star": RB.required_beta(st, df, tgt), "G": int(df["country"].nunique())}
+    save_run(d, cfg, out, None, [], t0)
+    print("[a2b] done", json.dumps(out, default=float)[:3000], flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b}
 
 
 def main():

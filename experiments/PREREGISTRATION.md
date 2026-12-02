@@ -222,3 +222,10 @@ A2.5 Influence of weighting: share of total binomial weight held by the three la
      refitted without them.
 A2.6 Descriptive: country-level change in total consumption vs change in resistant proportion, 2019 to 2024 (uses
      test-period outcomes descriptively; logged in the test-access log); Pearson and Spearman correlations.
+A2.7 (2026-12-02T18:29:00Z, after R05; before running) Contiguity rule based on development years only (latest
+     unbroken run within years ≤ 2019, extended forward while consecutive), so that test-period gaps cannot change
+     development-sample membership (re-includes Cyprus); primary model and β* re-estimated as a sensitivity analysis.
+A2.8 Wider country set: community J01 as exposure (available for countries reporting community data only), with
+     its own β*, to include more of the 10 countries excluded from the primary analysis.
+A2.9 β* recomputed on the class-specific sample (country-years with class data) so that multiverse specifications
+     on that sample are compared with a β* for the same countries.

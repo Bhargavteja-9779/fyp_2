@@ -1,0 +1,75 @@
+{
+  "devcontig.MRSA": {
+    "beta_cum": -1.9261224893993438,
+    "lo": -3.010285479397374,
+    "hi": -0.8419594994013135,
+    "beta_star": 1.0925960540771484,
+    "G": 21,
+    "n": 281,
+    "countries": "BE, BG, CY, DK, EE, EL, FI, FR, HR, HU, IE, IT, LT, LU, LV, MT, NL, NO, PT, SE, SI",
+    "verdict": "not supported"
+  },
+  "community.MRSA": {
+    "beta_cum": -1.4189092892899418,
+    "lo": -4.829828692020807,
+    "hi": 1.9920101134409236,
+    "beta_star": 1.0223865509033203,
+    "G": 23,
+    "n": 326,
+    "countries": "AT, BE, BG, DE, DK, EE, ES, FI, FR, HR, HU, IE, IT, LU, LV, MT, NL, NO, PL, PT, SE, SI, UK",
+    "verdict": "not determinable"
+  },
+  "classsample_bstar.MRSA": {
+    "beta_star": 1.0271930694580078,
+    "G": 27
+  },
+  "devcontig.3GCREC": {
+    "beta_cum": -0.9904455054401509,
+    "lo": -1.7187961315070304,
+    "hi": -0.26209487937327136,
+    "beta_star": 0.6525135040283203,
+    "G": 21,
+    "n": 281,
+    "countries": "BE, BG, CY, DK, EE, EL, FI, FR, HR, HU, IE, IT, LT, LU, LV, MT, NL, NO, PT, SE, SI",
+    "verdict": "not supported"
+  },
+  "community.3GCREC": {
+    "beta_cum": -0.6166943559737985,
+    "lo": -1.2328444089448982,
+    "hi": -0.0005443030026988094,
+    "beta_star": 0.6276226043701172,
+    "G": 23,
+    "n": 326,
+    "countries": "AT, BE, BG, DE, DK, EE, ES, FI, FR, HR, HU, IE, IT, LU, LV, MT, NL, NO, PL, PT, SE, SI, UK",
+    "verdict": "not supported"
+  },
+  "classsample_bstar.3GCREC": {
+    "beta_star": 0.6269931793212891,
+    "G": 27
+  },
+  "devcontig.CRKP": {
+    "beta_cum": 3.1263659661588443,
+    "lo": -0.7824363382617423,
+    "hi": 7.035168270579431,
+    "beta_star": 0.3549671173095703,
+    "G": 21,
+    "n": 263,
+    "countries": "BE, BG, CY, DK, EE, EL, FI, FR, HR, HU, IE, IT, LT, LU, LV, MT, NL, NO, PT, SE, SI",
+    "verdict": "not determinable"
+  },
+  "community.CRKP": {
+    "beta_cum": 4.360970898917893,
+    "lo": -0.04925344292645484,
+    "hi": 8.77119524076224,
+    "beta_star": 0.33339500427246094,
+    "G": 23,
+    "n": 308,
+    "countries": "AT, BE, BG, DE, DK, EE, ES, FI, FR, HR, HU, IE, IT, LU, LV, MT, NL, NO, PL, PT, SE, SI, UK",
+    "verdict": "not determinable"
+  },
+  "classsample_bstar.CRKP": {
+    "beta_star": 0.3460407257080078,
+    "G": 26
+  },
+  "runtime_s": 1.62
+}
