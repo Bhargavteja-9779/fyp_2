@@ -46,3 +46,23 @@ resistance, consumption, EU targets), specificity (P), no hype (H), within ~10�
 | 25 | Would meeting the EU antibiotic consumption target reduce MRSA and resistant Gram-negative bloodstream infections? | 4 | 4 | 4 | 4 | 5 | 4 | 25 |
 Top 5: #1 (29), #2 (27), #3, #4, #22 (26). Chosen: #1 (question-led, contains search terms, design named,
 no overclaim). Running title: "EU antibiotic consumption and resistance targets".
+## 2026-12-02T08:28:21Z D-007 Novelty iteration v2 (E.6.5) after review cycle 1 (R0–R3)
+Diagnosis: primary EU estimates are computationally correct (reproduced by R3) but specification-fragile (MRSA sign
+flips under first differences; null with country trends; class-matched CRKP not supported on a common sample);
+'incoherent' verdict follows mechanically from β_cum<0; forecast comparison selected models on test MAE; opposite-sign
+prior panels (Toprak Tuncer 2026; Rahman 2023) not reconciled; Jeffrey 2020 already showed consumption does not
+improve European resistance forecasts.
+Upgrades considered (each passes B2):
+ 1. Required-coefficient test: β* each target needs from a −20% cut, compared with estimates (chosen).
+ 2. Specification multiverse (estimator × exposure × lag × sample) with share of specifications supporting β ≥ β* (chosen).
+ 3. Step-by-step reconciliation with Toprak Tuncer 2026 specification on our data (chosen).
+ 4. Nested forecast comparison M5/M6 vs M3, full test and 2022–2024 subset (chosen; uses released predictions only).
+ 5. Pre-registered analyses not yet run: total-care exclusion, CRKP excluding 2019+, full-period scenario refit (S3),
+    population weights, GLASS–EU difference CI; t(G−1) reference distribution (chosen).
+ 6. Beta-binomial / observation-level random-effect model (deferred: not available in pinned software; unweighted and
+    first-difference estimators bracket the weighting concern).
+ 7. Abandon topic (rejected: the fragility itself answers the pre-registered target-coherence question and is
+    decision-relevant).
+Reframing: from "consumption target is incoherent with resistance targets" to "routine surveillance does not provide
+evidence that the consumption target will deliver the resistance targets: the required coefficients lie outside or at
+the edge of what the data support, and the sign of the association depends on defensible specification choices".

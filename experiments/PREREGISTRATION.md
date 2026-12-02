@@ -182,3 +182,25 @@ used where relevant to the forecasting comparison.
   (early stopping is inactive below 10 000 rows, so random_state has no effect; verified: max prediction difference
   0.0 between seeds 0 and 7). M4 is therefore run with seeds 0 and 1 (to document determinism) instead of 10
   identical replicates; its SD over seeds is 0 by construction.
+
+## Amendment A1 — 2026-12-02T08:28:21Z (after review cycle 1; before running any of the analyses below)
+Status: all analyses in this amendment are POST HOC (motivated by reviewers' findings) and are reported as such.
+A1.1 Required coefficient β*: for each target pair, the β_cum at which the Analysis E scenario (−20% linear path,
+     development fit, 2019 resistant-isolate weights) yields exactly the target change; found by bisection holding
+     all other fitted terms fixed. Verdict: "supported" if the lower 95% bound of β_cum ≥ β*; "contradicted" if the
+     upper bound < β*; else "not determinable".
+A1.2 Specification multiverse (development period, primary pairs): estimators {two-way FE quasi-binomial weighted
+     (primary), unweighted, with country linear trends, first differences of empirical logits with year effects};
+     exposures {total J01, community J01, hospital J01, class-matched}; lags {0–1, 0–2}; samples {pair's primary
+     sample, rows with class exposure available}. Inference: country-clustered SE with t(G−1) reference. Report the
+     distribution of β_cum and the share of specifications whose 95% CI lies above 0 and above β*.
+A1.3 Reconciliation with Toprak Tuncer 2026 (MRSA): their specification (MRSA %, linear, total J01 DDD level,
+     contemporaneous, country and year FE, unweighted, 2013–2023) on our data, then one change at a time towards our
+     primary specification. Uses 2020–2023 outcome data (post-release; logged in results/test_access_log.csv).
+A1.4 Nested forecast comparison: M5 vs M3 and M6 vs M3 (identical except consumption terms), paired absolute-error
+     difference with country bootstrap, on all test years and on 2022–2024 (excluding the COVID years 2020–2021),
+     computed from the released predictions; the earlier "best vs best" comparison is retained but labelled as
+     selected on test performance.
+A1.5 Previously pre-registered but not yet run: exclusion of countries with total-care-only or reimbursement-only
+     consumption; CRKP excluding 2019 onwards; full-period (2005–2024) scenario refit (S3); population weights in
+     Analysis E; GLASS minus EU β_cum difference with 95% CI. p-values for the primary tests use t(G−1).
