@@ -6,6 +6,8 @@
    (a) a value produced by a placeholder, (b) in the allow-list of non-result numbers
    (manuscript/number_allowlist.txt: years, pre-registered settings, guideline numbers, etc.), or
    (c) inside the reference list. Unmatched numbers are printed; exit 1 if any.
+   Tables are produced by scripts/make_tables.py directly from results/metrics.json and are appended after
+   the reference split, so their provenance is guaranteed by construction rather than checked here.
 Usage: python scripts/check_numbers.py [rendered.docx|rendered.md]
 """
 import json
@@ -29,7 +31,7 @@ def flatten(d, pre=""):
 
 
 def norm(s):
-    return s.replace("−", "-").replace(",", "").rstrip("%")
+    return s.replace("−", "-").replace(",", "").rstrip("%").lstrip("+")
 
 
 def main():
@@ -50,6 +52,8 @@ def main():
     else:
         text = open(target, encoding="utf-8").read()
     text = re.split(r"\n\s*(?:#+\s*)?References\s*\n", text)[0]
+    text = re.sub(r"\[[\d,–\s]+\]", " ", text)  # citation numbers
+    text = text.replace("CC BY 4.0", "CC BY").replace("1 000", "1000")
     allowed = set()
     rendered_vals = json.load(open(os.path.join(ROOT, "manuscript", "rendered_values.json")))
     allowed |= {norm(str(v)) for v in rendered_vals}

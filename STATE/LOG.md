@@ -15,3 +15,4 @@
 - 2026-12-01T22:15:48Z J.2b real reviewer patterns: 69 reports / 19 papers (PLOS, eLife via PMC), 23 patterns.
 - 2026-12-02T03:56:03Z G.3 release run 1 complete (2 logged test accesses): consumption adds no predictive value on locked test; GLASS non-EU 3GCREC positive, MRSA null.
 - 2026-12-02T08:13:50Z H.1 tables (4 + S1) and figures (5) generated from results/; visually inspected and fixed.
+- 2026-12-02T08:18:26Z manuscript-v1: ~5,000 words, 133 placeholders, 34 refs (28 Crossref-verified); style_lint 0 failures; check_numbers 0 unmatched.

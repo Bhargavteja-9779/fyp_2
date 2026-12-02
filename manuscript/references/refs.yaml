@@ -1,0 +1,152 @@
+CAMERON2008:
+  doi: 10.1162/rest.90.3.414
+COUNCIL2023:
+  status: needs_human_check
+  text: Council of the European Union. Council Recommendation on stepping up EU actions
+    to combat antimicrobial resistance in a One Health approach (2023/C 220/01). Official
+    Journal of the European Union. 2023;C 220:1–20.
+ECDC_ATLAS:
+  status: data_source
+  text: 'European Centre for Disease Prevention and Control. Surveillance Atlas of
+    Infectious Diseases: antimicrobial resistance (EARS-Net), dataset 2025.AMR.YEARLY.SDW9.
+    Stockholm: ECDC. Available from: https://atlas.ecdc.europa.eu/public/ (accessed
+    1 December 2026).'
+ESAC_AER:
+  status: data_source
+  text: 'European Centre for Disease Prevention and Control. Antimicrobial consumption
+    in the EU/EEA (ESAC-Net) – annual epidemiological reports 2019, 2021 and 2025,
+    with downloadable tables. Stockholm: ECDC. Available from: https://www.ecdc.europa.eu/en/antimicrobial-consumption
+    (accessed 1 December 2026).'
+HOLM1979:
+  status: needs_human_check
+  text: Holm S. A simple sequentially rejective multiple test procedure. Scand J Stat.
+    1979;6(2):65–70.
+OWID_GDP:
+  status: data_source
+  text: 'World Bank. GDP per capita, PPP (constant international $), via Our World
+    in Data. Available from: https://ourworldindata.org/grapher/gdp-per-capita-worldbank
+    (accessed 1 December 2026).'
+P01:
+  doi: 10.1016/S0140-6736(05)17907-0
+P02:
+  doi: 10.1186/1471-2334-14-13
+P03:
+  doi: 10.7554/eLife.39435
+P04:
+  doi: 10.1016/S2542-5196(18)30186-4
+P05:
+  doi: 10.1073/pnas.1717295115
+P06:
+  doi: 10.1016/S2542-5196(21)00280-1
+P07:
+  doi: 10.1038/s41564-019-0410-0
+P08:
+  doi: 10.1016/S0140-6736(21)02724-0
+P09:
+  doi: 10.1016/S0140-6736(24)01867-1
+P10:
+  doi: 10.1016/S1473-3099(18)30605-4
+P11:
+  doi: 10.1016/S2468-2667(22)00225-0
+P12:
+  doi: 10.2807/1560-7917.ES.2026.31.46.2600974
+P13:
+  doi: 10.1007/s00210-025-03887-5
+P14:
+  doi: 10.2807/1560-7917.ES.2026.31.34.2500976
+P15:
+  doi: 10.2903/j.efsa.2024.8589
+P16:
+  doi: 10.1371/journal.pmed.1004301
+P17:
+  doi: 10.1038/s41429-023-00601-6
+P18:
+  doi: 10.1371/journal.ppat.1012945
+P19:
+  doi: 10.1371/journal.pmed.1005140
+P20:
+  doi: 10.3390/antibiotics14040399
+P21:
+  doi: 10.1016/S2214-109X(25)00308-0
+P22:
+  doi: 10.3233/SHTI260945
+P23:
+  doi: 10.1093/jacamr/dlad001
+P24:
+  doi: 10.1186/s13756-023-01302-3
+P25:
+  doi: 10.1016/j.cmi.2025.06.009
+P26:
+  doi: 10.3390/antibiotics15111055
+P27:
+  doi: 10.1371/journal.pmed.1004579
+P28:
+  doi: 10.1073/pnas.2411919121
+P29:
+  doi: 10.1016/j.ijantimicag.2026.107903
+P30:
+  doi: 10.1007/s00210-025-04121-y
+P31:
+  doi: 10.3390/antibiotics10070834
+P32:
+  doi: 10.1016/j.jhin.2021.11.003
+P33:
+  doi: 10.1093/cid/ciad151
+P34:
+  doi: 10.2807/1560-7917.ES.2022.27.46.2200845
+P35:
+  doi: 10.2807/1560-7917.ES.2021.26.46.2002094
+P36:
+  doi: 10.1093/eurpub/ckaf167
+P37:
+  doi: 10.1093/cid/ciy1086
+P38:
+  doi: 10.3390/antibiotics10060734
+P39:
+  doi: 10.1016/j.jhin.2023.07.019
+P40:
+  doi: 10.1186/s13756-026-01793-w
+P41:
+  doi: 10.3389/fmicb.2026.1762561
+P42:
+  doi: 10.1016/j.jhin.2022.09.027
+P43:
+  doi: 10.1016/j.jiph.2022.01.012
+P44:
+  doi: 10.1371/journal.pone.0219190
+P45:
+  doi: 10.1016/j.xgen.2026.101273
+P46:
+  doi: 10.1016/j.cmi.2023.09.001
+P47:
+  doi: 10.1093/cid/ciag656
+P48:
+  doi: 10.1186/s13756-022-01114-x
+P49:
+  doi: 10.1002/pds.5018
+P50:
+  doi: 10.1093/infdis/jiz153
+P51:
+  doi: 10.3389/fmed.2018.00329
+P52:
+  doi: 10.3390/antibiotics15070664
+P53:
+  doi: 10.3390/microorganisms14092018
+P54:
+  doi: 10.1136/bmjph-2026-005737
+P55:
+  doi: 10.1093/jac/dkac247
+PAPKE1996:
+  doi: 10.1002/(SICI)1099-1255(199611)11:6<619::AID-JAE418>3.0.CO;2-1
+RECORD:
+  doi: 10.1371/journal.pmed.1001885
+SEABOLD2010:
+  doi: 10.25080/Majora-92bf1922-011
+STROBE:
+  doi: 10.1016/S0140-6736(07)61602-X
+WHO_GHO:
+  status: data_source
+  text: 'World Health Organization. Global Health Observatory: indicators AMR_INFECT_MRSA,
+    AMR_INFECT_ECOLI and GLASSAMC_TC (Global Antimicrobial Resistance and Use Surveillance
+    System). Available from: https://ghoapi.azureedge.net/api/ (accessed 1 December
+    2026).'
