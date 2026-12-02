@@ -229,3 +229,14 @@ A2.8 Wider country set: community J01 as exposure (available for countries repor
      its own β*, to include more of the 10 countries excluded from the primary analysis.
 A2.9 β* recomputed on the class-specific sample (country-years with class data) so that multiverse specifications
      on that sample are compared with a β* for the same countries.
+
+## Amendment A3 — 2026-12-02T18:33:01Z (after review R04; before running; post hoc)
+A3.1 Nested forecast comparison with SHARED year-effect extrapolation: M5 and M6 evaluated with each of the 15 (k, φ)
+     configurations of the M3 grid against M3 with the same configuration; report the range and the number of
+     configurations in which the consumption model is better (locked test; logged).
+A3.2 Identification without year fixed effects: country fixed effects plus a common linear year trend (so EU-wide
+     changes in consumption contribute to β_cum); β_cum and β* reported for the target combinations.
+A3.3 Multiverse verdict restricted to specifications with total J01 exposure (the exposure for which β* is defined).
+A3.4 All reported confidence intervals recomputed from stored standard errors with a t(G−1) reference distribution.
+Retrospective access record: the full-period scenario refit (A1.5) and the nested comparison (A1.4) used 2020–2024
+outcomes at commit cc8665a (A1) without separate log entries; entries are added to the log, marked retrospective.
