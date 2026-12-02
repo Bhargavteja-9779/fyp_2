@@ -130,6 +130,46 @@ def main():
                                      "hi": r(a["beta_cum"]["hi"]), "boot_lo": r(a["beta_cum_boot"]["lo"]),
                                      "boot_hi": r(a["beta_cum_boot"]["hi"]), "n_countries": m["n_countries"],
                                      "n_rows": m["n_rows"], **{f"hold_{k}": r(v["mae_pp"]) for k, v in m["holdout"].items()}}
+    # Amendment A1 (post hoc)
+    for cfg, m, d in runs("a1"):
+        for k, v in m.items():
+            if k.startswith(("required.", "multiverse.")):
+                M[f"a1.{k}"] = {kk: (r(vv, 4) if isinstance(vv, float) else vv) for kk, vv in v.items()}
+        for i, (k, v) in enumerate(m["reconcile"].items()):
+            M[f"a1.reconcile.S{i}"] = {"label": k, **{kk: r(vv, 3) for kk, vv in v.items() if kk in ("est", "lo", "hi", "p")},
+                                       "G": v["G"], "n": v["n"]}
+        for k, v in m["nested"].items():
+            M[f"a1.nested.{k}"] = {kk: r(vv, 2) if isinstance(vv, float) else vv for kk, vv in v.items()}
+        ex = m["extra"]
+        M["a1.excluded_total_care"] = {"countries": ", ".join(ex["excluded_total_care_or_reimbursement"]),
+                                       "n": len(ex["excluded_total_care_or_reimbursement"])}
+        for k, v in ex.items():
+            if isinstance(v, dict):
+                M[f"a1.{k}"] = {kk: (r(vv, 3) if isinstance(vv, float) else vv) for kk, vv in v.items()}
+        import shutil
+        shutil.copy(os.path.join(d, "predictions.csv"), os.path.join(R, "multiverse_specs.csv"))
+    for p in ("MRSA", "3GCREC"):
+        if f"glass.{p}" in M and f"sens.lags01.{p}" in M:
+            g, e = M[f"glass.{p}"], M[f"sens.lags01.{p}"]
+            se_g, se_e = (g["hi"] - g["lo"]) / (2 * 1.96), (e["hi"] - e["lo"]) / (2 * 1.96)
+            dlt = g["beta_cum"] - e["beta_cum"]
+            se = float(np.sqrt(se_g ** 2 + se_e ** 2))
+            M[f"glass_minus_eu.{p}"] = {"diff": r(dlt), "lo": r(dlt - 1.96 * se), "hi": r(dlt + 1.96 * se)}
+    # t(G-1) inference for primary tests
+    from scipy import stats as _st
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        a = M.get(f"assoc.{p}")
+        if a:
+            se = (a["hi"] - a["lo"]) / (2 * 1.96)
+            df_ = a["n_countries"] - 1
+            a["p_t"] = r(float(2 * _st.t.sf(abs(a["beta_cum"] / se), df_)), 4)
+            a["lo_t"] = r(a["beta_cum"] - _st.t.ppf(0.975, df_) * se)
+            a["hi_t"] = r(a["beta_cum"] + _st.t.ppf(0.975, df_) * se)
+    pt = [M[f"assoc.{p}"]["p_t"] for p in ("MRSA", "3GCREC", "CRKP") if f"assoc.{p}" in M]
+    if len(pt) == 3:
+        _, padj, _, _ = multipletests(pt, method="holm")
+        for p, pa in zip(("MRSA", "3GCREC", "CRKP"), padj):
+            M[f"assoc.{p}"]["p_holm_t"] = r(pa, 4)
     acc = os.path.join(R, "test_access_log.csv")
     M["n_test_evaluations"] = int(len(pd.read_csv(acc))) if os.path.exists(acc) else 0
     json.dump(M, open(os.path.join(R, "metrics.json"), "w"), indent=1, sort_keys=True)

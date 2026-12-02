@@ -29,7 +29,7 @@ import yaml
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 from amrtargets.data.load import PAIRS, PRIMARY, SECONDARY, load_ears, load_esac, synthetic_panel
 from amrtargets.evaluation.forecast import evaluate, inner_cv, interval_scale
-from amrtargets.models.models import ASYM_TERMS, DL_TERMS
+from amrtargets.models.models import ASYM_TERMS, DL_TERMS, elogit
 from amrtargets.preprocessing.panel import DEV_END, build_panel
 from amrtargets.statistics import association as A
 
@@ -361,9 +361,164 @@ def exp_glass(mode, args, pairs, n_boot):
         print(f"[glass] {pair}: beta_cum={a['beta_cum']['est']:.3f} holdout={hold}", flush=True)
 
 
+def exp_a1(mode, args, pairs, n_boot):
+    """PREREGISTRATION Amendment A1 (post hoc): required coefficient, multiverse, reconciliation, nested forecast
+    comparison, and previously pre-registered analyses not yet run."""
+    from amrtargets.data.load import ROOT as DROOT
+    from amrtargets.data.load import load_gdp  # noqa: F401
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a1", "mode": mode, "version": 1}
+    d = run_dir("a1", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    prim = [p for p in ("MRSA", "3GCREC", "CRKP") if p in pairs]
+    # A1.1 required coefficient + estimate comparison
+    for p in prim:
+        df = panel[(panel["pair"] == p) & (panel["period"] == "dev")]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        bstar = RB.required_beta(st, df, A.TARGETS[p])
+        est = A.lincomb(st["res"], DL_TERMS)
+        ti = RB.t_inference(est["est"], est["se"], df["country"].nunique())
+        verdict = "supported" if ti["lo"] >= bstar else ("contradicted" if ti["hi"] < bstar else "not determinable")
+        out[f"required.{p}"] = {"beta_star": bstar, "beta_cum": ti["est"], "lo_t": ti["lo"], "hi_t": ti["hi"],
+                                "p_t": ti["p"], "df": ti["df"], "verdict": verdict}
+    # A1.2 multiverse
+    class_map = {"MRSA": ["J01C_community", "J01F_community"], "3GCREC": ["J01D_community"], "CRKP": ["J01D_community"]}
+    rows = []
+    for p in prim:
+        prim_keys = set(map(tuple, panel[(panel["pair"] == p) & (panel["period"] == "dev")][["country", "year"]].to_numpy()))
+        expos = ["J01_total", "J01_community", "J01_hospital"] + class_map.get(p, [])
+        cls = {}
+        for ex in expos:
+            try:
+                e2, c2 = load_data(mode, ex)
+            except Exception:
+                continue
+            pe, _ = bp(e2, c2)
+            cls[ex] = pe[(pe["pair"] == p) & (pe["period"] == "dev")]
+        class_keys = set()
+        for ex in class_map.get(p, []):
+            if ex in cls:
+                class_keys |= set(map(tuple, cls[ex][["country", "year"]].to_numpy()))
+        for ex, pe in cls.items():
+            for sample, keys in (("primary", prim_keys), ("class_rows", class_keys)):
+                if not keys:
+                    continue
+                sub = pe[[tuple(k) in keys for k in pe[["country", "year"]].to_numpy()]]
+                for lags in (["x", "x_l1"], ["x", "x_l1", "x_l2"]):
+                    for est_name in ("fe_w", "fe_uw", "fe_trend", "fd"):
+                        if sub["country"].nunique() < 5:
+                            continue
+                        try:
+                            r = RB.fit_spec(sub, lags, est_name)
+                        except Exception as e:  # report failed specs explicitly
+                            r = {"est": np.nan, "error": str(e)[:80]}
+                        rows.append({"pair": p, "exposure": ex, "sample": sample, "lags": len(lags) - 1,
+                                     "estimator": est_name, **{k: r.get(k) for k in ("est", "se", "lo", "hi", "p", "G", "n")}})
+    mv = pd.DataFrame(rows)
+    for p in prim:
+        m = mv[(mv["pair"] == p) & mv["est"].notna()]
+        bstar = out[f"required.{p}"]["beta_star"]
+        out[f"multiverse.{p}"] = {"n_specs": int(len(m)), "share_pos": float((m["est"] > 0).mean()),
+                                  "share_ci_above0": float((m["lo"] > 0).mean()), "share_ci_below0": float((m["hi"] < 0).mean()),
+                                  "share_ci_above_bstar": float((m["lo"] >= bstar).mean()),
+                                  "share_est_above_bstar": float((m["est"] >= bstar).mean()),
+                                  "min": float(m["est"].min()), "max": float(m["est"].max()), "median": float(m["est"].median())}
+    # A1.3 reconciliation with Toprak Tuncer 2026 (MRSA) - uses 2020-2023 outcome data
+    log_test_access("a1_reconciliation", "Amendment A1.3 reconciliation with Toprak Tuncer 2026 (association, 2013-2023)", mode)
+    e = ears[ears["pair"] == "MRSA"].merge(cons, on=["country", "year"])
+    e = e[(e["N"] >= 30) & (e["country"] != "LI")].copy()
+    e["pct"] = 100 * e["R"] / e["N"]
+    e["y_logit"] = elogit(e["R"], e["N"])
+    e["x"] = np.log(e["ddd"])
+    steps = []
+    s0 = e[(e["year"] >= 2013) & (e["year"] <= 2023)]
+    steps.append(("S0 their spec: %R ~ DDD, TWFE, OLS, 2013-2023", RB.fit_linear_twfe(s0, "pct", ["ddd"])))
+    s1 = e[(e["year"] >= 2005) & (e["year"] <= 2019)]
+    steps.append(("S1 + years 2005-2019", RB.fit_linear_twfe(s1, "pct", ["ddd"])))
+    s1p = panel[(panel["pair"] == "MRSA") & (panel["period"] == "dev")].copy()
+    s1p["pct"] = 100 * s1p["R"] / s1p["N"]
+    s1p["y_logit"] = elogit(s1p["R"], s1p["N"])
+    steps.append(("S2 + primary sample (lags available, >=8 dev years)", RB.fit_linear_twfe(s1p, "pct", ["ddd"])))
+    steps.append(("S3 + logit outcome", RB.fit_linear_twfe(s1p, "y_logit", ["ddd"])))
+    steps.append(("S4 + log exposure", RB.fit_linear_twfe(s1p, "y_logit", ["x"])))
+    steps.append(("S5 + lags 0-2", RB.fit_linear_twfe(s1p, "y_logit", DL_TERMS)))
+    steps.append(("S6 + binomial weights (primary model)", RB.fit_spec(s1p, DL_TERMS, "fe_w")))
+    out["reconcile"] = {k: {"est": v["est"], "lo": v["lo"], "hi": v["hi"], "p": v["p"], "G": v["G"], "n": v["n"]} for k, v in steps}
+    # also S0 with log exposure and logit, same years (isolates the period effect)
+    out["reconcile_extra"] = {"S0b their years, our model (logit, log, lags 0-2, weights)":
+                              RB.fit_spec(panel_full_years(ears, cons, 2013, 2023), DL_TERMS, "fe_w")}
+    # A1.4 nested forecast comparison from released predictions
+    nest = {}
+    for p in pairs:
+        preds = {}
+        for mod in ("M3", "M5", "M6"):
+            c = {"exp": "release_test", "mode": mode, "pair": p, "model": mod}
+            f = os.path.join(run_dir("release_test", c, 0), "predictions.csv")
+            if os.path.exists(f):
+                preds[mod] = pd.read_csv(f)
+        if len(preds) < 3:
+            continue
+        for mod in ("M5", "M6"):
+            for lab, yrs in (("all", range(2020, 2025)), ("2022_2024", range(2022, 2025))):
+                j = preds[mod][["country", "year", "abs_err_pp"]].merge(preds["M3"][["country", "year", "abs_err_pp"]],
+                                                                       on=["country", "year"], suffixes=("_m", "_b"))
+                j = j[j["year"].isin(yrs)]
+                j["diff"] = j["abs_err_pp_m"] - j["abs_err_pp_b"]
+                rng = np.random.default_rng(20261201)
+                cs = j["country"].unique()
+                gg = {c: x["diff"].to_numpy() for c, x in j.groupby("country")}
+                bs = [np.mean(np.concatenate([gg[c] for c in rng.choice(cs, len(cs))])) for _ in range(1999)]
+                nest[f"{p}.{mod}_vs_M3.{lab}"] = {"diff_pp": float(j["diff"].mean()), "lo": float(np.percentile(bs, 2.5)),
+                                                  "hi": float(np.percentile(bs, 97.5)), "n": int(len(j)),
+                                                  "mae_model": float(j["abs_err_pp_m"].mean()), "mae_m3": float(j["abs_err_pp_b"].mean())}
+    out["nested"] = nest
+    # A1.5 previously pre-registered, not yet run
+    flags = pd.read_csv(os.path.join(DROOT, "data", "derived", "esac_exposure_machine.csv"))
+    flags = flags[flags["indicator"] == "J01_total"]
+    excl = sorted(flags[flags["flag"].fillna("").str.contains("total-care|reimbursement", regex=True)]["country_code"].unique())
+    extra = {"excluded_total_care_or_reimbursement": excl}
+    for p in prim:
+        df = panel[(panel["pair"] == p) & (panel["period"] == "dev")]
+        r = RB.fit_spec(df[~df["country"].isin(excl)], DL_TERMS, "fe_w")
+        extra[f"excl_totalcare.{p}"] = {k: r[k] for k in ("est", "lo", "hi", "p", "G", "n")}
+    df = panel[(panel["pair"] == "CRKP") & (panel["year"] <= 2018)]
+    r = RB.fit_spec(df, DL_TERMS, "fe_w")
+    extra["crkp_pre2019"] = {k: r[k] for k in ("est", "lo", "hi", "p", "G", "n")}
+    pop = pd.read_csv(os.path.join(DROOT, "data", "raw", "owid", "population.csv"))
+    from amrtargets.data.load import ISO3_TO_ECDC
+    pop = pop[(pop["year"] == 2019) & pop["code"].isin(ISO3_TO_ECDC)]
+    popw = pd.Series(pop["population_historical"].to_numpy(float), index=pop["code"].map(ISO3_TO_ECDC))
+    for p in prim:
+        df = panel[(panel["pair"] == p) & (panel["period"] == "dev")]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        eu_pop, _ = RB.pct_change_scenario(st, df, popw)
+        dff = panel[panel["pair"] == p]
+        stf = A.fe_fit(dff, {}, DL_TERMS)
+        eu_full, _ = A.scenario_change(stf, dff)
+        bfull = A.lincomb(stf["res"], DL_TERMS)
+        extra[f"scenario_extra.{p}"] = {"popweighted_pct": 100 * eu_pop, "fullperiod_pct": 100 * eu_full,
+                                        "fullperiod_beta": bfull["est"], "fullperiod_lo": bfull["lo"], "fullperiod_hi": bfull["hi"]}
+    out["extra"] = extra
+    save_run(d, cfg, out, mv, [f"multiverse specs: {len(mv)}"], t0)
+    print("[a1] done", json.dumps({k: v for k, v in out.items() if k.startswith(("required", "multiverse"))}, default=float)[:1500], flush=True)
+
+
+def panel_full_years(ears, cons, y0, y1):
+    from amrtargets.preprocessing.panel import add_exposure_terms
+    e = ears[(ears["pair"] == "MRSA") & (ears["year"] >= y0) & (ears["year"] <= y1) & (ears["N"] >= 30) & (ears["country"] != "LI")]
+    x = add_exposure_terms(cons)
+    return e.merge(x, on=["country", "year"]).dropna(subset=DL_TERMS)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass}
+               "glass": exp_glass, "a1": exp_a1}
 
 
 def main():
