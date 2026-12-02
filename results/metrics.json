@@ -453,7 +453,135 @@
   "after_year_window": 4433,
   "ears_rows_all": 5114
  },
+ "loo.3GCREC": {
+  "max": -0.735,
+  "min": -1.152
+ },
+ "loo.3GCRKP": {
+  "max": 0.276,
+  "min": -0.407
+ },
+ "loo.CRACI": {
+  "max": 4.017,
+  "min": 1.318
+ },
+ "loo.CRKP": {
+  "max": 8.792,
+  "min": -1.719
+ },
+ "loo.CRPA": {
+  "max": 0.578,
+  "min": -0.163
+ },
+ "loo.FQREC": {
+  "max": -0.259,
+  "min": -0.761
+ },
+ "loo.MRSA": {
+  "max": -1.721,
+  "min": -2.34
+ },
+ "loo.VREFM": {
+  "max": -0.069,
+  "min": -4.314
+ },
  "n_test_evaluations": 0,
+ "scenario.3GCREC.asymmetric": {
+  "eu_change_equal_w_pct": 14.82,
+  "eu_change_pct": 13.59,
+  "hi_pct": 37.33,
+  "lo_pct": 2.67,
+  "n_countries": 20,
+  "p_meets_target": 0.0,
+  "required_hi_pct": 95.0,
+  "required_lo_pct": 65.0,
+  "required_median_pct": 90.5,
+  "required_reduction_pct": null,
+  "share_unreachable": 0.922,
+  "share_within_20": 0.0,
+  "target_pct": -10.0,
+  "verdict": "incoherent"
+ },
+ "scenario.3GCREC.symmetric": {
+  "eu_change_equal_w_pct": 17.39,
+  "eu_change_pct": 15.97,
+  "hi_pct": 32.96,
+  "lo_pct": 4.71,
+  "n_countries": 20,
+  "p_meets_target": 0.0,
+  "required_hi_pct": 93.4,
+  "required_lo_pct": 44.2,
+  "required_median_pct": 69.5,
+  "required_reduction_pct": null,
+  "share_unreachable": 0.992,
+  "share_within_20": 0.0,
+  "target_pct": -10.0,
+  "verdict": "incoherent"
+ },
+ "scenario.CRKP.asymmetric": {
+  "eu_change_equal_w_pct": -42.51,
+  "eu_change_pct": -36.32,
+  "hi_pct": 277.48,
+  "lo_pct": -85.02,
+  "n_countries": 20,
+  "p_meets_target": 0.677,
+  "required_hi_pct": 84.5,
+  "required_lo_pct": 1.0,
+  "required_median_pct": 2.5,
+  "required_reduction_pct": 3.0,
+  "share_unreachable": 0.277,
+  "share_within_20": 0.671,
+  "target_pct": -5.0,
+  "verdict": "indeterminate"
+ },
+ "scenario.CRKP.symmetric": {
+  "eu_change_equal_w_pct": -46.46,
+  "eu_change_pct": -39.9,
+  "hi_pct": 171.92,
+  "lo_pct": -84.64,
+  "n_countries": 20,
+  "p_meets_target": 0.793,
+  "required_hi_pct": 13.1,
+  "required_lo_pct": 1.0,
+  "required_median_pct": 2.0,
+  "required_reduction_pct": 2.5,
+  "share_unreachable": 0.174,
+  "share_within_20": 0.814,
+  "target_pct": -5.0,
+  "verdict": "indeterminate"
+ },
+ "scenario.MRSA.asymmetric": {
+  "eu_change_equal_w_pct": 49.67,
+  "eu_change_pct": 37.98,
+  "hi_pct": 69.11,
+  "lo_pct": -4.74,
+  "n_countries": 20,
+  "p_meets_target": 0.006,
+  "required_hi_pct": 93.0,
+  "required_lo_pct": 13.0,
+  "required_median_pct": 61.5,
+  "required_reduction_pct": null,
+  "share_unreachable": 0.918,
+  "share_within_20": 0.018,
+  "target_pct": -15.0,
+  "verdict": "incoherent"
+ },
+ "scenario.MRSA.symmetric": {
+  "eu_change_equal_w_pct": 39.69,
+  "eu_change_pct": 31.17,
+  "hi_pct": 56.66,
+  "lo_pct": 10.12,
+  "n_countries": 20,
+  "p_meets_target": 0.0,
+  "required_hi_pct": 91.4,
+  "required_lo_pct": 17.3,
+  "required_median_pct": 60.5,
+  "required_reduction_pct": null,
+  "share_unreachable": 0.994,
+  "share_within_20": 0.002,
+  "target_pct": -15.0,
+  "verdict": "incoherent"
+ },
  "sens.class_J01C.MRSA": {
   "beta_cum": -0.135,
   "hi": 1.226,
