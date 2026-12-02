@@ -1,0 +1,24 @@
+{
+  "pair": "CRKP",
+  "model": "symmetric",
+  "target": -0.05,
+  "eu_change": -0.3990420732090082,
+  "eu_change_equal_w": -0.46460358641892907,
+  "eu_change_boot": {
+    "lo": -0.8463806552041622,
+    "hi": 1.719237299107547,
+    "n_ok": 1999,
+    "p_meets_target": 0.7933966983491746
+  },
+  "verdict": "indeterminate",
+  "required_reduction": -0.025,
+  "required_reduction_boot": {
+    "median": -0.02,
+    "lo": -0.130875,
+    "hi": -0.01,
+    "share_nan_unreachable": 0.1743486973947896,
+    "share_within_20pct": 0.8136272545090181
+  },
+  "n_countries": 20,
+  "runtime_s": 113.58
+}

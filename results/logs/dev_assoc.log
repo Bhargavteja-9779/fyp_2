@@ -9,3 +9,7 @@
 [scenario] MRSA symmetric: EU change +31.166% (95% +10.120%,+56.655%) target -15% -> incoherent; required nan
 [scenario] MRSA asymmetric: EU change +37.985% (95% -4.739%,+69.110%) target -15% -> incoherent; required nan
 [scenario] 3GCREC symmetric: EU change +15.973% (95% +4.711%,+32.960%) target -10% -> incoherent; required nan
+[scenario] 3GCREC asymmetric: EU change +13.593% (95% +2.675%,+37.332%) target -10% -> incoherent; required nan
+[scenario] CRKP symmetric: EU change -39.904% (95% -84.638%,+171.924%) target -5% -> indeterminate; required -0.025
+[scenario] CRKP asymmetric: EU change -36.317% (95% -85.025%,+277.478%) target -5% -> indeterminate; required -0.03
+[loo] done

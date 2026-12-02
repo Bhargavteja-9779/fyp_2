@@ -1,0 +1,5 @@
+exp: scenario
+mode: full
+model: symmetric
+n_boot: 1999
+pair: CRKP

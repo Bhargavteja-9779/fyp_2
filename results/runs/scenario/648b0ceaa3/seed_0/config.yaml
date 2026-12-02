@@ -1,0 +1,5 @@
+exp: scenario
+mode: full
+model: asymmetric
+n_boot: 1999
+pair: 3GCREC
