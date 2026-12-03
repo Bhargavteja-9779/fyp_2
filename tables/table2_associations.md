@@ -1,4 +1,4 @@
-**Table 2. Within-country associations between log antibacterial consumption (lags 0–2, cumulative) and log-odds of resistance, development period**
+**Table 2. Within-country associations between log antibiotic consumption and log-odds of resistance, development period 2005–2019**
 
 | Pathogen–antimicrobial           | Total J01, β_cum (95% CI, cluster-robust)   | Bootstrap 95% CI   | Holm-adjusted p   | Increases, β+          | Decreases, β−          | Class-matched exposure, β_cum   | Non-EU GLASS, β_cum   |
 |:---------------------------------|:--------------------------------------------|:-------------------|:------------------|:-----------------------|:-----------------------|:--------------------------------|:----------------------|
@@ -10,3 +10,5 @@
 | P. aeruginosa, carbapenem-R      | 0.41 (-0.62 to 1.45)                        | -1.43 to 1.47      | exploratory       | -0.23 (-1.90 to 1.45)  | 0.87 (-1.22 to 2.96)   |                                 |                       |
 | Acinetobacter spp., carbapenem-R | 1.79 (-0.36 to 3.94)                        | -1.93 to 8.99      | exploratory       | 2.92 (-5.57 to 11.41)  | 1.14 (-8.21 to 10.49)  |                                 |                       |
 | E. faecium, vancomycin-R         | -1.00 (-4.04 to 2.03)                       | -6.29 to 2.34      | exploratory       | -5.67 (-12.38 to 1.04) | 2.53 (-2.87 to 7.92)   |                                 |                       |
+
+β_cum: cumulative coefficient over lags 0–2 (EU) or 0–1 (GLASS); 95% CIs cluster-robust with t(G−1); bootstrap: 1 999 country-cluster replicates. Holm-adjusted p for the three target combinations only. β+ and β−: responses to cumulative rises and falls (exploratory, weakly identified). Class-specific exposures use 26–27 countries, 2009–2022 (exploratory).

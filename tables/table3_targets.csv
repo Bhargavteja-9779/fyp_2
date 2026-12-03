@@ -1,4 +1,4 @@
-Pathogen–antimicrobial,EU 2030 target (%),β* (range over weighting/path/lag variants),Primary β_cum (95% CI),Primary verdict,Without year effects (95% CI); verdict,23-country community sample (95% CI); verdict,Total-J01 specifications not supported / supported (of n),All specifications not supported / supported (of n),Best-case change with −20% consumption (%),Pre-registered scenario change (%) and verdict
-MRSA,-15.0,1.09 (0.83–1.09),-1.97 (-3.08 to -0.86),not supported,-1.90 (-2.99 to -0.81); not supported,-1.42 (-4.83 to 1.99); not determinable,10 / 0 (of 16),63 / 0 (of 80),-10.4,31.2 (10.1 to 56.7); incoherent
-"E. coli, 3GC-R",-10.0,0.65 (0.55–0.66),-0.99 (-1.74 to -0.24),not supported,0.25 (-1.02 to 1.53); not determinable,-0.62 (-1.23 to -0.00); not supported,14 / 0 (of 16),52 / 0 (of 64),-8.9,16.0 (4.7 to 33.0); incoherent
-"K. pneumoniae, carbapenem-R",-5.0,0.36 (0.25–0.47),3.27 (-0.97 to 7.51),not determinable,1.73 (-3.06 to 6.53); not determinable,4.36 (-0.05 to 8.77); not determinable,0 / 3 (of 16),0 / 14 (of 64),-75.2,-39.9 (-84.6 to 171.9); indeterminate
+Pathogen–antimicrobial,2030 target (%),Required β* (95% CI),Estimated β_cum (95% CI),P(β_cum ≥ β*),Total-consumption specifications: not supported / not determinable / supported,Largest implied change (%)
+MRSA,-15.0,1.09 (0.90 to 1.16),-1.97 (-3.08 to -0.86),0.00,10 / 6 / 0,-10.4
+"E. coli, 3GC-R",-10.0,0.65 (0.58 to 0.70),-0.99 (-1.74 to -0.24),0.00,14 / 2 / 0,-8.9
+"K. pneumoniae, carbapenem-R",-5.0,0.36 (0.28 to 0.47),3.27 (-0.97 to 7.51),0.77,0 / 13 / 3,-75.2

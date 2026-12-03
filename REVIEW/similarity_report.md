@@ -10,8 +10,10 @@ Threshold: any shared 12-gram is a failure; shared 8-grams are listed for review
 | CRAVO2019 | 10.2807/1560-7917.ES.2019.24.20.1800445 | ok | 0 | 0 |  |
 | JEFFREY2020 | 10.12688/wellcomeopenres.16153.1 | no abstract | 0 | 0 |  |
 | KACHALOV2021 | 10.1371/journal.pcbi.1008446 | ok | 0 | 0 |  |
+| LAUPLAND2018 | 10.1016/j.cmi.2017.12.021 | ok | 0 | 0 |  |
 | LAWES2015 | 10.1016/S1473-3099(15)00315-1 | ok | 0 | 0 |  |
 | LAYAN2026 | 10.1016/j.landig.2025.100972 | ok | 0 | 0 |  |
+| LIM2021 | 10.1016/j.jinf.2020.10.040 | ok | 0 | 0 |  |
 | MAUGERI2023 | 10.1186/s12992-023-00913-0 | ok | 0 | 0 |  |
 | P01 | 10.1016/S0140-6736(05)17907-0 | ok | 0 | 0 |  |
 | P02 | 10.1186/1471-2334-14-13 | ok | 0 | 0 |  |

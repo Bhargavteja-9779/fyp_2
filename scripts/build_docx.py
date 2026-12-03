@@ -114,7 +114,7 @@ def main():
         add_runs(p, " ".join(x.strip() for x in b.split("\n")))
         fm = re.match(r"^\*\*Figure (\d)\.\*\*", b)
         if fm:
-            names = {"1": "fig1_flow", "2": "fig2_associations", "3": "fig3_specification_curve", "4": "fig4_locked_test", "5": "fig5_trends"}
+            names = {"S": "figS1_change_2019_2024", "1": "fig1_flow", "2": "fig2_associations", "3": "fig3_specification_curve", "4": "fig4_locked_test", "5": "fig5_trends"}
             doc.add_picture(os.path.join(ROOT, "figures", names[fm.group(1)] + ".png"), width=Mm(160 if fm.group(1) != "1" else 80))
     out = os.path.join(MS, "Final_Manuscript.docx")
     doc.save(out)
