@@ -1,4 +1,4 @@
-**Table S4. Additional robustness analyses added after the second round of AI-assisted self-critique (post hoc; Amendments A7 and A8; development period 2005–2019)**
+**Table S4. Additional robustness analyses added after the second round of AI-assisted self-critique (post hoc; Amendments A7, A8, A10 and A11; development period 2005–2019)**
 
 | Pathogen–antimicrobial      | Analysis                                                                                          | β_cum (95% CI)                                               | Verdict vs β*    |
 |:----------------------------|:--------------------------------------------------------------------------------------------------|:-------------------------------------------------------------|:-----------------|

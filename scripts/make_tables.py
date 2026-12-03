@@ -84,7 +84,7 @@ for p in ("MRSA", "3GCREC", "CRKP"):
                     "23 countries, community consumption; verdict": ci(cm["beta_cum"], cm["lo"], cm["hi"]) + f"; {cm['verdict']}",
                     "Excluding total-care/reimbursement countries, β_cum (95% CI)": ci(M[f"a1.excl_totalcare.{p}"]["est"], M[f"a1.excl_totalcare.{p}"]["lo"], M[f"a1.excl_totalcare.{p}"]["hi"]),
                     "Refit 2005–2024 (uses test years), β_cum (95% CI)": ci(M[f"a1.scenario_extra.{p}"]["fullperiod_beta"], M[f"a1.scenario_extra.{p}"]["fullperiod_lo"], M[f"a1.scenario_extra.{p}"]["fullperiod_hi"]),
-                    "Share of bootstrap replicates with β_cum ≥ β*": f"{bb['p_reachable']:.2f}",
+                    "Share of 499 bootstrap replicates with β_cum ≥ β*": (f"{bb['p_reachable']:.2f}" if bb["p_reachable"] > 0 else "< 0.002"),
                     "Protocol-specified scenario: implied change (%) (95% CI); verdict": ci(s["eu_change_pct"], s["lo_pct"], s["hi_pct"], 1) + f"; {s['verdict']}"})
 save(pd.DataFrame(rows), "table3_targets",
      "Table 3. Coefficient required for a 20% cut in total consumption to meet each 2030 target, compared with the estimated coefficient (20 countries, 2005–2019; post hoc)",
