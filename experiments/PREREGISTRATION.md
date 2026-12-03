@@ -307,3 +307,27 @@ from 8–15 years per country are weakly identified and the question concerns th
 restricted bootstrap for the binomial GLM (R16-2), for which no validated implementation is available to us — the
 pairs cluster bootstrap and the A7.5 exclusions are used instead.
 Seeds: bootstrap 20261201 (as protocol). Run: `python run_all.py --mode full --only a7`.
+
+## Amendment A8 — 2026-12-03T15:15:59Z (after review cycle 2; committed and pushed before A8 code is written or run; post hoc; development data 2005–2019 only)
+A8.1 Testing intensity (R18-9): primary model plus log(isolates tested per 100 000 population) as a country-year
+     covariate (population from OWID); β_cum, t(G−1) CI and verdict against the primary β*.
+A8.2 Reverse causation (R18-13): first difference of log total consumption regressed on the lagged resistance
+     logit (country and year effects, cluster-robust, t(G−1)), for MRSA and 3GC-R E. coli.
+A8.3 Dynamic model (R18-10): primary binomial model plus the lagged empirical logit of resistance; long-run
+     coefficient β_LR = β_cum / (1 − ρ) with a cluster-bootstrap 95% interval (499 replicates, seed 20261205);
+     Nickell bias with T ≈ 15 is acknowledged, so this is a sensitivity analysis only.
+A8.4 β* matched to the sample of each estimator (R16-6, R16-11): β* recomputed (i) on the long-difference samples
+     (2005 and 2010 start), (ii) with the primary model's estimated lag profile instead of equal spreading over lags
+     (implied change at the estimated coefficients rescaled to sum to β), and (iii) with 2017–2019 mean resistant
+     isolates as weights (R16-3).
+A8.5 Precision (R16-8, R17-8): minimum detectable effect for β_cum at 80% power, two-sided 5%, MDE = (t_{0.975,G−1} +
+     t_{0.80,G−1}) × SE, for each target combination and estimator class; and the region of β̂ that would have produced
+     each verdict given the observed SE.
+A8.6 Joint inference over specifications (R16-7, R18-12): specification-curve permutation test (Simonsohn et al.
+     2020): exposure series permuted across countries (whole series, years aligned; 199 permutations, seed 20261206),
+     all 20 total-consumption specifications refitted per permutation; p-value for the observed median β_cum.
+Not done, with reasons: country-specific EUCAST adoption indicators (R17-4) because no compiled source of adoption
+years by country and pathogen is openly available to us (stated as a limitation); joint multi-class models (R18-11)
+because the class series cover fewer countries and are collinear with total (stated); Arellano–Bond GMM (R18-10)
+because with 20 clusters instrument proliferation makes it unreliable (A8.3 used instead).
+Run: `python run_all.py --mode full --only a8`.
