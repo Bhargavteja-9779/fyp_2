@@ -59,7 +59,7 @@ for i, t in enumerate(boxes):
             bbox={"boxstyle": "round,pad=0.4", "fc": "white", "ec": INK2, "lw": 0.8})
     if i:
         ax.annotate("", xy=(0.5, y + 0.05), xytext=(0.5, y + 0.12), arrowprops={"arrowstyle": "-|>", "color": INK2, "lw": 0.8})
-ax.text(0.5, 1 - 6 * 0.17 + 0.02, "Development 2005–2019  |  locked test 2020–2024\nExternal: WHO GLASS, non-EU countries",
+ax.text(0.5, 1 - 6 * 0.17 + 0.02, f"Countries analysed for target combinations: 20 of 30\n(excluded: {M['countries']['excluded_primary']})\nDevelopment 2005–2019  |  locked test 2020–2024",
         ha="center", va="center", fontsize=7, color=INK2)
 ax.set_ylim(-0.1, 1.08)
 save(fig, "fig1_flow")
@@ -76,14 +76,14 @@ for y, p in zip(ys, pairs):
     c = M.get(f"sens.{CLASS[p]}.{p}") if p in CLASS else None
     if c and "beta_cum" in c:
         ax.errorbar(c["beta_cum"], y, xerr=[[c["beta_cum"] - c["lo"]], [c["hi"] - c["beta_cum"]]], fmt="s", color=C2, ms=5,
-                    capsize=0, lw=1.5, label="Class-matched, EU (95% CI)" if p == "MRSA" else None)
+                    capsize=0, lw=1.5, label="Class-specific, EU (95% CI)" if p == "MRSA" else None)
     g = M.get(f"glass.{p}")
     if g:
         ax.errorbar(g["beta_cum"], y - 0.22, xerr=[[g["beta_cum"] - g["boot_lo"]], [g["boot_hi"] - g["beta_cum"]]], fmt="D",
                     color=C3, ms=5, capsize=0, lw=1.5, label="Total, non-EU GLASS (bootstrap 95% CI)" if p == "MRSA" else None)
 ax.axvline(0, color=INK2, lw=0.8)
 ax.set_yticks(ys, [LABEL[p] for p in pairs])
-ax.set_xlabel("Cumulative coefficient β_cum (change in log-odds of resistance per unit change in log consumption, lags 0–2)")
+ax.set_xlabel(r"Cumulative coefficient $\beta_{cum}$ (change in log-odds of resistance per unit change in log consumption)")
 ax.set_xlim(-8, 11)
 ax.legend(loc="upper right", fontsize=7)
 ax.grid(axis="y", visible=False)
@@ -106,7 +106,7 @@ for ax, p in zip(axes, prim := ["MRSA", "3GCREC", "CRKP"]):
     ax.set_title(f"{LABEL[p]}\nβ* = {bstar:.2f}", fontsize=8)
     ax.set_xlabel("Specifications, ranked by estimate")
     ax.set_ylim(max(d["lo"].min(), -6) - 0.5, min(d["hi"].max(), 12) + 0.5)
-axes[0].set_ylabel("β_cum (log-odds per unit log consumption)")
+axes[0].set_ylabel(r"$\beta_{cum}$ (log-odds per unit log consumption)")
 panel_labels(axes)
 h, lab = axes[0].get_legend_handles_labels()
 fig.legend(h, lab, loc="lower center", ncol=4, fontsize=6.5, bbox_to_anchor=(0.5, -0.06))

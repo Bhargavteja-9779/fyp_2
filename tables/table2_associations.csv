@@ -1,4 +1,4 @@
-Pathogen–antimicrobial,"Total J01, β_cum (95% CI, cluster-robust)",Bootstrap 95% CI,Holm-adjusted p,"Increases, β+","Decreases, β−","Class-matched exposure, β_cum","Non-EU GLASS, β_cum"
+Pathogen–antimicrobial,"Total J01, β_cum (95% CI, cluster-robust)",Bootstrap 95% CI,Holm-adjusted p,"Increases, β+","Decreases, β−",Class-specific exposure (class): β_cum,"Non-EU GLASS, β_cum"
 MRSA,-1.97 (-3.08 to -0.86),-3.02 to -0.67,0.0043,-1.33 (-3.69 to 1.03),-2.43 (-3.77 to -1.10),J01C: -0.14 (-1.56 to 1.29),-0.25 (-1.70 to 1.20)
 "E. coli, 3GC-R",-0.99 (-1.74 to -0.24),-1.69 to -0.35,0.0244,-1.22 (-2.55 to 0.11),-0.95 (-1.82 to -0.08),J01D: 0.10 (-0.26 to 0.47),0.40 (0.05 to 0.75)
 "K. pneumoniae, carbapenem-R",3.27 (-0.97 to 7.51),-6.55 to 9.90,0.1226,3.72 (-3.37 to 10.80),2.90 (-1.87 to 7.67),J01D: 2.17 (0.45 to 3.89),

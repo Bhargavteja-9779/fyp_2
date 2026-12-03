@@ -54,7 +54,7 @@ for p in ORDER:
                  "Holm-adjusted p": a.get("p_holm_beta_cum", "exploratory"),
                  "Increases, β+": ci(a["beta_pos"], a["beta_pos_lo"], a["beta_pos_hi"]),
                  "Decreases, β−": ci(a["beta_neg"], a["beta_neg_lo"], a["beta_neg_hi"]),
-                 "Class-matched exposure, β_cum": (f"{cl[1]}: " + ci(c["beta_cum"], c["lo"], c["hi"])) if c and "beta_cum" in c else "",
+                 "Class-specific exposure (class): β_cum": (f"{cl[1]}: " + ci(c["beta_cum"], c["lo"], c["hi"])) if c and "beta_cum" in c else "",
                  "Non-EU GLASS, β_cum": ci(g["beta_cum"], g["lo"], g["hi"]) if g else ""})
 save(pd.DataFrame(rows), "table2_associations",
      "Table 2. Within-country associations between log antibiotic consumption and log-odds of resistance, development period 2005–2019",
