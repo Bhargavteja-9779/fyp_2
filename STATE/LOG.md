@@ -20,3 +20,5 @@
 - 2026-12-02T08:28:21Z Review cycle 1 (R0–R3): 45 issues; novelty iteration v2 planned (DECISIONS D-007; PREREGISTRATION Amendment A1 written before running).
 - 2026-12-02T18:21:46Z manuscript v2: reframed around required coefficient beta* and multiverse; 42 refs (36 Crossref-verified); lint/numbers/similarity pass.
 - 2026-12-03T03:15:05Z A3 run (nested shared config: CRKP improved 15/15; MRSA/3GCREC worse); all CIs t(G-1); manuscript v3 (claims limited to 20 countries; E. coli weakened).
+
+- 2026-12-03 cycle 2: R14–R18, R21 reviewed v5 (1 FATAL R21-1, 20 MAJOR). Amendments A7–A9 committed before running; v6 written; response_C2.md. Verifier + R19/R20 launched on v6.
