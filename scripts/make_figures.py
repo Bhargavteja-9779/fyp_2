@@ -39,8 +39,11 @@ def save(fig, name):
 
 
 def panel_labels(axes):
+    # letter is prefixed to the (left-aligned) title so that it can never overlap it
     for lab, ax in zip("ABCDEFGH", axes):
-        ax.text(-0.12, 1.08, lab, transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom", color=INK)
+        title = ax.get_title()
+        ax.set_title(f"{lab}   {title}" if title else lab, loc="left", fontsize=8, fontweight="bold", color=INK)
+        ax.set_title("")
 
 
 # Figure 1: study flow ----------------------------------------------------------------
@@ -71,16 +74,16 @@ fig, ax = plt.subplots(figsize=(134 * MM, 105 * MM))
 ys = np.arange(len(pairs))[::-1]
 for y, p in zip(ys, pairs):
     a = M[f"assoc.{p}"]
-    ax.errorbar(a["beta_cum"], y + 0.22, xerr=[[a["beta_cum"] - a["boot_lo"]], [a["boot_hi"] - a["beta_cum"]]], fmt="o",
-                color=C1, ms=5, capsize=0, lw=1.5, label="Total J01, EU (bootstrap 95% CI)" if y == ys[0] else None)
+    ax.errorbar(a["beta_cum"], y + 0.22, xerr=[[a["beta_cum"] - a.get("lo_t", a["lo"])], [a.get("hi_t", a["hi"]) - a["beta_cum"]]], fmt="o",
+                color=C1, ms=5, capsize=0, lw=1.5, label="Total J01, EU (cluster-robust 95% CI, t with G−1 df)" if y == ys[0] else None)
     c = M.get(f"sens.{CLASS[p]}.{p}") if p in CLASS else None
     if c and "beta_cum" in c:
         ax.errorbar(c["beta_cum"], y, xerr=[[c["beta_cum"] - c["lo"]], [c["hi"] - c["beta_cum"]]], fmt="s", color=C2, ms=5,
-                    capsize=0, lw=1.5, label="Class-specific, EU (95% CI)" if p == "MRSA" else None)
+                    capsize=0, lw=1.5, label="Class-specific, EU (cluster-robust 95% CI)" if p == "MRSA" else None)
     g = M.get(f"glass.{p}")
     if g:
         ax.errorbar(g["beta_cum"], y - 0.22, xerr=[[g["beta_cum"] - g["boot_lo"]], [g["boot_hi"] - g["beta_cum"]]], fmt="D",
-                    color=C3, ms=5, capsize=0, lw=1.5, label="Total, non-EU GLASS (bootstrap 95% CI)" if p == "MRSA" else None)
+                    color=C3, ms=5, capsize=0, lw=1.5, label="Total, non-EU WHO GLASS (cluster bootstrap 95% CI)" if p == "MRSA" else None)
 ax.axvline(0, color=INK2, lw=0.8)
 ax.set_yticks(ys, [LABEL[p] for p in pairs])
 ax.set_xlabel(r"Cumulative coefficient $\beta_{cum}$ (change in log-odds of resistance per unit change in log consumption)")
@@ -96,7 +99,12 @@ for ax, p in zip(axes, prim := ["MRSA", "3GCREC", "CRKP"]):
     d = mv[mv["pair"] == p].sort_values("est").reset_index(drop=True)
     bstar = M[f"a1.required.{p}"]["beta_star"]
     prim_mask = (d["exposure"] == "J01_total") & (d["estimator"] == "fe_w") & (d["lags"] == 2) & (d["sample"] == "primary")
-    ax.vlines(d.index, d["lo"], d["hi"], color=C1, alpha=0.35, lw=1)
+    ylo, yhi = max(d["lo"].min(), -6) - 0.5, min(d["hi"].max(), 12) + 0.5
+    ax.vlines(d.index, d["lo"].clip(lower=ylo), d["hi"].clip(upper=yhi), color=C1, alpha=0.6, lw=1)
+    cl_hi, cl_lo = d["hi"] > yhi, d["lo"] < ylo
+    ax.scatter(d.index[cl_hi], [yhi] * int(cl_hi.sum()), marker="^", s=12, color=INK2, zorder=5, clip_on=False,
+               label="Interval truncated at axis limit")
+    ax.scatter(d.index[cl_lo], [ylo] * int(cl_lo.sum()), marker="v", s=12, color=INK2, zorder=5, clip_on=False)
     tot = d["exposure"] == "J01_total"
     ax.scatter(d.index[tot], d.loc[tot, "est"], s=10, color=C1, zorder=3, label="Total consumption (95% CI)")
     ax.scatter(d.index[~tot], d.loc[~tot, "est"], s=10, marker="^", color=C3, zorder=3, label="Community, hospital or class-specific")
@@ -105,11 +113,11 @@ for ax, p in zip(axes, prim := ["MRSA", "3GCREC", "CRKP"]):
     ax.axhline(0, color=INK2, lw=0.8)
     ax.set_title(f"{LABEL[p]}\nβ* = {bstar:.2f}", fontsize=8)
     ax.set_xlabel("Specifications, ranked by estimate")
-    ax.set_ylim(max(d["lo"].min(), -6) - 0.5, min(d["hi"].max(), 12) + 0.5)
+    ax.set_ylim(ylo, yhi)
 axes[0].set_ylabel(r"$\beta_{cum}$ (log-odds per unit log consumption)")
 panel_labels(axes)
 h, lab = axes[0].get_legend_handles_labels()
-fig.legend(h, lab, loc="lower center", ncol=4, fontsize=6.5, bbox_to_anchor=(0.5, -0.06))
+fig.legend(h, lab, loc="lower center", ncol=3, fontsize=6.5, bbox_to_anchor=(0.5, -0.1))
 for ax in axes:
     ax.grid(axis="x", visible=False)
 fig.tight_layout()
@@ -140,28 +148,41 @@ from amrtargets.data.load import load_ears, load_esac  # noqa: E402
 from amrtargets.preprocessing.panel import build_panel  # noqa: E402
 
 panel, _ = build_panel(load_ears(), load_esac())
-fig, axes = plt.subplots(1, 4, figsize=(170 * MM, 55 * MM))
+fig, axes = plt.subplots(2, 2, figsize=(170 * MM, 110 * MM))
+axes = axes.ravel()
 cons = panel.drop_duplicates(["country", "year"])
-nc = cons.groupby("year")["country"].nunique()
-keep_years = nc[nc >= 10].index
+keep_years = list(range(2010, 2025))  # fixed window: 14-15 countries observed in every year (R04-11)
 cons = cons[cons["year"].isin(keep_years)]
+
+
+def balanced(d, col):
+    """Keep only countries observed in every plotted year (fixed composition; R04-11)."""
+    d = d.dropna(subset=[col])
+    n = d.groupby("country")["year"].nunique()
+    return d[d["country"].isin(n[n == len(keep_years)].index)]
+
+
+cons = balanced(cons, "ddd")
+FIG5_N = {"J01": cons["country"].nunique()}
 q = cons.groupby("year")["ddd"].quantile([0.25, 0.5, 0.75]).unstack()
 axes[0].fill_between(q.index, q[0.25], q[0.75], color=C1, alpha=0.2, lw=0)
 axes[0].plot(q.index, q[0.5], color=C1)
-axes[0].set_title("Total J01 consumption", fontsize=8)
+axes[0].set_title(f"Total J01 (n = {FIG5_N['J01']})", fontsize=8)
 axes[0].set_ylabel("DDD per 1 000 inhabitants per day")
 for ax, p, col in zip(axes[1:], prim, (C1, C1, C1)):
-    d = panel[(panel["pair"] == p) & panel["year"].isin(keep_years)]
+    d = balanced(panel[(panel["pair"] == p) & panel["year"].isin(keep_years)], "p")
+    FIG5_N[p] = d["country"].nunique()
     q = d.groupby("year")["p"].quantile([0.25, 0.5, 0.75]).unstack() * 100
     ax.fill_between(q.index, q[0.25], q[0.75], color=col, alpha=0.2, lw=0)
     ax.plot(q.index, q[0.5], color=col)
-    ax.set_title(LABEL[p], fontsize=8)
+    ax.set_title(f"{LABEL[p]} (n = {FIG5_N[p]})", fontsize=8)
     ax.set_ylabel("% resistant")
 for ax in axes:
     ax.axvspan(2019.5, 2024.5, color=GRID, alpha=0.6, lw=0)
     ax.set_xlabel("Year")
+    ax.set_xticks([2010, 2015, 2020, 2024])
 panel_labels(axes)
-fig.text(0.99, -0.02, "Median (line) and interquartile range (band) across included countries; years with >= 10 countries; shaded: locked test period",
+fig.text(0.99, -0.01, "Median (line) and interquartile range (band) across a fixed set of n countries observed in every year 2010–2024; shaded: locked test period",
          ha="right", fontsize=6.5, color=INK2)
 fig.tight_layout()
 save(fig, "fig5_trends")
