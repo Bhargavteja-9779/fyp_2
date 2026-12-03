@@ -343,3 +343,9 @@ A9.1 Corrected reconciliation start point (R15-1): the published MRSA panel [Top
      sectors (machine-readable); their dashboard total-care values for community-only reporters are not available to
      us in machine-readable form (R15-8; stated as a limitation).
 Run: `python run_all.py --mode full --only a9 --release --reason "A9 corrected reconciliation"`.
+
+## Amendment A10 — 2026-12-03T21:14:53Z (after R19; committed and pushed before A10 code is written or run; post hoc; development data only)
+A10.1 Incidence translation (R19-4): β* recomputed assuming that a 20% cut also changes total BSI incidence of the
+      pathogen by δ ∈ {−1%, −2%, −5%, +2%} by 2030, so the resistant proportion must change by (1 + target)/(1 + δ) − 1.
+A10.2 Specification-curve permutation test (A8.6) repeated with 999 permutations (seed 20261207).
+Run: `python run_all.py --mode full --only a10`.
