@@ -182,7 +182,7 @@ for ax in axes:
     ax.set_xlabel("Year")
     ax.set_xticks([2010, 2015, 2020, 2024])
 panel_labels(axes)
-fig.text(0.99, -0.01, "Median (line) and interquartile range (band) across a fixed set of n countries observed in every year 2010–2024; shaded: locked test period",
+fig.text(0.99, -0.01, "Median (line) and interquartile range (band) across a fixed set of n countries observed in every year 2010–2024; shaded: held-out test period",
          ha="right", fontsize=6.5, color=INK2)
 fig.tight_layout()
 save(fig, "fig5_trends")

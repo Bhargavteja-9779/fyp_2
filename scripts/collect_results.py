@@ -50,7 +50,7 @@ def main():
         for kk in ("beta_pos", "beta_neg", "pos_minus_neg"):
             a[kk] = {**a[kk], **dict(zip(("lo", "hi", "p"), tci(a[kk], G)))}
         M[f"assoc.{p}"] = {"beta_cum": r(bc["est"]), "lo": r(bc["lo"]), "hi": r(bc["hi"]), "p": r(bc["p"], 4),
-                           "boot_lo": r(s["beta_cum_boot"]["lo"]), "boot_hi": r(s["beta_cum_boot"]["hi"]),
+                           "boot_lo": r(s["beta_cum_boot"]["lo"], 4), "boot_hi": r(s["beta_cum_boot"]["hi"], 4),
                            "or_10pct": r(np.exp(bc["est"] * np.log(1.1))), "n_countries": s["n_countries"],
                            "n_rows": s["n_rows"], "n_isolates": int(s["n_isolates"]),
                            "beta_pos": r(a["beta_pos"]["est"]), "beta_pos_lo": r(a["beta_pos"]["lo"]),
@@ -172,7 +172,7 @@ def main():
             dlt = g["beta_cum"] - e["beta_cum"]
             se = float(np.sqrt(se_g ** 2 + se_e ** 2))
             M[f"glass_minus_eu.{p}"] = {"diff": r(dlt), "lo": r(dlt - 1.96 * se), "hi": r(dlt + 1.96 * se)}
-    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8", "a9"):
+    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12"):
         for cfg, m, d in runs(exp_name):
             for k, v in m.items():
                 if isinstance(v, dict) and k not in ("longdiff",):
@@ -190,6 +190,9 @@ def main():
         for p_, cl in M["a7.tally_2x2"].items():
             for c_, v in cl.items():
                 v["nd"] = v["not determinable"]
+    for cfg, m, d in runs("a12"):
+        import shutil
+        shutil.copy(os.path.join(d, "predictions.csv"), os.path.join(R, "a12_mae_by_year.csv"))
     for cfg, m, d in runs("a7"):
         import shutil
         shutil.copy(os.path.join(d, "predictions.csv"), os.path.join(R, "a7_specs.csv"))

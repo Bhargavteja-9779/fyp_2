@@ -92,3 +92,53 @@ P(β_cum ≥ β*) removed from the abstract.
 | R21-7 | Similarity re-run on v6; external service at submission | similarity_report.md | partially fixed (human) |
 | R21-8 | Tuning grids deviation listed in §2.10 | §2.10 | fixed |
 | R21-9 | Unused ResistanceMap probe script deleted; ethics completion is an author item | scripts/probe; FEASIBILITY.md | partially fixed (human) |
+
+## Second part: R19 (associate editor) and R20 (final rejector) on v6, and verifier cycle 2 open items (manuscript v7)
+
+New post hoc analyses, each committed before running: A10 (β* if total BSI incidence responds; 999-permutation
+specification curve), A11 (country-trend verdicts with MDE; Italy excluded; estimation-sample weights; t(G*−1)), A12
+(per-year MAE and paired differences from persistence; logged test access, entry 10).
+
+| Issue | Action | Where | Proposed status |
+|---|---|---|---|
+| R20-1 | Sign-independent evidence added (country-trend model: MRSA −0.16, upper 0.64 < β* 1.09; E. coli upper 0.06 < 0.65; MDE ≈ β*); "supported" stated as demanding (2.5% if β = β*), so its absence is not used as evidence; "firm conclusion"/"inconsistent" language removed; estimand (within-country deviations, cannot test EU-wide cut) stated in abstract, Discussion and Conclusions; β* labelled post hoc in abstract | Abstract; §2.6; §3.3; §4; §5 | fixed |
+| R20-2 | Protocol permutation p (0.019, 0.027) reported in §3.2 and Table 3 next to the spec-curve test (now 999 permutations) | §3.2; Table 3 | fixed |
+| R20-3 | One rule for all three: verdict from the primary bootstrap interval; every CRKP analysis that supported β* listed with those that did not; called inconclusive, leaning towards β* but Italy-dependent | §3.3; Abstract | fixed |
+| R20-4 | Excluding Italy with β* recomputed, and β* with estimation-sample weights (A11.2): verdicts unchanged; country-specific slopes not estimated (8–15 years per country) | §3.3; Table S4 | fixed |
+| R20-5 | Abstract states the required-coefficient analysis was added after the main results; protocol scenario verdicts reported in §3.3 | Abstract; §3.3 | fixed |
+| R20-6 | t(G*−1) intervals (A11.3): same verdicts; WCR bootstrap not established for binomial GLMs (stated) | §4; Table S4 | fixed |
+| R20-7 | Methods state that Greece and Lithuania drop from the community set (fewer than eight development years: 2010 gap; series starts 2012) | §2.8 | fixed |
+| R20-8 | See R20-1 | §3.3 | fixed |
+| R20-9 | Abstract conclusions and §5 restricted to "these 20 countries"; included vs excluded comparison in §3.2 | Abstract; §5 | fixed |
+| R20-10 | Limitation stated: FE backbone forecasts poorly; tests say little about consumption in a better forecaster | §3.5 | fixed |
+| R20-11 | Single source (a7 bootstrap) and 4-decimal storage for all primary bootstrap bounds | §3.2; Tables 2–3 | fixed |
+| R20-12 | GLASS text uses bootstrap intervals as in Figure 2 | §3.6 | fixed |
+| R20-13 | β* if total BSI incidence changes by −1/−2/−5/+2% (A10.1) | §3.3; Table S4 | fixed |
+| R20-14 | Author-only placeholders | — | human_required |
+| R19-1 | Reframed: conclusion now rests on the sign-independent trend model and weighted estimators, not on "no support"; MDE reported; "inconsistent with" removed | Abstract; §3.3; §5 | fixed |
+| R19-2 | Estimand limitation stated in abstract and conclusions; no-year-effects model reported (Table S3); an EU-aggregate structural model is not identifiable from 20 series | Abstract; §4 | partially fixed (justified) |
+| R19-3 | Post hoc status stated in abstract; amendments listed with commit status in §2.1; external time-stamping is an author item | Abstract; §2.1 | partially fixed (human) |
+| R19-4 | A10.1 incidence bound | §3.3; Table S4 | fixed |
+| R19-5 | Title already says "20 European countries"; included vs excluded comparison; conclusions restricted; community 23-country and add-one-in analyses | §3.2; §5 | fixed |
+| R19-6 | Splice agreement quantified (§2.2); data-collection-break exclusion (A5.3); start-2012 single-vintage window (A7.3); SIMEX not done (no error model for transcription) | §2.2; Table S4 | justified |
+| R19-7 | Paired differences vs persistence for every model with country-bootstrap CIs, all years and 2022–2024; per-year MAE (A12; Table S5); gradient boosting's K. pneumoniae advantage within sampling variation | §3.5; Table S5 | fixed |
+| R19-8 | Total J01 is the exposure named in the consumption target (§2.2); class analyses exploratory (§3.4); class-sample β* in A2.9 | §2.2; §3.4 | justified |
+| R19-9 | t(G*−1) sensitivity; one interval system for verdicts (bootstrap primary; t for multiverse, stated); 9.90/9.91 fixed | §2.4; Table S4 | fixed |
+| R19-10 | Reverse-dependence regression (A8.2) and lead placebo reported; class switching beyond scope | §3.2 | justified |
+| R19-11 | Lags 0–1, 0–2, 0–4, estimated lag profile for β*, dynamic long-run model, 3- and 5-year differences | Tables S1, S4 | fixed |
+| R19-12 | Spec-curve permutations increased to 999 (A10.2); Figure 3 distinguishes total consumption (circles) | Table 3; Fig 3 | fixed |
+| R19-13 | GLASS labelled exploratory; figure legend states lag 0–1 fractional logit with bootstrap | §2.7; Fig 2 | fixed |
+| R19-14 | Discussion now says the published model "on our data" and lists the differences (covariates, total-care series); author data not requested | §4 | partially fixed (justified) |
+| R19-15 | Author items (placeholders, DOI, human verification statement) | checklist | human_required |
+| R19-16 | Abstract cut; amendments summarised once in §2.1; full bookkeeping in the protocol file | Abstract; §2.1 | partially fixed |
+| R19-17 | One interval type per figure series stated in captions; Fig 3 truncation marked | Figs 2–3 | fixed |
+| R19-18 | "To our knowledge" added | §1 | fixed |
+| R13-1 | Abstract and §3.5 state gradient boosting's K. pneumoniae result and that it was within sampling variation | §3.5 | fixed |
+| R14-3 | Remaining "locked" in Fig 5 footnote removed | Fig 5 | fixed |
+| R14-10, R09-17 | Abstract shortened, numbers reduced | Abstract | fixed |
+| R17-10 | Per-year MAE and CIs vs persistence (A12) | Table S5 | fixed |
+| R11-7 | Replicate share moved to Table S3, labelled as share of 499 replicates | Table S3 | fixed |
+| R16-15 | Non-exchangeability stated in §2.8 | §2.8 | fixed |
+| R11-15 | Figure 2 caption names the class for each combination | Fig 2 | fixed |
+| R11-17 | Long-difference OLS and WLS rows added to Table S1 | Table S1 | fixed |
+| R09-20 | Style lint: 0 failures; remaining warnings concern measured robustness | — | justified |

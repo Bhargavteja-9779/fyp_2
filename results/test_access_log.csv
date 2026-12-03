@@ -8,3 +8,4 @@ time_utc,commit,experiment,method_version,mode,reason
 2026-12-02T18:33:01Z,ca0c007,a1_fullperiod_refit_and_nested_RETROSPECTIVE_ENTRY,amrtargets-0.1.0,full,"Retrospective entry added 2026-12-02T18:33:01Z: A1.4/A1.5 used 2020-2024 outcomes (run at commit cc8665a)"
 2026-12-02T18:33:24.490574+00:00,7051c9f8ae1372408ee8cfc355735d5a432a4150,a3_nested_shared_config,amrtargets-0.1.0,full,"Amendment A3.1 nested comparison with shared extrapolation configs (post hoc, after R04)"
 2026-12-03T15:21:54.790371+00:00,927a828c4d0179cf4deda13097857b771569fcbd,a9_reconciliation,amrtargets-0.1.0,full,"Amendment A9.1 corrected reconciliation (log-log TWFE, EU-27, 2013-2023)"
+2026-12-03T21:17:56.234342+00:00,203a4058d3b64bf31368ec2c46f4ecfdff96a6b7,a12_peryear,amrtargets-0.1.0,full,"Amendment A12 per-year MAE and paired differences vs persistence (released predictions)"
