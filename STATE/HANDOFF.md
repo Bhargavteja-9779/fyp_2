@@ -15,14 +15,13 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 - Integrity disclosures: amendments A1.6, A2.7–A2.9, A4–A6 committed with results (timing note); from A7 commit first.
 
 ## Done
-- Journal selection, guidelines, landscape, candidates, literature matrix (55), novelty map, benchmark (gate v1 passed).
-- Pre-registration + Amendment A1 (post hoc analyses after review), all runs, release run (test log in results/).
-- Manuscript v2 (manuscript/manuscript.md → render_manuscript.py → build_docx.py), tables/figures from results/.
-- Reviews R00–R03, response REVIEW/response_R00-R03.md, tag review-R1.
+- Journal selection, guidelines, landscape, candidates, literature matrix (55), novelty map, benchmark gate v1 passed.
+- Pre-registration + Amendments A1–A6, all runs, release run (test-access log: 8 entries).
+- Manuscript v5 (manuscript/manuscript.md → render → DOCX), tables/figures from results/, 14 tests.
+- Review cycle 1 complete: R00–R13, responses REVIEW/response_*.md, verifier rounds 1, 1b, 1c; tags review-R1..R4.
 
 ## Running (if the worker restarted, re-launch what is missing)
-- Verifier for cycle-1 issues (updates REVIEW/issues.csv statuses; writes REVIEW/verification_cycle1.md).
-- Reviews R04 (code), R05 (data), R06 (policy), R07 (competitor) → REVIEW/review_R0N.md, issues_R0N.csv.
+- Verifier (cycle 1d) and fresh E.6 scorer (benchmark v2); then cycle-2 reviewers.
 
 ## Next three actions
 1. Verifier on open issues (REVIEW/issues.csv); fresh E.6 rescoring → benchmark/our_scores.csv row v2;
