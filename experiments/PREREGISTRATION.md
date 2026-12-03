@@ -359,3 +359,10 @@ A11.2 Heterogeneity of weights (R20-4): primary model β_cum and β* recomputed 
 A11.3 Few effective clusters (R20-6): primary-model t intervals and verdicts with G* − 1 degrees of freedom instead
       of G − 1.
 Run: `python run_all.py --mode full --only a11`.
+
+## Amendment A12 — 2026-12-03T21:17:33Z (after verifier cycle 2 / R17-10 / R19-7; committed and pushed before A12 code is written or run; post hoc; reads the released 2020–2024 predictions and is logged in the test-access log)
+A12.1 Per-year MAE (2020–2024) for every model and target combination, from the predictions saved by the release run
+      (no refitting).
+A12.2 Paired MAE difference of every model minus persistence (M0), all test years and 2022–2024, with a 95% country
+      bootstrap interval (1 999 replicates, seed 20261208).
+Run: `python run_all.py --mode full --only a12 --release --reason "A12 per-year MAE and paired differences"`.
