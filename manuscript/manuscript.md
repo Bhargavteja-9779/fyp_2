@@ -79,7 +79,7 @@ Post hoc analyses: a specification multiverse [@STEEGEN2016; @SIMONSOHN2020] ref
 
 ### 2.9 Reconciliation with a published panel (post hoc)
 
-A recent panel of 27 EU countries (2013–2023) reported a positive association between total consumption and the MRSA proportion using country and year fixed effects [@P26]. We fitted that specification (linear MRSA percentage on DDD, contemporaneous, unweighted, 2013–2023, without that study's additional covariates and with all 30 countries in our data, including Norway, Iceland and the United Kingdom) and changed one element at a time until we reached our primary specification (Supplementary Table S2). This analysis uses outcome years 2020–2023 after the locked release.
+A recent panel of 27 EU countries (2013–2023) reported a positive association between total consumption and the MRSA proportion using country and year fixed effects [@P26]. We fitted that specification (linear MRSA percentage on DDD, contemporaneous, unweighted, 2013–2023, without that study's additional covariates and with all 30 countries in our data, including Norway, Iceland and the United Kingdom) and changed one element at a time until we reached our primary specification (Supplementary Table S2). This analysis uses outcome years 2020–2023 after the held-out-test release.
 
 ### 2.10 Deviations from the protocol and test-data access
 

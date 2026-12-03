@@ -1,0 +1,509 @@
+{
+  "primary_boot.MRSA": {
+    "beta_star": 1.092367172241211,
+    "beta_cum": -1.970992556458779,
+    "lo": -3.0207693881533726,
+    "hi": -0.674148231341066,
+    "n_boot": 1999,
+    "verdict": "excluded"
+  },
+  "gstar.MRSA": {
+    "G": 20,
+    "G_star": 9.58836372978104,
+    "max_share": 0.19052343349272718
+  },
+  "cap1000.MRSA": {
+    "est": -1.571959094161514,
+    "se": 0.5635592697057316,
+    "lo": -2.75150220174039,
+    "hi": -0.3924159865826382,
+    "p": 0.011691883137505688,
+    "G": 20,
+    "n": 269,
+    "verdict": "excluded"
+  },
+  "drop_steps.MRSA": {
+    "est": -1.8593178610509846,
+    "se": 0.6187114729305153,
+    "lo": -3.1542958566329484,
+    "hi": -0.5643398654690208,
+    "p": 0.007278317600888877,
+    "G": 20,
+    "n": 262,
+    "verdict": "excluded",
+    "rows_dropped": 7,
+    "countries_affected": [
+      "EE",
+      "EL",
+      "IT"
+    ]
+  },
+  "primary_boot.3GCREC": {
+    "beta_star": 0.6525707244873047,
+    "beta_cum": -0.9905700646593822,
+    "lo": -1.688198385184946,
+    "hi": -0.3493093828931329,
+    "n_boot": 1999,
+    "verdict": "excluded"
+  },
+  "gstar.3GCREC": {
+    "G": 20,
+    "G_star": 10.749905985276188,
+    "max_share": 0.13910293534990528
+  },
+  "cap1000.3GCREC": {
+    "est": -0.9545114516366859,
+    "se": 0.3580448763994326,
+    "lo": -1.7039079904983483,
+    "hi": -0.2051149127750237,
+    "p": 0.01527045712750715,
+    "G": 20,
+    "n": 269,
+    "verdict": "excluded"
+  },
+  "drop_steps.3GCREC": {
+    "est": -1.1329082950425255,
+    "se": 0.36710700631240556,
+    "lo": -1.9012720897962132,
+    "hi": -0.3645445002888379,
+    "p": 0.006081301411389967,
+    "G": 20,
+    "n": 248,
+    "verdict": "excluded",
+    "rows_dropped": 21,
+    "countries_affected": [
+      "BE",
+      "EE",
+      "EL",
+      "IT"
+    ]
+  },
+  "primary_boot.CRKP": {
+    "beta_star": 0.35531044006347656,
+    "beta_cum": 3.270174117213921,
+    "lo": -6.548951957964886,
+    "hi": 9.905399241838868,
+    "n_boot": 1999,
+    "verdict": "not determinable"
+  },
+  "gstar.CRKP": {
+    "G": 20,
+    "G_star": 4.70218011097847,
+    "max_share": 0.332055809434014
+  },
+  "cap1000.CRKP": {
+    "est": 2.3757632597481955,
+    "se": 2.1129202038245265,
+    "lo": -2.0466295519018454,
+    "hi": 6.798156071398236,
+    "p": 0.2748494483186851,
+    "G": 20,
+    "n": 251,
+    "verdict": "not determinable"
+  },
+  "drop_steps.CRKP": {
+    "est": 0.9801396884072018,
+    "se": 1.9486958874383906,
+    "lo": -3.098527678727896,
+    "hi": 5.0588070555422995,
+    "p": 0.620764448403416,
+    "G": 20,
+    "n": 200,
+    "verdict": "not determinable",
+    "rows_dropped": 51,
+    "countries_affected": [
+      "BE",
+      "DK",
+      "EE",
+      "EL",
+      "IT",
+      "LT",
+      "SI"
+    ]
+  },
+  "crkp.informative": {
+    "est": 3.265155801812332,
+    "se": 2.2332690510647453,
+    "lo": -1.7108777378035445,
+    "hi": 8.241189341428209,
+    "p": 0.17442992223646644,
+    "G": 11,
+    "n": 133,
+    "verdict": "not determinable",
+    "countries": [
+      "BE",
+      "BG",
+      "EE",
+      "EL",
+      "HR",
+      "HU",
+      "IT",
+      "LT",
+      "LV",
+      "MT",
+      "PT"
+    ]
+  },
+  "crkp.excl_EL": {
+    "est": 8.792393149809943,
+    "se": 1.0528754479221942,
+    "lo": 6.58038391564155,
+    "hi": 11.004402383978336,
+    "p": 1.322857014124892e-07,
+    "G": 19,
+    "n": 236,
+    "verdict": "supported",
+    "countries": [
+      "BE",
+      "BG",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "NO",
+      "PT",
+      "SE",
+      "SI"
+    ]
+  },
+  "crkp.excl_IT": {
+    "est": -1.7189877859427807,
+    "se": 3.5238752701310814,
+    "lo": -9.122375008021512,
+    "hi": 5.6843994361359504,
+    "p": 0.6315718552742363,
+    "G": 19,
+    "n": 243,
+    "verdict": "not determinable",
+    "countries": [
+      "BE",
+      "BG",
+      "DK",
+      "EE",
+      "EL",
+      "FI",
+      "FR",
+      "HR",
+      "HU",
+      "IE",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "NO",
+      "PT",
+      "SE",
+      "SI"
+    ]
+  },
+  "crkp.excl_EL_IT": {
+    "est": 3.3696208811220947,
+    "se": 3.0947491726873952,
+    "lo": -3.1597291329005373,
+    "hi": 9.898970895144727,
+    "p": 0.29142906527291224,
+    "G": 18,
+    "n": 228,
+    "verdict": "not determinable",
+    "countries": [
+      "BE",
+      "BG",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "HR",
+      "HU",
+      "IE",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "NO",
+      "PT",
+      "SE",
+      "SI"
+    ]
+  },
+  "crkp.n_informative": 11,
+  "community_matched.MRSA": {
+    "est": -2.441005390002849,
+    "se": 0.5160252011261286,
+    "lo": -3.529723397893325,
+    "hi": -1.3522873821123733,
+    "p": 0.00019333332504115161,
+    "G": 18,
+    "n": 239,
+    "verdict": "excluded"
+  },
+  "community_all.MRSA": {
+    "est": -1.4189092892899418,
+    "se": 1.6447098212129903,
+    "lo": -4.829828692020807,
+    "hi": 1.9920101134409236,
+    "p": 0.3976036563959395,
+    "G": 23,
+    "n": 326,
+    "verdict": "not determinable"
+  },
+  "community_addone.MRSA": {
+    "AT": {
+      "est": -2.345697623268494,
+      "se": 0.4747145601120994,
+      "lo": -3.343035905431333,
+      "hi": -1.3483593411056551,
+      "p": 0.0001054401946454861,
+      "G": 19,
+      "n": 254,
+      "verdict": "excluded"
+    },
+    "DE": {
+      "est": -1.991629911140393,
+      "se": 0.6591601211979349,
+      "lo": -3.3764739378130884,
+      "hi": -0.6067858844676977,
+      "p": 0.007334672439491531,
+      "G": 19,
+      "n": 254,
+      "verdict": "excluded"
+    },
+    "ES": {
+      "est": 0.06794824275908562,
+      "se": 0.7932676368018973,
+      "lo": -1.5986452192079432,
+      "hi": 1.7345417047261145,
+      "p": 0.9326853542899,
+      "G": 19,
+      "n": 254,
+      "verdict": "not determinable"
+    },
+    "PL": {
+      "est": -1.768996336162021,
+      "se": 0.7592326978258024,
+      "lo": -3.3640850446959134,
+      "hi": -0.1739076276281284,
+      "p": 0.03164423082536847,
+      "G": 19,
+      "n": 250,
+      "verdict": "excluded"
+    },
+    "UK": {
+      "est": -3.8160398277654553,
+      "se": 0.5452549709992445,
+      "lo": -4.961578013888756,
+      "hi": -2.6705016416421543,
+      "p": 1.557603950848532e-06,
+      "G": 19,
+      "n": 254,
+      "verdict": "excluded"
+    }
+  },
+  "community_matched.3GCREC": {
+    "est": -0.9510196099896466,
+    "se": 0.37044732644192174,
+    "lo": -1.7325951500835166,
+    "hi": -0.16944406989577665,
+    "p": 0.019988231084071675,
+    "G": 18,
+    "n": 239,
+    "verdict": "excluded"
+  },
+  "community_all.3GCREC": {
+    "est": -0.6166943559737985,
+    "se": 0.29710114013574423,
+    "lo": -1.2328444089448982,
+    "hi": -0.0005443030026988094,
+    "p": 0.04981489805312961,
+    "G": 23,
+    "n": 326,
+    "verdict": "excluded"
+  },
+  "community_addone.3GCREC": {
+    "AT": {
+      "est": -0.8266064740882986,
+      "se": 0.4037129222213682,
+      "lo": -1.674775850313287,
+      "hi": 0.021562902136689877,
+      "p": 0.055488245669668944,
+      "G": 19,
+      "n": 254,
+      "verdict": "excluded"
+    },
+    "DE": {
+      "est": -0.9903811750331342,
+      "se": 0.3711383538598353,
+      "lo": -1.7701139226360398,
+      "hi": -0.2106484274302286,
+      "p": 0.015663897558958882,
+      "G": 19,
+      "n": 254,
+      "verdict": "excluded"
+    },
+    "ES": {
+      "est": -0.5675393094173781,
+      "se": 0.17939413287559533,
+      "lo": -0.9444323970656457,
+      "hi": -0.1906462217691104,
+      "p": 0.005375006753258095,
+      "G": 19,
+      "n": 254,
+      "verdict": "excluded"
+    },
+    "PL": {
+      "est": -0.5304021846238508,
+      "se": 0.49122476708343854,
+      "lo": -1.5624271245017174,
+      "hi": 0.5016227552540157,
+      "p": 0.29450772349751597,
+      "G": 19,
+      "n": 250,
+      "verdict": "excluded"
+    },
+    "UK": {
+      "est": -1.6718235110663375,
+      "se": 0.5244820761768257,
+      "lo": -2.77371946461761,
+      "hi": -0.5699275575150651,
+      "p": 0.005099915255466209,
+      "G": 19,
+      "n": 254,
+      "verdict": "excluded"
+    }
+  },
+  "included_vs_excluded_2019": {
+    "included": {
+      "n_countries": 20,
+      "countries": [
+        "BE",
+        "BG",
+        "DK",
+        "EE",
+        "EL",
+        "FI",
+        "FR",
+        "HR",
+        "HU",
+        "IE",
+        "IT",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "NO",
+        "PT",
+        "SE",
+        "SI"
+      ],
+      "median_pct_MRSA": 8.568630148890563,
+      "median_pct_3GCREC": 12.336096202187647,
+      "median_pct_CRKP": 0.9598201949116634,
+      "isolates_MRSA": 42304,
+      "isolates_3GCREC": 85242,
+      "isolates_CRKP": 23677,
+      "median_community_ddd": 15.35
+    },
+    "excluded": {
+      "n_countries": 10,
+      "countries": [
+        "AT",
+        "CY",
+        "CZ",
+        "DE",
+        "ES",
+        "IS",
+        "PL",
+        "RO",
+        "SK",
+        "UK"
+      ],
+      "median_pct_MRSA": 13.73062655701309,
+      "median_pct_3GCREC": 15.014261450893123,
+      "median_pct_CRKP": 4.5584045584045585,
+      "isolates_MRSA": 32414,
+      "isolates_3GCREC": 72676,
+      "isolates_CRKP": 17037,
+      "median_community_ddd": 18.0
+    }
+  },
+  "tally_2x2": {
+    "MRSA": {
+      "differences_unweighted": {
+        "supported": 0,
+        "excluded": 0,
+        "not determinable": 4
+      },
+      "differences_weighted": {
+        "supported": 0,
+        "excluded": 4,
+        "not determinable": 0
+      },
+      "levels_unweighted": {
+        "supported": 0,
+        "excluded": 2,
+        "not determinable": 0
+      },
+      "levels_weighted": {
+        "supported": 0,
+        "excluded": 2,
+        "not determinable": 0
+      }
+    },
+    "3GCREC": {
+      "differences_unweighted": {
+        "supported": 0,
+        "excluded": 3,
+        "not determinable": 1
+      },
+      "differences_weighted": {
+        "supported": 0,
+        "excluded": 4,
+        "not determinable": 0
+      },
+      "levels_unweighted": {
+        "supported": 0,
+        "excluded": 2,
+        "not determinable": 0
+      },
+      "levels_weighted": {
+        "supported": 0,
+        "excluded": 2,
+        "not determinable": 0
+      }
+    },
+    "CRKP": {
+      "differences_unweighted": {
+        "supported": 2,
+        "excluded": 0,
+        "not determinable": 2
+      },
+      "differences_weighted": {
+        "supported": 0,
+        "excluded": 0,
+        "not determinable": 4
+      },
+      "levels_unweighted": {
+        "supported": 0,
+        "excluded": 0,
+        "not determinable": 2
+      },
+      "levels_weighted": {
+        "supported": 0,
+        "excluded": 0,
+        "not determinable": 2
+      }
+    }
+  },
+  "runtime_s": 159.8
+}
