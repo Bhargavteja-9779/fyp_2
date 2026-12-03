@@ -761,9 +761,57 @@ def exp_a4(mode, args, pairs, n_boot):
     print("[a4] done", json.dumps(out, default=float), flush=True)
 
 
+def exp_a5(mode, args, pairs, n_boot):
+    """Amendment A5 (post hoc): population coverage, footnote-country exclusion, splice agreement, scenario support."""
+    from amrtargets.data.load import ISO3_TO_ECDC
+    from amrtargets.data.load import ROOT as DROOT
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a5", "mode": mode, "version": 1}
+    d = run_dir("a5", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    pop = pd.read_csv(os.path.join(DROOT, "data", "raw", "owid", "population.csv"))
+    pop = pop[(pop["year"] == 2019) & pop["code"].isin(ISO3_TO_ECDC)]
+    pop = pd.Series(pop["population_historical"].to_numpy(float), index=pop["code"].map(ISO3_TO_ECDC))
+    allc = sorted(set(ears["country"]) - {"LI"})
+    inc = sorted(panel[(panel["pair"] == "MRSA") & (panel["period"] == "dev")]["country"].unique())
+    out["coverage"] = {"pop_share_included": float(pop.reindex(inc).sum() / pop.reindex(allc).sum())}
+    excl = ["EL", "LU", "PT", "FI", "IT"]
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = panel[(panel["pair"] == p) & (panel["period"] == "dev")]
+        r = RB.fit_spec(df[~df["country"].isin(excl)], DL_TERMS, "fe_w")
+        out[f"excl_breaks.{p}"] = {k: r[k] for k in ("est", "lo", "hi", "G")}
+    L = pd.read_csv(os.path.join(DROOT, "data", "derived", "esac_consumption_long.csv"))
+    L = L[(L["indicator"] == "J01_total") & ~L["flag"].fillna("").str.contains("image")]
+    w = L.pivot_table(index=["country_code", "year"], columns="source_report_year", values="value", aggfunc="first")
+    diffs = []
+    for a_, b_ in ((2019, 2021), (2021, 2025)):
+        if a_ in w and b_ in w:
+            diffs += list((w[b_] / w[a_] - 1).dropna().abs())
+    out["splice"] = {"n": len(diffs), "median_abs_rel": float(np.median(diffs)), "max_abs_rel": float(np.max(diffs))}
+    c = cons[(cons["year"] >= 2008) & (cons["year"] <= 2019) & cons["country"].isin(inc)].set_index(["country", "year"])["ddd"]
+    falls = []
+    for cc in inc:
+        s = c.xs(cc) if cc in c.index.get_level_values(0) else pd.Series(dtype=float)
+        if len(s) < 2:
+            continue
+        falls.append(float(s.min() / s.loc[s.index.min()] - 1) if s.index.min() in s.index else np.nan)
+        falls[-1] = float(min(s.iloc[j:].min() / s.iloc[j] - 1 for j in range(len(s) - 1)))
+    falls = np.array(falls)
+    out["support"] = {"n_countries": int(len(falls)), "n_fall_20pct": int((falls <= -0.20).sum()),
+                      "median_max_fall_pct": float(100 * np.median(falls))}
+    save_run(d, cfg, out, None, [], t0)
+    print("[a5] done", json.dumps(out, default=float), flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5}
 
 
 def main():

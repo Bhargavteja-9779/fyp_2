@@ -248,3 +248,12 @@ A4.1 Uncertainty in β*: country cluster bootstrap (499 replicates, seed 2026120
 A4.2 Residual autocorrelation: within-country lag-1 correlation of Pearson residuals of the primary model (pooled),
      with a country-bootstrap 95% interval; cluster-robust standard errors already allow arbitrary within-country
      correlation.
+
+## Amendment A5 — 2026-12-03T03:21:40Z (after R09/verifier; before running; post hoc, descriptive or sensitivity)
+A5.1 Population share (2019) of the 20 analysed countries among the 30 EARS-Net countries.
+A5.2 Descriptive 2019→2024 changes for all three target combinations (Supplementary Figure S1).
+A5.3 Primary model excluding countries with documented consumption data-collection changes (EL, LU, PT, FI, IT).
+A5.4 Splice agreement: median and maximum absolute relative difference of total J01 between report vintages for
+     overlapping years.
+A5.5 Support for the scenario: share of country-periods (2008–2019, any 11-year or shorter window) with a fall in
+     total consumption of 20% or more.

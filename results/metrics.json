@@ -828,6 +828,73 @@
   "lo": -2.9935,
   "verdict": "not supported"
  },
+ "a4.autocorr.3GCREC": {
+  "hi": 0.6009,
+  "lo": 0.4224,
+  "n": 247,
+  "rho1": 0.522
+ },
+ "a4.autocorr.CRKP": {
+  "hi": 0.6319,
+  "lo": 0.1821,
+  "n": 227,
+  "rho1": 0.4164
+ },
+ "a4.autocorr.MRSA": {
+  "hi": 0.6358,
+  "lo": 0.4407,
+  "n": 247,
+  "rho1": 0.5465
+ },
+ "a4.bstar_boot.3GCREC": {
+  "bstar_hi": 0.7042,
+  "bstar_lo": 0.5793,
+  "n": 499,
+  "p_reachable": 0.0
+ },
+ "a4.bstar_boot.CRKP": {
+  "bstar_hi": 0.4727,
+  "bstar_lo": 0.2779,
+  "n": 499,
+  "p_reachable": 0.7715
+ },
+ "a4.bstar_boot.MRSA": {
+  "bstar_hi": 1.1569,
+  "bstar_lo": 0.9027,
+  "n": 499,
+  "p_reachable": 0.0
+ },
+ "a5.coverage": {
+  "pop_share_included": 0.4572
+ },
+ "a5.excl_breaks.3GCREC": {
+  "G": 15,
+  "est": -1.548,
+  "hi": -0.4207,
+  "lo": -2.6753
+ },
+ "a5.excl_breaks.CRKP": {
+  "G": 15,
+  "est": 6.3152,
+  "hi": 11.6793,
+  "lo": 0.9512
+ },
+ "a5.excl_breaks.MRSA": {
+  "G": 15,
+  "est": -2.6156,
+  "hi": -0.71,
+  "lo": -4.5211
+ },
+ "a5.splice": {
+  "max_abs_rel": 0.0615,
+  "median_abs_rel": 0.0,
+  "n": 104
+ },
+ "a5.support": {
+  "median_max_fall_pct": -15.4367,
+  "n_countries": 20,
+  "n_fall_20pct": 4
+ },
  "assoc.3GCREC": {
   "asym_diff": -0.269,
   "asym_p": 0.7236,
