@@ -8,3 +8,5 @@ __pycache__/
 .env
 *.log.tmp
 .ipynb_checkpoints/
+results/quick_runs/
+*.egg-info/

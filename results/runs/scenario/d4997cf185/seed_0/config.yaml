@@ -1,5 +1,0 @@
-exp: scenario
-mode: quick
-model: asymmetric
-n_boot: 20
-pair: CRKP

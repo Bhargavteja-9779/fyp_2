@@ -1,8 +1,0 @@
-Metadata-Version: 2.4
-Name: amrtargets
-Version: 0.1.0
-Summary: Coherence of EU 2030 antimicrobial consumption and resistance targets (country-panel analysis)
-License: MIT
-Requires-Python: >=3.11
-License-File: LICENSE
-Dynamic: license-file

@@ -1,6 +1,0 @@
-exp: assoc
-lags: 2
-mode: quick
-n_boot: 20
-pair: 3GCREC
-period: dev

@@ -15,10 +15,10 @@ Protocol and amendments: `experiments/PREREGISTRATION.md`.
 bash scripts/setup_env.sh                 # pip install -r requirements.txt && pip install -e .
 python scripts/get_data.py                # downloads EARS-Net (ECDC Atlas), WHO GHO, OWID; verifies SHA-256
 python -m pytest -q tests                 # 13 unit tests (~10 s)
-OMP_NUM_THREADS=1 python run_all.py --mode quick   # synthetic data, every code path (~3 min)
+OMP_NUM_THREADS=1 python run_all.py --mode quick   # synthetic smoke test (~2 min) -> results/quick_runs/ (untracked)
 ```
 
-Regenerate every number, table, figure and the manuscript from the committed run folders:
+Regenerate every number, table, figure and the manuscript from the committed run folders (or simply `make all`):
 
 ```bash
 python scripts/collect_results.py         # results/metrics.json, statistics.json, raw_results.csv

@@ -15,8 +15,16 @@ EU_EEA_UK = {"AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA
 GHO = {"MRSA": "AMR_INFECT_MRSA", "3GCREC": "AMR_INFECT_ECOLI"}
 
 
+ARCHIVE = os.path.join(ROOT, "data", "derived", "glass_panel_used.csv")
+
+
 def load_glass(pair: str, min_years: int = 4) -> pd.DataFrame:
+    """Non-EU GLASS panel. If the raw GHO files are absent, the archived panel actually used in the release run
+    (data/derived/glass_panel_used.csv; WHO GHO data, attribution WHO) is returned, because WHO revises GHO data."""
     d = os.path.join(ROOT, "data", "raw", "who_gho")
+    if not os.path.exists(os.path.join(d, f"{GHO[pair]}.csv")) and os.path.exists(ARCHIVE):
+        a = pd.read_csv(ARCHIVE)
+        return a[a["pair"] == pair].drop(columns="pair").reset_index(drop=True)
     r = pd.read_csv(os.path.join(d, f"{GHO[pair]}.csv"))[["SpatialDim", "TimeDim", "NumericValue"]]
     c = pd.read_csv(os.path.join(d, "GLASSAMC_TC.csv"))[["SpatialDim", "TimeDim", "NumericValue"]]
     r = r.rename(columns={"SpatialDim": "country", "TimeDim": "year", "NumericValue": "pct"})

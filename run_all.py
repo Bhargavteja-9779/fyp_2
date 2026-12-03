@@ -54,8 +54,10 @@ def env_info():
 
 
 def run_dir(exp, cfg, seed):
+    """Quick-mode (synthetic) runs go to results/quick_runs/ (not tracked); real-data runs to results/runs/."""
     h = hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:10]
-    return os.path.join(RUNS, exp, h, f"seed_{seed}")
+    base = os.path.join(ROOT, "results", "quick_runs") if cfg.get("mode") == "quick" else RUNS
+    return os.path.join(base, exp, h, f"seed_{seed}")
 
 
 def save_run(d, cfg, metrics, preds, log_lines, t0):
