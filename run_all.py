@@ -866,9 +866,123 @@ def exp_a6(mode, args, pairs, n_boot):
     print("[a6] done", json.dumps(out, default=float), flush=True)
 
 
+def exp_a7(mode, args, pairs, n_boot):
+    """Amendment A7 (post hoc, after review cycle 2; committed before running; development data only)."""
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a7", "mode": mode, "version": 1}
+    d = run_dir("a7", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    dev = panel[panel["period"] == "dev"]
+    prim = ("MRSA", "3GCREC", "CRKP")
+    L1 = ["x", "x_l1"]
+
+    def verdict(r, b):
+        return "supported" if r["lo"] >= b else ("excluded" if r["hi"] < b else "not determinable")
+
+    def keep(r, b):
+        return {**{k: r.get(k) for k in ("est", "se", "lo", "hi", "p", "G", "n")}, "verdict": verdict(r, b)}
+
+    bstar = {}
+    rows = []
+    for p in prim:
+        df = dev[dev["pair"] == p]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        b = RB.required_beta(st, df, A.TARGETS[p])
+        bstar[p] = b
+        # A7.0 primary verdict with the protocol's bootstrap interval
+        bs = A.cluster_bootstrap(df, DL_TERMS, n_boot, 20261201, A.beta_cum_from_state)
+        bs = bs[~np.isnan(bs)]
+        lo, hi = float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
+        out[f"primary_boot.{p}"] = {"beta_star": b, "beta_cum": float(sum(st["res"].params[t] for t in DL_TERMS)),
+                                    "lo": lo, "hi": hi, "n_boot": int(len(bs)), "verdict": verdict({"lo": lo, "hi": hi}, b)}
+        # A7.2 weighting x differencing
+        for est in ("fe_w", "fe_uw", "fd", "fd_w", "ld3", "ld3_w", "ld5", "ld5_w"):
+            for lags in (L1, DL_TERMS):
+                if est.startswith("ld") and len(lags) > 2:
+                    continue  # multi-year differences: lags 0-1 only (lag 2 inside a 3/5-year window is not separable)
+                try:
+                    r = RB.fit_spec(df, lags, est)
+                except Exception as e:
+                    r = {"est": np.nan, "lo": np.nan, "hi": np.nan, "error": str(e)[:80]}
+                cls = ("levels" if est.startswith("fe") else "differences") + "_" + ("unweighted" if est in ("fe_uw", "fd", "ld3", "ld5") else "weighted")
+                rows.append({"block": "A7.2", "pair": p, "estimator": est, "class": cls, "lags": len(lags) - 1,
+                             **(keep(r, b) if not np.isnan(r["est"]) else {"est": np.nan})})
+        # A7.3 window x weights
+        for y0 in (2005, 2010, 2012):
+            for est in ("fe_w", "fe_sqrtw", "fe_uw", "fe_tw"):
+                r = RB.fit_spec(df[df["year"] >= y0], DL_TERMS, est)
+                rows.append({"block": "A7.3", "pair": p, "estimator": est, "start": y0, "lags": 2, **keep(r, b)})
+        # A7.4 effective clusters
+        out[f"gstar.{p}"] = RB.effective_clusters(df, DL_TERMS)
+        # A7.6 coverage
+        out[f"cap1000.{p}"] = keep(RB.fit_spec(df, DL_TERMS, "fe_capw"), b)
+        dd = df.sort_values(["country", "year"]).copy()
+        ratio = dd.groupby("country")["N"].transform(lambda s: s / s.shift(1))
+        step = ((ratio >= 2) | (ratio <= 0.5)).astype(int)
+        dd["after"] = step.groupby(dd["country"]).cumsum() > 0
+        out[f"drop_steps.{p}"] = {**keep(RB.fit_spec(dd[~dd["after"]], DL_TERMS, "fe_w"), b),
+                                  "rows_dropped": int(dd["after"].sum()),
+                                  "countries_affected": sorted(dd.loc[dd["after"], "country"].unique().tolist())}
+    # A7.5 CRKP
+    df = dev[dev["pair"] == "CRKP"]
+    mx = df.groupby("country").apply(lambda g: (g["R"] / g["N"]).max())
+    inf = sorted(mx[mx >= 0.02].index)
+    for lab, sub in (("informative", df[df["country"].isin(inf)]), ("excl_EL", df[df["country"] != "EL"]),
+                     ("excl_IT", df[df["country"] != "IT"]), ("excl_EL_IT", df[~df["country"].isin(["EL", "IT"])])):
+        r = RB.fit_spec(sub, DL_TERMS, "fe_w")
+        out[f"crkp.{lab}"] = {**keep(r, bstar["CRKP"]), "countries": sorted(sub["country"].unique().tolist())}
+    out["crkp.n_informative"] = len(inf)
+    # A7.7 composition: community exposure on primary rows, then add-one-in
+    e2, c2 = load_data(mode, "J01_community")
+    pc, _ = bp(e2, c2)
+    pc = pc[pc["period"] == "dev"]
+    for p in ("MRSA", "3GCREC"):
+        prim_rows = dev[dev["pair"] == p]
+        base = pc[pc["pair"] == p]
+        keys = set(map(tuple, prim_rows[["country", "year"]].to_numpy()))
+        m = base[[tuple(k) in keys for k in base[["country", "year"]].to_numpy()]]
+        out[f"community_matched.{p}"] = keep(RB.fit_spec(m, DL_TERMS, "fe_w"), bstar[p])
+        out[f"community_all.{p}"] = keep(RB.fit_spec(base, DL_TERMS, "fe_w"), bstar[p])
+        extra = sorted(set(base["country"]) - set(prim_rows["country"]))
+        add = {}
+        for c in extra:
+            sub = pd.concat([m, base[base["country"] == c]])
+            add[c] = keep(RB.fit_spec(sub, DL_TERMS, "fe_w"), bstar[p])
+        out[f"community_addone.{p}"] = add
+    # descriptive included vs excluded (2019)
+    inc = set(dev[dev["pair"] == "MRSA"]["country"])
+    e19 = ears[(ears["year"] == 2019) & (ears["country"] != "LI") & ears["pair"].isin(prim)].copy()
+    e19["pct"] = 100 * e19["R"] / e19["N"]
+    c19 = c2[c2["year"] == 2019].set_index("country")["ddd"]
+    desc = {}
+    for grp, sel in (("included", e19["country"].isin(inc)), ("excluded", ~e19["country"].isin(inc))):
+        g = e19[sel]
+        cc = sorted(g["country"].unique())
+        desc[grp] = {"n_countries": len(cc), "countries": cc,
+                     **{f"median_pct_{p}": float(g[g["pair"] == p]["pct"].median()) for p in prim},
+                     **{f"isolates_{p}": int(g[g["pair"] == p]["N"].sum()) for p in prim},
+                     "median_community_ddd": float(c19.reindex(cc).median())}
+    out["included_vs_excluded_2019"] = desc
+    mv = pd.DataFrame(rows)
+    tally = {}
+    for p in prim:
+        m = mv[(mv["block"] == "A7.2") & (mv["pair"] == p) & mv["est"].notna()]
+        tally[p] = {c: {v: int((g["verdict"] == v).sum()) for v in ("supported", "excluded", "not determinable")}
+                    for c, g in m.groupby("class")}
+    out["tally_2x2"] = tally
+    save_run(d, cfg, out, mv, [f"rows: {len(mv)}"], t0)
+    print("[a7] done", json.dumps(out, default=float)[:3000], flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7}
 
 
 def main():

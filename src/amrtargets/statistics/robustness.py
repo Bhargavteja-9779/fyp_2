@@ -88,12 +88,15 @@ def fit_spec(df, terms, estimator):
     groups = pd.factorize(df["country"])[0]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        if estimator in ("fe_w", "fe_uw", "fe_trend"):
+        if estimator in ("fe_w", "fe_uw", "fe_trend", "fe_sqrtw", "fe_capw", "fe_tw"):
             X = _fe_design(df, terms, trends=(estimator == "fe_trend"))
             y = (df["R"] / df["N"]).to_numpy(float)
-            w = df["N"].to_numpy(float) if estimator in ("fe_w", "fe_trend") else None
+            w = _weights(df, estimator)
             res = sm.GLM(y, X, family=sm.families.Binomial(), var_weights=w).fit(
                 scale="X2", cov_type="cluster", cov_kwds={"groups": groups})
+        elif estimator in ("fd_w", "ld3", "ld3_w", "ld5", "ld5_w"):
+            k = 1 if estimator == "fd_w" else int(estimator[2])
+            res, terms, df, G = _diff_fit(df, terms, k, weighted=estimator.endswith("_w"))
         elif estimator == "fd":
             d = df.sort_values(["country", "year"]).copy()
             d["y"] = elogit(d["R"], d["N"])
@@ -120,6 +123,78 @@ def fit_spec(df, terms, estimator):
     est = float(w @ res.params.to_numpy())
     se = float(np.sqrt(w @ res.cov_params().to_numpy() @ w))
     return {**t_inference(est, se, G), "G": int(G), "n": int(len(df))}
+
+
+def _weights(df, estimator):
+    """A7.3/A7.6 weight schemes for the levels model (None = unweighted)."""
+    N = df["N"].to_numpy(float)
+    if estimator in ("fe_w", "fe_trend"):
+        return N
+    if estimator == "fe_uw":
+        return None
+    if estimator == "fe_sqrtw":
+        return np.sqrt(N)
+    if estimator == "fe_capw":
+        return np.minimum(N, 1000.0)
+    if estimator == "fe_tw":  # each country's total weight proportional to its 2019 resistant isolates
+        r19 = df[df["year"] == 2019].set_index("country")["R"]
+        tot = df.groupby("country")["N"].transform("sum")
+        return (N / tot.to_numpy(float)) * df["country"].map(r19).fillna(0).to_numpy(float) + 1e-9
+    raise ValueError(estimator)
+
+
+def _diff_fit(df, terms, k, weighted):
+    """A7.2: k-year differences on non-overlapping windows (k=1: all consecutive years) of the empirical logit,
+    year effects, optional inverse-variance weights; cluster-robust by country."""
+    d = df.sort_values(["country", "year"]).copy()
+    d["y"] = elogit(d["R"], d["N"])
+    d["v"] = 1 / (d["R"] + 0.5) + 1 / (d["N"] - d["R"] + 0.5)
+    if k > 1:
+        first = d.groupby("country")["year"].transform("min")
+        d = d[((d["year"] - first) % k) == 0].copy()
+    g = d.groupby("country")
+    ok = g["year"].diff() == k
+    d["dy"] = g["y"].diff()
+    d["dv"] = d["v"] + g["v"].shift(1)
+    dterms = []
+    for t in terms:
+        d[f"d_{t}"] = g[t].diff()
+        dterms.append(f"d_{t}")
+    d = d[ok].dropna(subset=["dy", "dv"] + dterms)
+    X = d[dterms].astype(float).copy()
+    for yv in sorted(d["year"].unique())[1:]:
+        X[f"y_{yv}"] = (d["year"] == yv).astype(float)
+    X = sm.add_constant(X, has_constant="add")
+    w = (1 / d["dv"]).to_numpy(float) if weighted else np.ones(len(d))
+    res = sm.WLS(d["dy"].to_numpy(float), X, weights=w).fit(
+        cov_type="cluster", cov_kwds={"groups": pd.factorize(d["country"])[0]})
+    return res, dterms, d, d["country"].nunique()
+
+
+def effective_clusters(df, terms):
+    """A7.4: G* of Carter, Schnepel and Steigerwald (2017) for the sum of `terms` in the primary weighted binomial
+    model, using the IRLS-weighted design: gamma_g = a' (X'WX)^-1 X_g'W_g X_g (X'WX)^-1 a."""
+    df = df.dropna(subset=terms).copy()
+    X = _fe_design(df, terms)
+    y = (df["R"] / df["N"]).to_numpy(float)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        res = sm.GLM(y, X, family=sm.families.Binomial(), var_weights=df["N"].to_numpy(float)).fit()
+    mu = res.fittedvalues.to_numpy(float)
+    W = df["N"].to_numpy(float) * mu * (1 - mu)
+    Xa = X.to_numpy(float)
+    A_ = np.linalg.pinv(Xa.T @ (Xa * W[:, None]))
+    a = np.array([1.0 if n in terms else 0.0 for n in X.columns])
+    v = A_ @ a
+    gam = []
+    for c in df["country"].unique():
+        m = (df["country"] == c).to_numpy()
+        Xg = Xa[m]
+        gam.append(float(v @ (Xg.T @ (Xg * W[m][:, None])) @ v))
+    gam = np.array(gam)
+    G = len(gam)
+    Gam = float(np.sum((gam - gam.mean()) ** 2) / (G * gam.mean() ** 2))
+    return {"G": G, "G_star": float(G / (1 + Gam)), "max_share": float(gam.max() / gam.sum())}
 
 
 # ------------------------------------------------------------------ A1.3 reconciliation steps (linear OLS variants)
