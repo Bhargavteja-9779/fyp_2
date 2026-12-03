@@ -22,7 +22,7 @@
     "I",
     "J.R00-R13"
   ],
-  "next_action": "Await verifier (REVIEW/verification_cycle2.md) and reviewers R19 (AE) and R20 (final rejector) on v6; merge R19/R20 issues, fix, respond; then cycle 3 with NEW reviewers (R0,R2,R3,R5,R7,R10,R11,R12). Rerun E.6 gate (methods changed: A7-A9).",
+  "next_action": "Await verifier 2b (REVIEW/verification_cycle2b.md) and E.6 v3 scorer (benchmark/our_scores.csv v3; then python scripts/benchmark_compare.py 3). Fix anything still open. Then cycle 3 with NEW reviewers R22-R29 (R0,R2,R3,R5,R7,R10,R11,R12), told previous reviewers were too lenient.",
   "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
   "topic": "Coherence of EU 2030 antimicrobial consumption and resistance targets: lagged asymmetric country-panel models of consumption -> resistant BSI incidence (MRSA, 3GC-R E. coli, CR K. pneumoniae), validated out-of-sample, with target scenarios",
@@ -45,10 +45,13 @@
   "working_branch": "claude/amazing-albattani-bepjw7",
   "last_commit": null,
   "updated_utc": "2026-12-03T06:24:56Z",
-  "manuscript_version": 6,
+  "manuscript_version": 7,
   "amendments": [
     "A7",
     "A8",
-    "A9"
+    "A9",
+    "A10",
+    "A11",
+    "A12"
   ]
 }

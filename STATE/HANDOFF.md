@@ -21,12 +21,12 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 - Review cycle 1 complete: R00–R13, responses REVIEW/response_*.md, verifier rounds 1, 1b, 1c; tags review-R1..R4.
 
 ## Running (if the worker restarted, re-launch what is missing)
-- Verifier cycle 2 (REVIEW/verification_cycle2.md), R19 (AE), R20 (final rejector, opus) on v6.
+- Verifier 2b on v7 (REVIEW/verification_cycle2b.md); E.6 scorer v3 (benchmark/our_scores.csv).
 
 ## Next three actions
-1. Merge R19/R20 (`python scripts/merge_issues.py`), fix, append to REVIEW/response_C2.md; re-verify.
-2. Fresh E.6 rescoring of v6 (benchmark v3) since methods changed.
-3. Cycle 3 with NEW reviewers (R0,R2,R3,R5,R7,R10,R11,R12); loop until two consecutive minor-only cycles, then K.
+1. Commit verifier 2b + scorer; `python scripts/benchmark_compare.py 3`; fix remaining open items.
+2. Cycle 3 with NEW reviewers R22–R29 (roles R0,R2,R3,R5,R7,R10,R11,R12; brief REVIEW/reviewer_brief.md).
+3. Loop until two consecutive minor-only cycles, then Part K.
 
 ## Pipeline commands
 `bash scripts/launch_dev_runs.sh` (dev runs, resumable) · `python run_all.py --mode full --only a1` (Amendment A1)
@@ -39,7 +39,7 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 - Journal speed: median 70 d (meets ≤ 90, not ≤ 60 preference).
 - Git tag pushes refused by proxy; tag map in STATE/tags.md.
 - EARS-Net lacks coverage → proportions modelled; incidence translation assumes total BSI unaffected.
-- Test-access log: 9 entries (3 original reconciliation incl. 2 failed, 1 corrected A9) — Methods 2.10.
+- Test-access log: 10 entries (incl. A9 corrected reconciliation, A12 per-year MAE) — Methods 2.10 updated.
 
 ## HUMAN BLOCKERS (only for final packaging; work continues)
 - Author names/affiliations/CRediT/funding/COI, repository DOI (Zenodo), ethics confirmation, exact AI model/version
