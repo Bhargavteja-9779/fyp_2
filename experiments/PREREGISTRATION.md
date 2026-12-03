@@ -269,3 +269,41 @@ Timing note (A6): A6 was appended to this file in the same command that ran it, 
 together with its results, so its precedence cannot be verified from git history. The same applies to A1.6,
 A2.7–A2.9, A4 and A5 (see REVIEW/review_R12.md). From Amendment A7 onwards each amendment is committed and pushed in
 its own commit before the corresponding analysis is run.
+
+## Amendment A7 — 2026-12-03T12:25:48Z (after review cycle 2, R14–R21; committed and pushed before any A7 code is written or run; post hoc; development data 2005–2019 only, no test-period outcomes)
+A7.0 Correction of an undisclosed deviation (R21-1). The protocol (Analysis A) made the country-cluster bootstrap
+     interval primary for β_cum when it differs from the cluster-robust interval; Amendment A3.4 recomputed all
+     intervals with a t(G−1) reference and the manuscript then reported t intervals as primary without stating that
+     this overrode the protocol rule. From A7 the primary β_cum intervals and the primary-specification verdicts
+     (supported / excluded / not determinable relative to β*) use the bootstrap interval, as pre-specified; t(G−1)
+     intervals are reported alongside. Holm-corrected p-values for H1 keep the t(G−1) reference (no bootstrap p was
+     pre-specified). Multiverse specifications keep t(G−1) intervals (bootstrap for every specification was never
+     pre-specified); this is stated.
+A7.1 Pre-registered asymmetry tests (Analysis B, R21-2): Wald test of β⁺ = β⁻, raw and Holm-corrected over the three
+     target combinations, reported in a table (values already computed by the assoc run).
+A7.2 Weighting × differencing (R18-1): for total J01, lags 0–1 and 0–2, primary sample: (a) inverse-variance
+     weighted first differences (weights 1/[v_t + v_{t−1}], v = 1/(R+0.5) + 1/(N−R+0.5)); (b) non-overlapping
+     3-year and 5-year differences, unweighted and inverse-variance weighted. Verdicts tallied in a 2×2 table:
+     levels/differences × weighted/unweighted.
+A7.3 Window × weights (R18-3, R18-2): primary levels model (total J01, lags 0–2, country and year effects) with
+     start year 2005, 2010 or 2012 (end 2019) × weights N (primary), √N, none, or target weights (each country's total
+     weight proportional to its 2019 resistant isolates). β_cum, t(G−1) CI and verdict against the primary β*.
+A7.4 Effective number of clusters (R16-2, R18-2): G* of Carter, Schnepel and Steigerwald (2017) for β_cum in the
+     primary model, computed from the weighted design, for each target combination.
+A7.5 Carbapenem-resistant K. pneumoniae (R16-2, R17-1, R18-5): primary model (i) restricted to informative
+     countries (at least one development year with ≥ 2% resistance), CI with t(G_inf − 1); (ii) excluding Greece;
+     (iii) excluding Italy; (iv) excluding both. β_cum, CI and verdict for each.
+A7.6 Surveillance coverage (R17-1): primary model with (i) weights capped at 1 000 isolates per country-year and
+     (ii) each country's years from the first year-on-year isolate-count increase or fall by a factor ≥ 2 onwards
+     dropped; for all three target combinations.
+A7.7 Sample composition (R18-4, R17-2): community J01 exposure on (i) the primary 20-country rows, and (ii) the
+     primary rows plus, one at a time, each additional country with community series (add-one-in); MRSA and
+     3GC-R E. coli. Descriptive comparison of included and excluded EARS-Net countries in 2019: median resistance
+     (three target combinations), community consumption, isolates.
+A7.8 Strict exogeneity (R16-1): the pre-registered lead placebo (x_{t+1} added) is reported for the target
+     combinations next to the FE–FD contrast (values from existing runs).
+Not done, with reasons: a random-coefficient model with partial pooling (R18-2(ii)), because country-specific slopes
+from 8–15 years per country are weakly identified and the question concerns the EU aggregate; a wild cluster
+restricted bootstrap for the binomial GLM (R16-2), for which no validated implementation is available to us — the
+pairs cluster bootstrap and the A7.5 exclusions are used instead.
+Seeds: bootstrap 20261201 (as protocol). Run: `python run_all.py --mode full --only a7`.
