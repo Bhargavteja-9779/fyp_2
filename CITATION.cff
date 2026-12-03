@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code or derived data, please cite the article and this repository."
+title: "EU 2030 antibiotic consumption and resistance targets: country-panel analysis (code and derived data)"
+authors:
+  - family-names: "[AUTHOR]"
+    given-names: "[TO BE COMPLETED]"
+version: "0.3.0"
+license: MIT
+repository-code: "https://github.com/Bhargavteja-9779/fyp_2"
