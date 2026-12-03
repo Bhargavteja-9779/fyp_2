@@ -1,27 +1,28 @@
 {
   "phase": "P9_review",
-  "step": "J_R11_R13",
+  "step": "J_cycle2",
   "status": "in_progress",
   "completed_steps": [
-    "C.1",
     "0.1",
     "0.2",
     "0.3",
     "1",
     "2",
     "3",
+    "4.1",
     "4.2",
     "4.3",
+    "C.1",
+    "E.6v1",
     "F.2",
-    "4.1",
     "F.3",
     "F.4",
     "G.3",
     "H",
     "I",
-    "E.6v1"
+    "J.R00-R13"
   ],
-  "next_action": "Verifier on all open issues; R11 (final rejector, opus), R12 (integrity), R13 (busy reader); then full cycle 2 (new reviewers)",
+  "next_action": "Verifier on open issues; fresh E.6 rescoring (benchmark v2); full review cycle 2 with NEW reviewers (R0,R2,R3,R5,R7,R10,R11,R12) told previous reviewers were too lenient",
   "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
   "topic": "Coherence of EU 2030 antimicrobial consumption and resistance targets: lagged asymmetric country-panel models of consumption -> resistant BSI incidence (MRSA, 3GC-R E. coli, CR K. pneumoniae), validated out-of-sample, with target scenarios",
@@ -30,7 +31,7 @@
     "ESAC-Net from ECDC AER 2019 xlsx / 2021 / 2025 text tables (machine-readable)",
     "WHO GLASS GHO (non-EU external validation)"
   ],
-  "review_round": 3,
+  "review_round": 13,
   "open_fatal": 0,
   "open_major": 0,
   "open_moderate": 0,
@@ -43,5 +44,5 @@
   "session_seq": 1,
   "working_branch": "claude/amazing-albattani-bepjw7",
   "last_commit": null,
-  "updated_utc": "2026-12-03T06:17:09Z"
+  "updated_utc": "2026-12-03T06:24:56Z"
 }

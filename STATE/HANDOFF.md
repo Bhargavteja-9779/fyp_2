@@ -6,12 +6,13 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 (resistant/tested isolates) × ESAC-Net (DDD/1000/day, machine-readable report tables), 20 EU/EEA countries 2005–2019
 (development), locked test 2020–2024, WHO GLASS non-EU replication. Journal: Frontiers in Public Health (IDEP).
 
-## Current headline (manuscript v2, after review cycle 1)
-- Required coefficient β* for a −20% consumption cut to meet each target: MRSA 1.09, 3GC-R E. coli 0.65, CRKP 0.36.
-- Primary β_cum (t19 CI): MRSA −1.97 (−3.08 to −0.86), 3GC-R E. coli −0.99 (−1.74 to −0.24), CRKP 3.27 (−0.97 to 7.51).
-- Multiverse (80/64/64 specs): no MRSA or 3GC-R E. coli specification reaches β*; CRKP 94% of estimates ≥ β*.
-- Sign of MRSA/E. coli association depends on specification (reconciliation with Toprak Tuncer 2026 in Table S2).
-- Consumption adds no forecast value vs identical model without consumption (nested M5/M6 vs M3).
+## Current headline (manuscript v5, after review cycle 1 = R00–R13)
+- Pre-registered H1 (positive within-country association) NOT supported for MRSA/3GC-R E. coli (negative, unstable sign).
+- Required coefficient β*: MRSA 1.09, 3GC-R E. coli 0.65, CRKP 0.36.
+- Of 20 total-consumption specifications (incl. long differences): MRSA supported 0 / excluded 11 / includes 9;
+  E. coli 0 / 15 / 5; CRKP 3 / 0 / 17. Conclusion: no evidence the consumption target delivers MRSA/E. coli targets;
+  exclusion is estimator-dependent; CRKP compatible but inconclusive.
+- Integrity disclosures: amendments A1.6, A2.7–A2.9, A4–A6 committed with results (timing note); from A7 commit first.
 
 ## Done
 - Journal selection, guidelines, landscape, candidates, literature matrix (55), novelty map, benchmark (gate v1 passed).
@@ -24,10 +25,11 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 - Reviews R04 (code), R05 (data), R06 (policy), R07 (competitor) → REVIEW/review_R0N.md, issues_R0N.csv.
 
 ## Next three actions
-1. Merge R04–R07 (`python scripts/merge_issues.py`), fix, respond, verify; then R08 (reproduction), R09 (writing),
-   R10 (AE), R11 (final rejector, opus), R12 (integrity), R13 (busy reader).
-2. Re-run E.6 gate after methods changed (fresh scorer → benchmark/our_scores.csv v2; benchmark_compare.py 2).
-3. Then full cycles with new reviewers until two consecutive minor-only cycles (J.5).
+1. Verifier on open issues (REVIEW/issues.csv); fresh E.6 rescoring → benchmark/our_scores.csv row v2;
+   `python scripts/benchmark_compare.py 2`.
+2. Review cycle 2 with NEW reviewers R0, R2, R3, R5, R7, R10, R11, R12 (brief: REVIEW/reviewer_brief.md; tell them
+   previous reviewers were too lenient); outputs REVIEW/review_C2_<role>.md / issues_C2_<role>.csv; merge, fix, verify.
+3. Loop cycles until two consecutive minor-only cycles, then K (final audits, package).
 
 ## Pipeline commands
 `bash scripts/launch_dev_runs.sh` (dev runs, resumable) · `python run_all.py --mode full --only a1` (Amendment A1)
