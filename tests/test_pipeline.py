@@ -87,3 +87,47 @@ def test_release_refused_without_reason():
     out = subprocess.run([sys.executable, os.path.join(ROOT, "run_all.py"), "--mode", "quick", "--only", "release_test"],
                          capture_output=True, text=True, cwd=ROOT)
     assert "REFUSED" in out.stdout
+
+
+def test_required_beta_matches_scenario_at_fitted_beta():
+    from amrtargets.models.models import DL_TERMS
+    from amrtargets.statistics import robustness as RB
+    e, c = synthetic_panel(n_countries=15, seed=3)
+    p, _ = build_panel(e, c)
+    df = p[(p.pair == "MRSA") & (p.period == "dev")]
+    st = fit_assoc(df)["_state"]
+    b = sum(st["res"].params[t] for t in DL_TERMS)
+    via_beta = RB.eu_change_for_beta(st, df, b)
+    via_scen, _ = scenario_change(st, df)
+    assert abs(via_beta - via_scen) < 0.03  # equal-lag split vs fitted lag weights
+    bstar = RB.required_beta(st, df, -0.10)
+    assert abs(RB.eu_change_for_beta(st, df, bstar) + 0.10) < 1e-3
+
+
+def test_first_difference_estimator_recovers_truth_on_average():
+    from amrtargets.statistics import robustness as RB
+    est = []
+    for seed in range(4):
+        e, c = synthetic_panel(n_countries=40, seed=seed)
+        p, _ = build_panel(e, c)
+        est.append(RB.fit_spec(p[p.pair == "3GCREC"], ["x", "x_l1", "x_l2"], "fd")["est"])
+    assert abs(np.mean(est) - 0.5) < 0.3
+
+
+def test_dev_only_contiguity_ignores_test_period_gap():
+    cons = pd.DataFrame({"country": "A", "year": [2015, 2016, 2017, 2018, 2019, 2020, 2022], "ddd": [10] * 7})
+    a = add_exposure_terms(cons)
+    b = add_exposure_terms(cons, dev_only_contiguity=True)
+    assert a["year"].min() == 2022  # latest run (uses post-2019 information)
+    assert b["year"].min() == 2015 and b["year"].max() == 2020
+
+
+def test_cluster_bootstrap_relabels_duplicates():
+    from amrtargets.models.models import DL_TERMS
+    from amrtargets.statistics.association import cluster_bootstrap
+    e, c = synthetic_panel(n_countries=8, seed=4)
+    p, _ = build_panel(e, c)
+    df = p[(p.pair == "MRSA") & (p.period == "dev")]
+    seen = []
+    cluster_bootstrap(df, DL_TERMS, 3, 1, lambda st, bd: seen.append(bd["country"].nunique()) or 0.0)
+    assert all(n == df["country"].nunique() for n in seen)  # duplicates kept distinct

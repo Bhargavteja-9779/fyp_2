@@ -2717,56 +2717,56 @@
   "n": 77,
   "wmae_pp": 12.433
  },
- "test_cmp.3GCREC": {
+ "test_cmp_selected_on_test.3GCREC": {
   "baseline": "M0",
   "diff_pp": 0.723,
   "hi": 1.178,
   "lo": 0.271,
   "proposed": "M5"
  },
- "test_cmp.3GCRKP": {
+ "test_cmp_selected_on_test.3GCRKP": {
   "baseline": "M2",
   "diff_pp": 0.359,
   "hi": 1.633,
   "lo": -1.012,
   "proposed": "M5"
  },
- "test_cmp.CRACI": {
+ "test_cmp_selected_on_test.CRACI": {
   "baseline": "M0",
   "diff_pp": 1.833,
   "hi": 6.119,
   "lo": -2.003,
   "proposed": "M5"
  },
- "test_cmp.CRKP": {
+ "test_cmp_selected_on_test.CRKP": {
   "baseline": "M0",
   "diff_pp": 0.863,
   "hi": 2.049,
   "lo": 0.058,
   "proposed": "M6"
  },
- "test_cmp.CRPA": {
+ "test_cmp_selected_on_test.CRPA": {
   "baseline": "M1",
   "diff_pp": 0.754,
   "hi": 1.368,
   "lo": 0.181,
   "proposed": "M6"
  },
- "test_cmp.FQREC": {
+ "test_cmp_selected_on_test.FQREC": {
   "baseline": "M0",
   "diff_pp": 1.161,
   "hi": 2.113,
   "lo": 0.256,
   "proposed": "M5"
  },
- "test_cmp.MRSA": {
+ "test_cmp_selected_on_test.MRSA": {
   "baseline": "M2",
   "diff_pp": 2.97,
   "hi": 5.199,
   "lo": 1.254,
   "proposed": "M6"
  },
- "test_cmp.VREFM": {
+ "test_cmp_selected_on_test.VREFM": {
   "baseline": "M0",
   "diff_pp": 2.785,
   "hi": 4.86,

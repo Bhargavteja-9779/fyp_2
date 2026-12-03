@@ -138,7 +138,7 @@ def main():
         cs = j["country"].unique()
         g = {c: x["diff"].to_numpy() for c, x in j.groupby("country")}
         bs = [np.mean(np.concatenate([g[c] for c in rng.choice(cs, len(cs))])) for _ in range(1999)]
-        M[f"test_cmp.{p}"] = {"proposed": prop, "baseline": base, "diff_pp": r(j["diff"].mean()),
+        M[f"test_cmp_selected_on_test.{p}"] = {"proposed": prop, "baseline": base, "diff_pp": r(j["diff"].mean()),
                               "lo": r(np.percentile(bs, 2.5)), "hi": r(np.percentile(bs, 97.5))}
     for cfg, m, _ in runs("glass"):
         a = m["assoc"]

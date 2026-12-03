@@ -1,7 +1,8 @@
 """Analysis C: rolling-origin tuning on development data, and conditional forecast evaluation.
 
-Prediction intervals for every model use horizon-specific empirical quantiles of logit-scale errors
-from the inner rolling-origin validation (same rule for all models; see PREREGISTRATION Deviations).
+Prediction intervals for every model are normal intervals on the logit scale whose standard deviation is the
+horizon-specific SD of logit-scale errors in the inner rolling-origin validation (horizons beyond those observed are
+scaled by sqrt(h)); no bias correction; same rule for all models (PREREGISTRATION Deviations).
 """
 from __future__ import annotations
 
