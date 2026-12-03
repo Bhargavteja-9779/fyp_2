@@ -10,3 +10,4 @@
 | review-R2 | 2ae75c7b5e4b5fe37cec09d33f0cdbaa84d9916d | 2026-12-03 |
 | review-R3 | c8245cef87748591531eda9eeeede6d01391bed7 | 2026-12-03 |
 | review-R4 | 1a8b1fc5b89efabe88fabb023f305de24c2536f9 | 2026-12-03 |
+novelty-v2 04ab63f benchmark gate v2 passed

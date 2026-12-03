@@ -67,7 +67,7 @@ save(fig, "fig1_flow")
 # Figure 2: forest plot of associations ----------------------------------------------
 CLASS = {"MRSA": "class_J01C", "3GCREC": "class_J01D", "CRKP": "class_J01D", "3GCRKP": "class_J01D", "FQREC": "class_J01M"}
 pairs = [p for p in LABEL if f"assoc.{p}" in M]
-fig, ax = plt.subplots(figsize=(134 * MM, 95 * MM))
+fig, ax = plt.subplots(figsize=(134 * MM, 105 * MM))
 ys = np.arange(len(pairs))[::-1]
 for y, p in zip(ys, pairs):
     a = M[f"assoc.{p}"]
@@ -85,7 +85,7 @@ ax.axvline(0, color=INK2, lw=0.8)
 ax.set_yticks(ys, [LABEL[p] for p in pairs])
 ax.set_xlabel(r"Cumulative coefficient $\beta_{cum}$ (change in log-odds of resistance per unit change in log consumption)")
 ax.set_xlim(-8, 11)
-ax.legend(loc="upper right", fontsize=7)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2, fontsize=6.5, frameon=False)
 ax.grid(axis="y", visible=False)
 save(fig, "fig2_associations")
 
