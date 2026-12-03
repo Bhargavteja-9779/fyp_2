@@ -36,7 +36,7 @@ for p in ORDER:
     t = M.get(f"test.{p}.M0", {})
     rows.append({"Pathogen–antimicrobial": LABEL[p], "Role": "primary" if p in ("MRSA", "3GCREC", "CRKP") else "secondary",
                  "Countries": a["n_countries"], "Country-years (development)": a["n_rows"],
-                 "Isolates (development)": a["n_isolates"], "Country-years (locked test)": t.get("n", "")})
+                 "Isolates (development)": a["n_isolates"], "Country-years (held-out test)": t.get("n", "")})
 save(pd.DataFrame(rows), "table1_data", "Table 1. Country-years and invasive isolates analysed per pathogen–antimicrobial combination")
 
 # Table 2 - associations
@@ -90,8 +90,8 @@ save(pd.DataFrame(rows), "table3_targets",
      "Table 3. Coefficient required for a 20% cut in total consumption to meet each 2030 target, compared with the estimated coefficient (20 countries, 2005–2019; post hoc)",
      "β*: value of β_cum at which a linear 20% fall in total consumption from 2019 to 2030 gives the target change in resistant BSI incidence, relative to no cut (each country's fitted 2019 level held fixed; total BSI incidence assumed unaffected); 95% CI from 499 country-bootstrap replicates. Verdicts compare the 95% interval with β*: not supported = upper bound below β*; supported = lower bound at or above β*; otherwise not determinable. Primary-model interval: country-cluster bootstrap (protocol). Effective clusters: Carter–Schnepel–Steigerwald G*. Specification columns: W, weighted; U, unweighted; counts of specifications whose t(G−1) interval is below β* (not supported) / includes β* / is at or above β* (supported) (total consumption, primary sample, lags 0–1 and 0–2; levels: fixed-effects binomial models, weighted by isolates or unweighted; differences: first, 3-year and 5-year differences of the empirical logit, inverse-variance weighted or unweighted). Specification-curve permutation p: two-sided test of the median β_cum across eight total-consumption specifications against 199 permutations of consumption series between countries (tests β_cum = 0, not β*).")
 save(pd.DataFrame(rows_s3), "tableS3_targets_alternative",
-     "Table S3. Required-coefficient verdicts under alternative identification and samples, and the pre-registered scenario",
-     "Pre-registered verdicts: coherent = upper bootstrap bound at or below target; incoherent = lower bound above target; else indeterminate.")
+     "Table S3. Required-coefficient verdicts under alternative identification and samples, and the protocol-specified scenario",
+     "Protocol-specified verdicts: coherent = upper bootstrap bound at or below target; incoherent = lower bound above target; else indeterminate.")
 
 # Table 4 - locked test
 NAMES = {"M0": "Persistence", "M1": "Country linear trend", "M2": "Exponential smoothing", "M3": "Two-way FE, no consumption",
@@ -110,7 +110,7 @@ for p in ("MRSA", "3GCREC", "CRKP"):
             rows.append({"Pathogen–antimicrobial": LABEL[p], "Model": f"{NAMES[mod]} minus FE without consumption, shared extrapolation (15 settings; post hoc)",
                          "MAE (pp)": f"{n['d' + k + '_min']:+.2f} to {n['d' + k + '_max']:+.2f}; better in {n['n' + k + '_better']}/{n['n_cfg']}",
                          "Isolate-weighted MAE (pp)": "", "80% interval coverage": "", "95% interval coverage": "", "Mean log score": ""})
-save(pd.DataFrame(rows), "table4_locked_test", notes="MAE: mean absolute error of the resistant percentage. For 3GC-R E. coli, tuning selected exponential-smoothing parameters equivalent to persistence, so the two rows are identical. Gradient boosting uses lagged consumption. Nested rows (post hoc): MAE of the consumption model minus MAE of the fixed-effects model without consumption under each of 15 shared year-effect extrapolation settings (negative = consumption improves the forecast).", caption= "Table 4. Out-of-sample accuracy on the locked test period 2020–2024 (models fitted to 2019 and earlier)")
+save(pd.DataFrame(rows), "table4_locked_test", notes="MAE: mean absolute error of the resistant percentage. For 3GC-R E. coli, tuning selected exponential-smoothing parameters equivalent to persistence, so the two rows are identical. Gradient boosting uses lagged consumption. Nested rows (post hoc): MAE of the consumption model minus MAE of the fixed-effects model without consumption under each of 15 shared year-effect extrapolation settings (negative = consumption improves the forecast).", caption= "Table 4. Out-of-sample accuracy on the held-out test period 2020–2024 (models fitted to 2019 and earlier)")
 
 # Supplementary - reconciliation with Toprak Tuncer 2026
 rows = []

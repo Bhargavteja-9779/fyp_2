@@ -1,4 +1,4 @@
-Pathogen–antimicrobial,Role,Countries,Country-years (development),Isolates (development),Country-years (locked test)
+Pathogen–antimicrobial,Role,Countries,Country-years (development),Isolates (development),Country-years (held-out test)
 MRSA,primary,20,269,366686,97
 "E. coli, 3GC-R",primary,20,269,704653,97
 "K. pneumoniae, carbapenem-R",primary,20,251,166995,97

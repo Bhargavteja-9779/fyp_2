@@ -62,7 +62,7 @@ for i, t in enumerate(boxes):
             bbox={"boxstyle": "round,pad=0.4", "fc": "white", "ec": INK2, "lw": 0.8})
     if i:
         ax.annotate("", xy=(0.5, y + 0.05), xytext=(0.5, y + 0.12), arrowprops={"arrowstyle": "-|>", "color": INK2, "lw": 0.8})
-ax.text(0.5, 1 - 6 * 0.17 + 0.02, f"Countries analysed for target combinations: 20 of 30\n(excluded: {M['countries']['excluded_primary']})\nDevelopment 2005–2019  |  locked test 2020–2024",
+ax.text(0.5, 1 - 6 * 0.17 + 0.02, f"Countries analysed for target combinations: 20 of 30\n(excluded: {M['countries']['excluded_primary']})\nDevelopment 2005–2019  |  held-out test 2020–2024",
         ha="center", va="center", fontsize=7, color=INK2)
 ax.set_ylim(-0.1, 1.08)
 save(fig, "fig1_flow")

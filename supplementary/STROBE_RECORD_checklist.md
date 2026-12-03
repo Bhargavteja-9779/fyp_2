@@ -1,14 +1,12 @@
 # STROBE (ecological/cross-sectional elements) + RECORD checklist
 
-Manuscript: "Antibiotic consumption–resistance associations in 20 European countries are weaker than the EU 2030
-MRSA and cephalosporin-resistant Escherichia coli targets require: a country-panel study" (version v3). Section numbers refer to the manuscript. STROBE items are numbered 1–22; RECORD
-extension items carry the prefix "RECORD".
+Manuscript: "Antibiotic consumption and the EU 2030 resistance targets: required versus observed associations in 20 European countries" (version 6).
 
 | Item | Recommendation (short) | Where addressed |
 |---|---|---|
-| 1a | Indicate design in title or abstract | Title ("country-panel study"); Abstract Methods |
+| 1a | Indicate design in title or abstract | Abstract Methods ("ecological panel study") |
 | 1b | Informative, balanced abstract | Abstract |
-| RECORD 1.1 | Type of data used named in title/abstract | Abstract (EARS-Net, ESAC-Net, WHO GLASS) |
+| RECORD 1.1 | Type of data used named in title/abstract | Abstract Methods (EARS-Net, ESAC-Net) |
 | RECORD 1.2 | Geographic region and time frame in title/abstract | Abstract (EU/EEA; 2005–2019 development, 2020–2024 test) |
 | RECORD 1.3 | Linkage between databases stated | Abstract ("We linked …") |
 | 2 | Background/rationale | §1 paragraphs 1–2 |
@@ -29,7 +27,7 @@ extension items carry the prefix "RECORD".
 | 12b | Subgroups and interactions | §2.4 (asymmetry), §2.8 (class-matched, sector) |
 | 12c | Missing data | §2.3 (complete-case; no imputation); protocol §10 |
 | 12d | Sampling strategy (survey) | Not applicable (surveillance; noted in §4) |
-| 12e | Sensitivity analyses | §2.6 (β* variants), §2.8 (pre-registered and post hoc incl. multiverse), §2.9; Table 3; Figure 3; Supplementary Tables S1–S2 |
+| 12e | Sensitivity analyses | §2.6 (β* variants), §2.8 (protocol-specified and post hoc incl. multiverse and Amendments A7–A8), §2.9; Table 3; Figure 3; Supplementary Tables S1–S4 |
 | RECORD 12.1 | Extent of investigator access to database population | §2.2 (public aggregated data; full access) |
 | RECORD 12.2 | Data cleaning methods | §2.2–2.3; data/derived/ESAC_EXTRACTION_REPORT.md |
 | RECORD 12.3 | Linkage methods and quality | §2.2; Figure 1 (records retained at linkage) |

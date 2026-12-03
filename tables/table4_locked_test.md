@@ -1,4 +1,4 @@
-**Table 4. Out-of-sample accuracy on the locked test period 2020–2024 (models fitted to 2019 and earlier)**
+**Table 4. Out-of-sample accuracy on the held-out test period 2020–2024 (models fitted to 2019 and earlier)**
 
 | Pathogen–antimicrobial      | Model                                                                                                             | MAE (pp)                        |   Isolate-weighted MAE (pp) |   80% interval coverage |   95% interval coverage |   Mean log score |
 |:----------------------------|:------------------------------------------------------------------------------------------------------------------|:--------------------------------|----------------------------:|------------------------:|------------------------:|-----------------:|
