@@ -15,7 +15,12 @@ statement). The human authors are fully accountable. Tick each item yourself.
 - [ ] Re-download EARS-Net (scripts/get_data.py) and confirm checksums; read the ECDC copyright notice (CC BY 4.0).
 - [ ] Spot-check at least 20 ESAC-Net consumption values in data/derived/esac_exposure_machine.csv against the ECDC
       report tables (source file/page columns are provided).
-- [ ] Confirm WHO GHO terms permit the use made of GLASS indicators; no raw WHO files are redistributed.
+- [ ] Confirm WHO GHO terms permit the use made of GLASS indicators and the archived subset data/derived/glass_panel_used.csv
+      (or remove it before public release and rely on get_data.py).
+- [ ] Note that per-country EARS-Net counts appear in results/runs/*/predictions.csv (ECDC CC BY 4.0; attribution given).
+- [ ] The simulated peer reviews in REVIEW/ were produced by AI subagents; decide whether to share them and describe
+      them accurately in any cover letter. Several protocol amendments were committed together with their results
+      (see experiments/PREREGISTRATION.md timing note); consider depositing the repository on Zenodo/OSF to time-stamp it.
 - [ ] Confirm with your institution whether a formal ethics exemption is needed for public aggregated data.
 
 ## Numbers and claims

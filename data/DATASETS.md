@@ -42,7 +42,9 @@ numbers in the manuscript come from `results/`.
 - Indicators: AMR_INFECT_MRSA (% MRSA among S. aureus BSI), AMR_INFECT_ECOLI (% 3GC-R among E. coli BSI;
   SDG 3.d.2), GLASSAMC_TC (total antibiotic consumption, DDD/1000/day). Years 2016–2024.
 - Access: GHO OData API https://ghoapi.azureedge.net/api/<code> (open). Terms: WHO copyright/licensing
-  (https://www.who.int/about/policies/publishing/copyright); we redistribute no raw GHO files.
+  (https://www.who.int/about/policies/publishing/copyright). Raw GHO files are not redistributed, but the subset of
+  rows used in the release run is archived in data/derived/glass_panel_used.csv (WHO attribution) because WHO revises
+  GHO data; the authors must confirm that WHO terms permit this.
 - Use: non-EU/EEA/UK countries only (independent of EARS-Net/ESAC-Net). After pre-registered restrictions:
   16 countries (MRSA) and 17 (3GC-R E. coli) with ≥ 4 usable years (2017–2023).
 - Known biases: percentages without denominators; heterogeneous laboratory capacity; consumption from

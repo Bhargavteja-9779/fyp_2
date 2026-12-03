@@ -45,9 +45,9 @@ The locked test period (2020–2024) and the WHO GLASS external set are evaluate
 
 | Source | Access | Licence | In Git? |
 |---|---|---|---|
-| EARS-Net, ECDC Surveillance Atlas dataset 2080 | `scripts/get_data.py` (REST API) | CC BY 4.0 | no (`data/raw/`, checksums in `data/checksums.sha256`) |
+| EARS-Net, ECDC Surveillance Atlas dataset 2080 | `scripts/get_data.py` (REST API) | CC BY 4.0 (ECDC attribution) | raw file no (`data/raw/`, checksum pinned); country-year counts R and N appear in `results/runs/*/predictions.csv` |
 | ESAC-Net consumption, ECDC annual reports | values transcribed from machine-readable report tables (`scripts/build_exposure.py`, provenance per value) | CC BY 4.0 (ECDC attribution) | yes, `data/derived/` |
-| WHO GLASS (GHO OData) | `scripts/get_data.py` | WHO terms | no |
+| WHO GLASS (GHO OData) | `scripts/get_data.py` | WHO terms (authors to confirm redistribution) | raw no; the rows used are archived in `data/derived/glass_panel_used.csv` because WHO revises GHO data |
 | GDP per capita, population (OWID / World Bank) | `scripts/get_data.py` | CC BY 4.0 | no |
 
 The ESAC-Net interactive database (Power BI) has no export; see `data/derived/ESAC_EXTRACTION_REPORT.md` for how

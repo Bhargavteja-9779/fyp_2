@@ -1,4 +1,4 @@
-Pathogen–antimicrobial,2030 target (%),Required β* (95% CI),Estimated β_cum (95% CI),P(β_cum ≥ β*),Total-consumption specifications: not supported / not determinable / supported,Largest implied change (%)
-MRSA,-15.0,1.09 (0.90 to 1.16),-1.97 (-3.08 to -0.86),0.00,10 / 6 / 0,-10.4
-"E. coli, 3GC-R",-10.0,0.65 (0.58 to 0.70),-0.99 (-1.74 to -0.24),0.00,14 / 2 / 0,-8.9
-"K. pneumoniae, carbapenem-R",-5.0,0.36 (0.28 to 0.47),3.27 (-0.97 to 7.51),0.77,0 / 13 / 3,-75.2
+Pathogen–antimicrobial,2030 target (%),Required β* (95% CI),Estimated β_cum (95% CI),P(β_cum ≥ β*),Total-consumption specifications (n=20): CI excludes β* / includes β* / supports β*,Implied change at largest total-consumption estimate (%)
+MRSA,-15.0,1.09 (0.90 to 1.16),-1.97 (-3.08 to -0.86),0.00,11 / 9 / 0,-7.2
+"E. coli, 3GC-R",-10.0,0.65 (0.58 to 0.70),-0.99 (-1.74 to -0.24),0.00,15 / 5 / 0,0.0
+"K. pneumoniae, carbapenem-R",-5.0,0.36 (0.28 to 0.47),3.27 (-0.97 to 7.51),0.77,0 / 17 / 3,-55.3

@@ -66,20 +66,22 @@ for p in ("MRSA", "3GCREC", "CRKP"):
     q, s = M[f"a1.required.{p}"], M[f"scenario.{p}.symmetric"]
     bb, mvt, nyf, pl, cm = (M[f"a4.bstar_boot.{p}"], M[f"a3.mv_total.{p}"], M[f"a3.noyearfe.{p}"],
                             M[f"a2.plain.{p}"], M[f"a2b.community.{p}"])
-    nd = mvt["n"] - mvt["n_not_supported"] - mvt["n_supported"]
+    sm = M[f"a6.summary.{p}"]
     rows.append({"Pathogen–antimicrobial": LABEL[p], "2030 target (%)": s["target_pct"],
                  "Required β* (95% CI)": ci(q["beta_star"], bb["bstar_lo"], bb["bstar_hi"]),
                  "Estimated β_cum (95% CI)": ci(q["beta_cum"], q["lo_t"], q["hi_t"]),
                  "P(β_cum ≥ β*)": f"{bb['p_reachable']:.2f}",
-                 "Total-consumption specifications: not supported / not determinable / supported": f"{mvt['n_not_supported']} / {nd} / {mvt['n_supported']}",
-                 "Largest implied change (%)": f"{pl['change_at_max_spec_pct']:.1f}"})
+                 "Total-consumption specifications (n=20): CI excludes β* / includes β* / supports β*": f"{sm['excluded']} / {sm['includes']} / {sm['supported']}",
+                 "Implied change at largest total-consumption estimate (%)": f"{sm['change_at_max_total_pct']:.1f}"})
     rows_s3.append({"Pathogen–antimicrobial": LABEL[p],
                     "Without year effects, β_cum (95% CI); verdict": ci(nyf["beta_cum"], nyf["lo"], nyf["hi"]) + f"; {nyf['verdict']}",
                     "23 countries, community consumption; verdict": ci(cm["beta_cum"], cm["lo"], cm["hi"]) + f"; {cm['verdict']}",
+                    "Excluding total-care/reimbursement countries, β_cum (95% CI)": ci(M[f"a1.excl_totalcare.{p}"]["est"], M[f"a1.excl_totalcare.{p}"]["lo"], M[f"a1.excl_totalcare.{p}"]["hi"]),
+                    "Refit 2005–2024 (uses test years), β_cum (95% CI)": ci(M[f"a1.scenario_extra.{p}"]["fullperiod_beta"], M[f"a1.scenario_extra.{p}"]["fullperiod_lo"], M[f"a1.scenario_extra.{p}"]["fullperiod_hi"]),
                     "Pre-registered scenario: implied change (%) (95% CI); verdict": ci(s["eu_change_pct"], s["lo_pct"], s["hi_pct"], 1) + f"; {s['verdict']}"})
 save(pd.DataFrame(rows), "table3_targets",
      "Table 3. Coefficient required for a 20% cut in total consumption to meet each 2030 target, compared with the estimated coefficient (20 countries, 2005–2019)",
-     "β*: value of β_cum at which a linear 20% fall in total consumption from 2019 to 2030 gives the target change in resistant BSI incidence (each country's fitted 2019 level held fixed; total BSI incidence assumed unaffected); 95% CI and P(β_cum ≥ β*) from 499 country-bootstrap replicates refitting both quantities. Estimated β_cum: primary model, cluster-robust t(19) CI. Verdicts: not supported = upper 95% bound below β*; supported = lower bound at or above β*; otherwise not determinable. Largest implied change: change in resistant BSI incidence implied by the largest β_cum among all specifications (negative = reduction). All analyses in this table are post hoc.")
+     "Total-consumption specifications: four estimators × two lag structures × two samples (16) and four long-difference estimators. β*: value of β_cum at which a linear 20% fall in total consumption from 2019 to 2030 gives the target change in resistant BSI incidence (each country's fitted 2019 level held fixed; total BSI incidence assumed unaffected); 95% CI and P(β_cum ≥ β*) from 499 country-bootstrap replicates refitting both quantities. Estimated β_cum: primary model, cluster-robust t(19) CI. Verdicts: not supported = upper 95% bound below β*; supported = lower bound at or above β*; otherwise not determinable. Implied change: change in resistant BSI incidence implied by the largest total-consumption β_cum (0 if that estimate is negative). P(β_cum ≥ β*) is the share of bootstrap replicates (0 means fewer than 1 in 499). All analyses in this table are post hoc.")
 save(pd.DataFrame(rows_s3), "tableS3_targets_alternative",
      "Table S3. Required-coefficient verdicts under alternative identification and samples, and the pre-registered scenario",
      "Pre-registered verdicts: coherent = upper bootstrap bound at or below target; incoherent = lower bound above target; else indeterminate.")

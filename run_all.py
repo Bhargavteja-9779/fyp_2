@@ -377,6 +377,9 @@ def exp_a1(mode, args, pairs, n_boot):
     d = run_dir("a1", cfg, 0)
     if os.path.exists(os.path.join(d, "DONE")) and args.resume:
         return
+    if not args.release or not args.reason:
+        print("[a1/a2] REFUSED: uses 2020-2024 outcomes; needs --release and --reason", flush=True)
+        return
     t0 = time.time()
     out = {}
     ears, cons = load_data(mode)
@@ -532,6 +535,9 @@ def exp_a2(mode, args, pairs, n_boot):
     cfg = {"exp": "a2", "mode": mode, "version": 1}
     d = run_dir("a2", cfg, 0)
     if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    if not args.release or not args.reason:
+        print("[a1/a2] REFUSED: uses 2020-2024 outcomes; needs --release and --reason", flush=True)
         return
     t0 = time.time()
     out = {}
