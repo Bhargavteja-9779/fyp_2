@@ -980,9 +980,151 @@ def exp_a7(mode, args, pairs, n_boot):
     print("[a7] done", json.dumps(out, default=float)[:3000], flush=True)
 
 
+def exp_a8(mode, args, pairs, n_boot):
+    """Amendment A8 (post hoc, after review cycle 2; committed before running; development data only)."""
+    import statsmodels.api as sm
+    from scipy import stats as sst
+
+    from amrtargets.data.load import ISO3_TO_ECDC
+    from amrtargets.data.load import ROOT as DROOT
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a8", "mode": mode, "version": 1}
+    d = run_dir("a8", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    dev = panel[panel["period"] == "dev"]
+    prim = ("MRSA", "3GCREC", "CRKP")
+    if mode == "full":
+        pop = pd.read_csv(os.path.join(DROOT, "data", "raw", "owid", "population.csv"))
+        pop = pop[pop["code"].isin(ISO3_TO_ECDC)].assign(country=lambda z: z["code"].map(ISO3_TO_ECDC))
+        pop = pop.set_index(["country", "year"])["population_historical"]
+    else:
+        pop = None
+
+    def glm_extra(df, extra):
+        X = RB._fe_design(df, DL_TERMS + extra)
+        res = sm.GLM((df["R"] / df["N"]).to_numpy(float), X, family=sm.families.Binomial(),
+                     var_weights=df["N"].to_numpy(float)).fit(scale="X2", cov_type="cluster",
+                                                             cov_kwds={"groups": pd.factorize(df["country"])[0]})
+        return res
+
+    nb = 499 if mode == "full" else 10
+    for p in prim:
+        df = dev[dev["pair"] == p].copy()
+        st = A.fe_fit(df, {}, DL_TERMS)
+        b = RB.required_beta(st, df, A.TARGETS[p])
+        G = df["country"].nunique()
+        lc = A.lincomb(st["res"], DL_TERMS)
+        # A8.1 testing intensity
+        if pop is not None:
+            df["ltest"] = np.log(1e5 * df["N"] / [pop.get((c, y), np.nan) for c, y in zip(df["country"], df["year"])])
+            dft = df.dropna(subset=["ltest"])
+            r = glm_extra(dft, ["ltest"])
+            li = A.lincomb(r, DL_TERMS)
+            ti = RB.t_inference(li["est"], li["se"], dft["country"].nunique())
+            out[f"testing.{p}"] = {**ti, "coef_ltest": float(r.params["ltest"]),
+                                   "verdict": "supported" if ti["lo"] >= b else ("excluded" if ti["hi"] < b else "not determinable")}
+        # A8.3 dynamic model
+        dd = df.sort_values(["country", "year"]).copy()
+        dd["yl"] = elogit(dd["R"], dd["N"])
+        dd["ylag"] = dd.groupby("country")["yl"].shift(1)
+        dd = dd[dd.groupby("country")["year"].diff() == 1].dropna(subset=["ylag"])
+
+        def lr(bd):
+            r_ = glm_extra(bd, ["ylag"])
+            rho = float(r_.params["ylag"])
+            return float(sum(r_.params[t] for t in DL_TERMS)) / (1 - rho), rho
+
+        est_lr, rho = lr(dd)
+        rng = np.random.default_rng(20261205)
+        cs = dd["country"].unique()
+        gg = {c: g for c, g in dd.groupby("country")}
+        bs = []
+        for _ in range(nb):
+            pick = rng.choice(cs, len(cs))
+            bd = pd.concat([gg[c].assign(country=f"{c}#{i}") for i, c in enumerate(pick)], ignore_index=True)
+            try:
+                bs.append(lr(bd)[0])
+            except Exception:
+                pass
+        bs = np.array(bs, float)
+        bs = bs[np.isfinite(bs)]
+        out[f"dynamic.{p}"] = {"rho": rho, "beta_lr": est_lr, "lo": float(np.percentile(bs, 2.5)),
+                               "hi": float(np.percentile(bs, 97.5)), "n_boot": int(len(bs))}
+        # A8.2 reverse causation
+        if p in ("MRSA", "3GCREC"):
+            rc = df.sort_values(["country", "year"]).copy()
+            g = rc.groupby("country")
+            rc["dx"] = g["x"].diff()
+            rc["yl"] = elogit(rc["R"], rc["N"])
+            rc["ylag"] = rc.groupby("country")["yl"].shift(1)
+            rc = rc[g["year"].diff() == 1].dropna(subset=["dx", "ylag"])
+            r = RB.fit_linear_twfe(rc, "dx", ["ylag"])
+            out[f"reverse.{p}"] = {k: r[k] for k in ("est", "lo", "hi", "p", "G", "n")}
+        # A8.4 beta* variants
+        bv = {"primary": b}
+        for y0 in (2005, 2010):
+            cc = set(df[df["year"] == y0]["country"]) & set(df[df["year"] == 2019]["country"])
+            sub = df[df["country"].isin(cc)]
+            if len(cc) >= 5:
+                s2 = A.fe_fit(sub, {}, DL_TERMS)
+                bv[f"longdiff_sample_{y0}"] = RB.required_beta(s2, sub, A.TARGETS[p])
+                bv[f"longdiff_sample_{y0}_n"] = len(cc)
+        coefs = np.array([st["res"].params[t] for t in DL_TERMS])
+        shares = coefs / coefs.sum()
+        bv["lag_profile_shares"] = shares.tolist()
+        bv["lag_profile"] = RB.required_beta(st, df, A.TARGETS[p], lag_shares=shares)
+        r3 = df[df["year"].between(2017, 2019)].groupby("country")["R"].mean()
+        bv["weights_2017_2019"] = RB.required_beta(st, df, A.TARGETS[p], weights=r3)
+        out[f"bstar_variants.{p}"] = bv
+        # A8.5 precision
+        q = sst.t.ppf(0.975, G - 1) + sst.t.ppf(0.80, G - 1)
+        out[f"mde.{p}"] = {"se": lc["se"], "mde": float(q * lc["se"]), "G": int(G),
+                           "excluded_if_est_below": float(b - sst.t.ppf(0.975, G - 1) * lc["se"]),
+                           "supported_if_est_above": float(b + sst.t.ppf(0.975, G - 1) * lc["se"])}
+    # A8.5 MDE by estimator class from the multiverse
+    mv = pd.read_csv(os.path.join(DROOT, "results", "multiverse_specs.csv")).dropna(subset=["est"])
+    mv = mv[mv["exposure"] == "J01_total"]
+    out["mde_by_estimator"] = {f"{p}.{e}": float(np.median(g["se"]) * (sst.t.ppf(0.975, 19) + sst.t.ppf(0.80, 19)))
+                               for (p, e), g in mv.groupby(["pair", "estimator"])}
+    # A8.6 specification-curve permutation test (total J01 specifications in the multiverse grid)
+    specs = [(est, lags) for est in ("fe_w", "fe_uw", "fe_trend", "fd") for lags in (["x", "x_l1"], DL_TERMS)]
+    nperm = 199 if mode == "full" else 5
+    for p in prim:
+        df = dev[dev["pair"] == p]
+        obs = float(np.median([RB.fit_spec(df, l_, e_)["est"] for e_, l_ in specs]))
+        rng = np.random.default_rng(20261206)
+        cs = sorted(df["country"].unique())
+        xcols = ["x", "x_l1", "x_l2"]
+        xs = {c: df[df["country"] == c].set_index("year")[xcols] for c in cs}
+        null = []
+        for _ in range(nperm):
+            perm = dict(zip(cs, rng.permutation(cs)))
+            parts = []
+            for c in cs:
+                g = df[df["country"] == c].drop(columns=xcols).set_index("year")
+                g = g.join(xs[perm[c]], how="inner").reset_index()
+                parts.append(g)
+            pd_ = pd.concat(parts, ignore_index=True)
+            try:
+                null.append(float(np.median([RB.fit_spec(pd_, l_, e_)["est"] for e_, l_ in specs])))
+            except Exception:
+                pass
+        null = np.array(null)
+        out[f"speccurve_perm.{p}"] = {"median_obs": obs, "n_perm": int(len(null)),
+                                      "p_two_sided": float((np.sum(np.abs(null) >= abs(obs)) + 1) / (len(null) + 1))}
+    save_run(d, cfg, out, None, [], t0)
+    print("[a8] done", json.dumps(out, default=float)[:3000], flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8}
 
 
 def main():

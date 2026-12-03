@@ -24,7 +24,7 @@ def t_inference(est, se, G):
 
 # ------------------------------------------------------------------ A1.1 required coefficient
 def eu_change_for_beta(st, df, beta, cons_change=-0.20, weights="isolates", base_year=2019, end_year=2030,
-                       path="linear"):
+                       path="linear", lag_shares=None):
     """EU change implied by a cumulative coefficient `beta` spread equally over the model's lag terms: each country's
     fitted 2019 linear predictor is held fixed and beta x (mean change in log consumption over the lag years) is
     added. path='linear' (pre-registered) or 'immediate' (sustained cut from base_year+1). weights: 'isolates'
@@ -38,7 +38,10 @@ def eu_change_for_beta(st, df, beta, cons_change=-0.20, weights="isolates", base
             return np.log(1 + cons_change)
         return np.log(1 + cons_change * (y - base_year) / (end_year - base_year))
 
-    d = float(np.mean([frac(end_year - lag) for lag in range(L)]))
+    if lag_shares is None:  # equal spreading over lags (primary)
+        d = float(np.mean([frac(end_year - lag) for lag in range(L)]))
+    else:  # A8.4(ii): estimated lag profile, shares sum to one
+        d = float(sum(s * frac(end_year - lag) for lag, s in enumerate(lag_shares)))
     num = den = 0.0
     for _, r in base.iterrows():
         eta0 = p["const"] + p.get(f"c_{r['country']}", 0.0) + st["yeff"].get(base_year, 0.0) + sum(p[t] * r[t] for t in st["terms"])
