@@ -1,8 +1,8 @@
 Step,"Estimate (95% CI, t)",Countries,Country-years
-"S0 their spec: %R ~ DDD, TWFE, OLS, 2013-2023",0.369 (-0.119 to 0.857),30,297
-S1 + years 2005-2019,0.147 (-0.542 to 0.837),29,349
-"S2 + primary sample (lags available, >=8 dev years)",-0.439 (-1.097 to 0.220),20,269
-S3 + logit outcome,-0.029 (-0.083 to 0.026),20,269
-S4 + log exposure,-0.949 (-2.214 to 0.316),20,269
-S5 + lags 0-2,-1.171 (-2.712 to 0.370),20,269
-S6 + binomial weights (primary model),-1.971 (-3.080 to -0.862),20,269
+"S0* their model: ln %R ~ ln DDD, TWFE, OLS, EU countries, 2013-2023",0.322 (-0.336 to 0.981),27,271
+S0*b balanced countries (all 11 years),0.363 (-0.298 to 1.025),20,220
+S1 + years 2005-2019,-0.141 (-0.893 to 0.611),26,319
+S2 + primary sample (20 countries),-0.771 (-1.940 to 0.397),20,269
+S3 + logit outcome,-0.949 (-2.214 to 0.316),20,269
+S4 + lags 0-2,-1.171 (-2.712 to 0.370),20,269
+S5 + binomial weights (primary model),-1.971 (-3.080 to -0.862),20,269

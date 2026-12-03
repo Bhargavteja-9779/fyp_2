@@ -49,39 +49,46 @@ for p in ORDER:
     c = M.get(f"sens.{cl[0]}.{p}") if cl else None
     g = M.get(f"glass.{p}")
     rows.append({"Pathogen–antimicrobial": LABEL[p],
-                 "Total J01, β_cum (95% CI, cluster-robust)": ci(a["beta_cum"], a["lo"], a["hi"]),
-                 "Bootstrap 95% CI": f"{a['boot_lo']:.2f} to {a['boot_hi']:.2f}",
-                 "Holm-adjusted p": a.get("p_holm_beta_cum", "exploratory"),
+                 "Total J01, β_cum (95% CI, cluster bootstrap)": ci(a["beta_cum"], a["boot_lo"], a["boot_hi"]),
+                 "Cluster-robust t(G−1) 95% CI": f"{a['lo']:.2f} to {a['hi']:.2f}",
+                 "Holm-adjusted p (two-sided)": f"{a['p_holm_t']:.3f}" if "p_holm_t" in a and p in ("MRSA", "3GCREC", "CRKP") else "exploratory",
+                 "Asymmetry test β+ = β−: p (Holm)": (f"{a['asym_p']:.2f} ({a['p_holm_asymmetry']:.2f})" if p in ("MRSA", "3GCREC", "CRKP") else f"{a['asym_p']:.2f}") if "asym_p" in a else "",
                  "Increases, β+": ci(a["beta_pos"], a["beta_pos_lo"], a["beta_pos_hi"]),
                  "Decreases, β−": ci(a["beta_neg"], a["beta_neg_lo"], a["beta_neg_hi"]),
                  "Class-specific exposure (class): β_cum": (f"{cl[1]}: " + ci(c["beta_cum"], c["lo"], c["hi"])) if c and "beta_cum" in c else "",
                  "Non-EU GLASS, β_cum": ci(g["beta_cum"], g["lo"], g["hi"]) if g else ""})
 save(pd.DataFrame(rows), "table2_associations",
      "Table 2. Within-country associations between log antibiotic consumption and log-odds of resistance, development period 2005–2019",
-     "β_cum: cumulative coefficient over lags 0–2 (EU) or 0–1 (GLASS); 95% CIs cluster-robust with t(G−1); bootstrap: 1 999 country-cluster replicates. Holm-adjusted p for the three target combinations only. β+ and β−: responses to cumulative rises and falls (exploratory, weakly identified). Class-specific exposures use 26–27 countries, 2009–2022 (exploratory).")
+     "β_cum: cumulative coefficient over lags 0–2 (EU) or 0–1 (GLASS). Primary interval: percentile interval from 1 999 country-cluster bootstrap replicates, as the protocol specifies; cluster-robust intervals use a t distribution with G − 1 degrees of freedom. Holm-adjusted two-sided p (t reference) for the three target combinations only; the protocol hypothesis was a positive β_cum. β+ and β−: responses to cumulative rises and falls; the protocol-specified Wald test of β+ = β− is reported with Holm adjustment over the three target combinations (the comparison is weakly identified because the partial sums trend within countries). Class-specific exposures use 26–27 countries, 2009–2022 (exploratory).")
 
-# Table 3 - required coefficient vs evidence (post hoc Amendments A1-A4)
+# Table 3 - required coefficient vs evidence (post hoc Amendments A1-A8)
 rows, rows_s3 = [], []
 for p in ("MRSA", "3GCREC", "CRKP"):
     q, s = M[f"a1.required.{p}"], M[f"scenario.{p}.symmetric"]
-    bb, mvt, nyf, pl, cm = (M[f"a4.bstar_boot.{p}"], M[f"a3.mv_total.{p}"], M[f"a3.noyearfe.{p}"],
-                            M[f"a2.plain.{p}"], M[f"a2b.community.{p}"])
-    sm = M[f"a6.summary.{p}"]
+    bb, nyf, cm = M[f"a4.bstar_boot.{p}"], M[f"a3.noyearfe.{p}"], M[f"a2b.community.{p}"]
+    pb, gs, md, sc = M[f"a7.primary_boot.{p}"], M[f"a7.gstar.{p}"], M[f"a8.mde.{p}"], M[f"a8.speccurve_perm.{p}"]
+    ty = M["a7.tally_2x2"][p]
+
+    def tl(c):
+        v = ty[c]
+        return f"{v['excluded']} / {v['not determinable']} / {v['supported']}"
     rows.append({"Pathogen–antimicrobial": LABEL[p], "2030 target (%)": s["target_pct"],
                  "Required β* (95% CI)": ci(q["beta_star"], bb["bstar_lo"], bb["bstar_hi"]),
-                 "Estimated β_cum (95% CI)": ci(q["beta_cum"], q["lo_t"], q["hi_t"]),
-                 "P(β_cum ≥ β*)": f"{bb['p_reachable']:.2f}",
-                 "Total-consumption specifications (n=20): CI excludes β* / includes β* / supports β*": f"{sm['excluded']} / {sm['includes']} / {sm['supported']}",
-                 "Implied change at largest total-consumption estimate (%)": f"{sm['change_at_max_total_pct']:.1f}"})
+                 "Estimated β_cum (bootstrap 95% CI); verdict": ci(pb["beta_cum"], pb["lo"], pb["hi"]) + f"; {pb['verdict'].replace('excluded', 'not supported')}",
+                 "Effective clusters G* (of 20)": f"{gs['G_star']:.1f}",
+                 "Levels: weighted; unweighted": "W " + tl("levels_weighted") + "; U " + tl("levels_unweighted"),
+                 "Differences: weighted; unweighted": "W " + tl("differences_weighted") + "; U " + tl("differences_unweighted"),
+                 "Specification-curve permutation p": f"{sc['p_two_sided']:.2f}"})
     rows_s3.append({"Pathogen–antimicrobial": LABEL[p],
                     "Without year effects, β_cum (95% CI); verdict": ci(nyf["beta_cum"], nyf["lo"], nyf["hi"]) + f"; {nyf['verdict']}",
                     "23 countries, community consumption; verdict": ci(cm["beta_cum"], cm["lo"], cm["hi"]) + f"; {cm['verdict']}",
                     "Excluding total-care/reimbursement countries, β_cum (95% CI)": ci(M[f"a1.excl_totalcare.{p}"]["est"], M[f"a1.excl_totalcare.{p}"]["lo"], M[f"a1.excl_totalcare.{p}"]["hi"]),
                     "Refit 2005–2024 (uses test years), β_cum (95% CI)": ci(M[f"a1.scenario_extra.{p}"]["fullperiod_beta"], M[f"a1.scenario_extra.{p}"]["fullperiod_lo"], M[f"a1.scenario_extra.{p}"]["fullperiod_hi"]),
-                    "Pre-registered scenario: implied change (%) (95% CI); verdict": ci(s["eu_change_pct"], s["lo_pct"], s["hi_pct"], 1) + f"; {s['verdict']}"})
+                    "Share of bootstrap replicates with β_cum ≥ β*": f"{bb['p_reachable']:.2f}",
+                    "Protocol-specified scenario: implied change (%) (95% CI); verdict": ci(s["eu_change_pct"], s["lo_pct"], s["hi_pct"], 1) + f"; {s['verdict']}"})
 save(pd.DataFrame(rows), "table3_targets",
-     "Table 3. Coefficient required for a 20% cut in total consumption to meet each 2030 target, compared with the estimated coefficient (20 countries, 2005–2019)",
-     "Total-consumption specifications: four estimators × two lag structures × two samples (16) and four long-difference estimators. β*: value of β_cum at which a linear 20% fall in total consumption from 2019 to 2030 gives the target change in resistant BSI incidence (each country's fitted 2019 level held fixed; total BSI incidence assumed unaffected); 95% CI and P(β_cum ≥ β*) from 499 country-bootstrap replicates refitting both quantities. Estimated β_cum: primary model, cluster-robust t(19) CI. Verdicts: not supported = upper 95% bound below β*; supported = lower bound at or above β*; otherwise not determinable. Implied change: change in resistant BSI incidence implied by the largest total-consumption β_cum (0 if that estimate is negative). P(β_cum ≥ β*) is the share of bootstrap replicates (0 means fewer than 1 in 499). All analyses in this table are post hoc.")
+     "Table 3. Coefficient required for a 20% cut in total consumption to meet each 2030 target, compared with the estimated coefficient (20 countries, 2005–2019; post hoc)",
+     "β*: value of β_cum at which a linear 20% fall in total consumption from 2019 to 2030 gives the target change in resistant BSI incidence, relative to no cut (each country's fitted 2019 level held fixed; total BSI incidence assumed unaffected); 95% CI from 499 country-bootstrap replicates. Verdicts compare the 95% interval with β*: not supported = upper bound below β*; supported = lower bound at or above β*; otherwise not determinable. Primary-model interval: country-cluster bootstrap (protocol). Effective clusters: Carter–Schnepel–Steigerwald G*. Specification columns: W, weighted; U, unweighted; counts of specifications whose t(G−1) interval is below β* (not supported) / includes β* / is at or above β* (supported) (total consumption, primary sample, lags 0–1 and 0–2; levels: fixed-effects binomial models, weighted by isolates or unweighted; differences: first, 3-year and 5-year differences of the empirical logit, inverse-variance weighted or unweighted). Specification-curve permutation p: two-sided test of the median β_cum across eight total-consumption specifications against 199 permutations of consumption series between countries (tests β_cum = 0, not β*).")
 save(pd.DataFrame(rows_s3), "tableS3_targets_alternative",
      "Table S3. Required-coefficient verdicts under alternative identification and samples, and the pre-registered scenario",
      "Pre-registered verdicts: coherent = upper bootstrap bound at or below target; incoherent = lower bound above target; else indeterminate.")
@@ -108,11 +115,53 @@ save(pd.DataFrame(rows), "table4_locked_test", notes="MAE: mean absolute error o
 # Supplementary - reconciliation with Toprak Tuncer 2026
 rows = []
 for i in range(7):
-    v = M.get(f"a1.reconcile.S{i}")
+    v = M.get(f"a9.reconcile.S{i}")
     if v:
         rows.append({"Step": v["label"], "Estimate (95% CI, t)": ci(v["est"], v["lo"], v["hi"], 3), "Countries": v["G"], "Country-years": v["n"]})
 save(pd.DataFrame(rows), "tableS2_reconciliation",
-     "Table S2. MRSA: from the specification of Toprak Tuncer et al. (2026) to the primary specification, one change at a time (post hoc)")
+     "Table S2. MRSA: from the specification of Toprak Tuncer et al. (2026) to the primary specification, one change at a time (post hoc; Amendment A9)",
+     "S0*: log of the MRSA percentage on log total consumption with country and year effects (their model without their four covariates and with our consumption series); EU countries only. Intervals: cluster-robust, t(G−1). Uses 2020–2023 outcomes (logged). An earlier version of this table started from a linear specification that misdescribed the published model.")
+
+# Supplementary - A7/A8 robustness (post hoc)
+rows = []
+for p in ("MRSA", "3GCREC", "CRKP"):
+    def add(name, v, est="est"):
+        rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": name,
+                     "β_cum (95% CI)": ci(v[est], v["lo"], v["hi"]), "Verdict vs β*": v.get("verdict", "").replace("excluded", "not supported")})
+    add("Weights capped at 1 000 isolates per country-year", M[f"a7.cap1000.{p}"])
+    add("Years after a two-fold change in isolate counts dropped", M[f"a7.drop_steps.{p}"])
+    add("Adjusted for testing intensity (isolates per 100 000)", M[f"a8.testing.{p}"])
+    dy = M[f"a8.dynamic.{p}"]
+    rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": f"Dynamic model, long-run coefficient (ρ = {dy['rho']:.2f})",
+                 "β_cum (95% CI)": ci(dy["beta_lr"], dy["lo"], dy["hi"]), "Verdict vs β*": ""})
+    for y0 in (2010, 2012):
+        sub = pd.read_csv(os.path.join(ROOT, "results", "a7_specs.csv"))
+        for est, lab in (("fe_w", "isolate weights"), ("fe_sqrtw", "√isolate weights"), ("fe_uw", "unweighted"), ("fe_tw", "target weights")):
+            r_ = sub[(sub["block"] == "A7.3") & (sub["pair"] == p) & (sub["estimator"] == est) & (sub["start"] == y0)].iloc[0]
+            rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": f"Start {y0}, {lab}",
+                         "β_cum (95% CI)": ci(r_["est"], r_["lo"], r_["hi"]), "Verdict vs β*": r_["verdict"].replace("excluded", "not supported")})
+    if p in ("MRSA", "3GCREC"):
+        add("Community consumption, primary rows", M[f"a7.community_matched.{p}"])
+        add("Community consumption, 23 countries", M[f"a7.community_all.{p}"])
+        rv = M[f"a8.reverse.{p}"]
+        rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": "Reverse direction: lagged resistance → change in log consumption",
+                     "β_cum (95% CI)": ci(rv["est"], rv["lo"], rv["hi"], 3), "Verdict vs β*": ""})
+    else:
+        for lab in ("informative", "excl_EL", "excl_IT", "excl_EL_IT"):
+            v = M[f"a7.crkp.{lab}"]
+            add({"informative": f"Countries with ≥ 2% resistance in any year (n = {v['G']})", "excl_EL": "Excluding Greece",
+                 "excl_IT": "Excluding Italy", "excl_EL_IT": "Excluding Greece and Italy"}[lab], v)
+    bv = M[f"a8.bstar_variants.{p}"]
+    rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": "β* variants: primary; long-difference samples 2005/2010; estimated lag profile; 2017–2019 weights",
+                 "β_cum (95% CI)": f"{bv['primary']:.2f}; {bv['longdiff_sample_2005']:.2f}/{bv['longdiff_sample_2010']:.2f}; {bv['lag_profile']:.2f}; {bv['weights_2017_2019']:.2f}",
+                 "Verdict vs β*": ""})
+    md = M[f"a8.mde.{p}"]
+    rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": "Minimum detectable β_cum (80% power, primary model); verdict thresholds",
+                 "β_cum (95% CI)": f"{md['mde']:.2f}; not supported if estimate < {md['excluded_if_est_below']:.2f}, supported if > {md['supported_if_est_above']:.2f}",
+                 "Verdict vs β*": ""})
+save(pd.DataFrame(rows), "tableS4_robustness_A7_A8",
+     "Table S4. Additional robustness analyses added after the second round of AI-assisted self-critique (post hoc; Amendments A7 and A8; development period 2005–2019)",
+     "Intervals cluster-robust with t(G−1) unless stated; the dynamic model uses a 499-replicate country bootstrap. Verdict: comparison of the interval with the primary β*. Target weights: each country's total weight proportional to its 2019 resistant isolates. Reverse-direction row: coefficient on the lagged resistance logit (not a β_cum).")
 
 # Supplementary - sensitivity
 rows = []

@@ -74,8 +74,8 @@ fig, ax = plt.subplots(figsize=(134 * MM, 105 * MM))
 ys = np.arange(len(pairs))[::-1]
 for y, p in zip(ys, pairs):
     a = M[f"assoc.{p}"]
-    ax.errorbar(a["beta_cum"], y + 0.22, xerr=[[a["beta_cum"] - a.get("lo_t", a["lo"])], [a.get("hi_t", a["hi"]) - a["beta_cum"]]], fmt="o",
-                color=C1, ms=5, capsize=0, lw=1.5, label="Total J01, EU (cluster-robust 95% CI, t with G−1 df)" if y == ys[0] else None)
+    ax.errorbar(a["beta_cum"], y + 0.22, xerr=[[a["beta_cum"] - a["boot_lo"]], [a["boot_hi"] - a["beta_cum"]]], fmt="o",
+                color=C1, ms=5, capsize=0, lw=1.5, label="Total J01, EU (cluster bootstrap 95% CI)" if y == ys[0] else None)
     c = M.get(f"sens.{CLASS[p]}.{p}") if p in CLASS else None
     if c and "beta_cum" in c:
         ax.errorbar(c["beta_cum"], y, xerr=[[c["beta_cum"] - c["lo"]], [c["hi"] - c["beta_cum"]]], fmt="s", color=C2, ms=5,

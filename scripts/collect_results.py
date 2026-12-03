@@ -172,7 +172,7 @@ def main():
             dlt = g["beta_cum"] - e["beta_cum"]
             se = float(np.sqrt(se_g ** 2 + se_e ** 2))
             M[f"glass_minus_eu.{p}"] = {"diff": r(dlt), "lo": r(dlt - 1.96 * se), "hi": r(dlt + 1.96 * se)}
-    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8"):
+    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8", "a9"):
         for cfg, m, d in runs(exp_name):
             for k, v in m.items():
                 if isinstance(v, dict) and k not in ("longdiff",):
@@ -181,6 +181,18 @@ def main():
                             M[f"{exp_name}.{k}.{kk}"] = {a: (r(b, 3) if isinstance(b, float) else b) for a, b in vv.items()}
                     else:
                         M[f"{exp_name}.{k}"] = {a: (r(b, 4) if isinstance(b, float) else b) for a, b in v.items()}
+    # A9: corrected reconciliation steps, flattened with labels; A7 specification rows
+    if "a9.reconcile" in M:
+        for i, (k, v) in enumerate(M.pop("a9.reconcile").items()):
+            M[f"a9.reconcile.S{i}"] = {"label": k, **{kk: r(vv, 3) for kk, vv in v.items() if kk in ("est", "lo", "hi", "p")},
+                                       "G": v["G"], "n": v["n"]}
+    if "a7.tally_2x2" in M:
+        for p_, cl in M["a7.tally_2x2"].items():
+            for c_, v in cl.items():
+                v["nd"] = v["not determinable"]
+    for cfg, m, d in runs("a7"):
+        import shutil
+        shutil.copy(os.path.join(d, "predictions.csv"), os.path.join(R, "a7_specs.csv"))
     # t(G-1) inference for primary tests
     from scipy import stats as _st
     for p in ("MRSA", "3GCREC", "CRKP"):

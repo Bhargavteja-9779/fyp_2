@@ -1,0 +1,53 @@
+Pathogen–antimicrobial,Analysis,β_cum (95% CI),Verdict vs β*
+MRSA,Weights capped at 1 000 isolates per country-year,-1.57 (-2.75 to -0.39),not supported
+MRSA,Years after a two-fold change in isolate counts dropped,-1.86 (-3.15 to -0.56),not supported
+MRSA,Adjusted for testing intensity (isolates per 100 000),-1.81 (-2.88 to -0.74),not supported
+MRSA,"Dynamic model, long-run coefficient (ρ = 0.55)",-1.91 (-3.08 to -0.33),
+MRSA,"Start 2010, isolate weights",-1.51 (-2.64 to -0.38),not supported
+MRSA,"Start 2010, √isolate weights",-0.82 (-1.95 to 0.30),not supported
+MRSA,"Start 2010, unweighted",-0.16 (-1.37 to 1.05),not supported
+MRSA,"Start 2010, target weights",-1.88 (-2.59 to -1.17),not supported
+MRSA,"Start 2012, isolate weights",-1.55 (-2.89 to -0.22),not supported
+MRSA,"Start 2012, √isolate weights",-0.79 (-2.33 to 0.76),not supported
+MRSA,"Start 2012, unweighted",-0.01 (-1.61 to 1.58),not determinable
+MRSA,"Start 2012, target weights",-2.03 (-2.81 to -1.24),not supported
+MRSA,"Community consumption, primary rows",-2.44 (-3.53 to -1.35),not supported
+MRSA,"Community consumption, 23 countries",-1.42 (-4.83 to 1.99),not determinable
+MRSA,Reverse direction: lagged resistance → change in log consumption,-0.006 (-0.022 to 0.011),
+MRSA,β* variants: primary; long-difference samples 2005/2010; estimated lag profile; 2017–2019 weights,1.09; 0.92/0.92; 1.10; 1.08,
+MRSA,"Minimum detectable β_cum (80% power, primary model); verdict thresholds","1.56; not supported if estimate < -0.02, supported if > 2.20",
+"E. coli, 3GC-R",Weights capped at 1 000 isolates per country-year,-0.95 (-1.70 to -0.21),not supported
+"E. coli, 3GC-R",Years after a two-fold change in isolate counts dropped,-1.13 (-1.90 to -0.36),not supported
+"E. coli, 3GC-R",Adjusted for testing intensity (isolates per 100 000),-1.10 (-1.85 to -0.34),not supported
+"E. coli, 3GC-R","Dynamic model, long-run coefficient (ρ = 0.47)",-0.92 (-1.82 to -0.21),
+"E. coli, 3GC-R","Start 2010, isolate weights",-0.71 (-1.73 to 0.32),not supported
+"E. coli, 3GC-R","Start 2010, √isolate weights",-0.31 (-1.10 to 0.48),not supported
+"E. coli, 3GC-R","Start 2010, unweighted",-0.12 (-0.85 to 0.61),not supported
+"E. coli, 3GC-R","Start 2010, target weights",-0.29 (-0.99 to 0.41),not supported
+"E. coli, 3GC-R","Start 2012, isolate weights",-0.63 (-1.63 to 0.36),not supported
+"E. coli, 3GC-R","Start 2012, √isolate weights",-0.26 (-1.10 to 0.58),not supported
+"E. coli, 3GC-R","Start 2012, unweighted",-0.20 (-1.31 to 0.90),not determinable
+"E. coli, 3GC-R","Start 2012, target weights",-0.27 (-1.00 to 0.47),not supported
+"E. coli, 3GC-R","Community consumption, primary rows",-0.95 (-1.73 to -0.17),not supported
+"E. coli, 3GC-R","Community consumption, 23 countries",-0.62 (-1.23 to -0.00),not supported
+"E. coli, 3GC-R",Reverse direction: lagged resistance → change in log consumption,0.010 (-0.020 to 0.040),
+"E. coli, 3GC-R",β* variants: primary; long-difference samples 2005/2010; estimated lag profile; 2017–2019 weights,0.65; 0.59/0.59; 0.69; 0.64,
+"E. coli, 3GC-R","Minimum detectable β_cum (80% power, primary model); verdict thresholds","1.06; not supported if estimate < -0.10, supported if > 1.40",
+"K. pneumoniae, carbapenem-R",Weights capped at 1 000 isolates per country-year,2.38 (-2.05 to 6.80),not determinable
+"K. pneumoniae, carbapenem-R",Years after a two-fold change in isolate counts dropped,0.98 (-3.10 to 5.06),not determinable
+"K. pneumoniae, carbapenem-R",Adjusted for testing intensity (isolates per 100 000),4.21 (-0.36 to 8.79),not determinable
+"K. pneumoniae, carbapenem-R","Dynamic model, long-run coefficient (ρ = 0.58)",2.07 (-8.99 to 11.18),
+"K. pneumoniae, carbapenem-R","Start 2010, isolate weights",3.33 (-1.10 to 7.76),not determinable
+"K. pneumoniae, carbapenem-R","Start 2010, √isolate weights",3.44 (-1.79 to 8.66),not determinable
+"K. pneumoniae, carbapenem-R","Start 2010, unweighted",4.27 (-1.87 to 10.42),not determinable
+"K. pneumoniae, carbapenem-R","Start 2010, target weights",5.24 (-0.03 to 10.52),not determinable
+"K. pneumoniae, carbapenem-R","Start 2012, isolate weights",3.24 (-1.33 to 7.82),not determinable
+"K. pneumoniae, carbapenem-R","Start 2012, √isolate weights",3.11 (-2.36 to 8.58),not determinable
+"K. pneumoniae, carbapenem-R","Start 2012, unweighted",3.36 (-3.59 to 10.31),not determinable
+"K. pneumoniae, carbapenem-R","Start 2012, target weights",4.47 (-0.67 to 9.61),not determinable
+"K. pneumoniae, carbapenem-R",Countries with ≥ 2% resistance in any year (n = 11),3.27 (-1.71 to 8.24),not determinable
+"K. pneumoniae, carbapenem-R",Excluding Greece,8.79 (6.58 to 11.00),supported
+"K. pneumoniae, carbapenem-R",Excluding Italy,-1.72 (-9.12 to 5.68),not determinable
+"K. pneumoniae, carbapenem-R",Excluding Greece and Italy,3.37 (-3.16 to 9.90),not determinable
+"K. pneumoniae, carbapenem-R",β* variants: primary; long-difference samples 2005/2010; estimated lag profile; 2017–2019 weights,0.36; 0.46/0.42; 0.35; 0.41,
+"K. pneumoniae, carbapenem-R","Minimum detectable β_cum (80% power, primary model); verdict thresholds","5.98; not supported if estimate < -3.88, supported if > 4.59",
