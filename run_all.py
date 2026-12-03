@@ -1243,9 +1243,54 @@ def exp_a11(mode, args, pairs, n_boot):
     print("[a11] done", json.dumps(out, default=float), flush=True)
 
 
+def exp_a12(mode, args, pairs, n_boot):
+    """Amendment A12 (post hoc): per-year MAE and paired differences vs persistence from released predictions."""
+    import glob as _g
+    cfg = {"exp": "a12", "mode": mode, "version": 1}
+    d = run_dir("a12", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    if not args.release or not args.reason:
+        print("[a12] REFUSED: reads 2020-2024 outcomes; needs --release and --reason", flush=True)
+        return
+    t0 = time.time()
+    log_test_access("a12_peryear", "Amendment A12 per-year MAE and paired differences vs persistence (released predictions)", mode)
+    out, rows = {}, []
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        preds = {}
+        for mod in ("M0", "M1", "M2", "M3", "M4", "M5", "M6"):
+            c = {"exp": "release_test", "mode": mode, "pair": p, "model": mod}
+            base = os.path.dirname(run_dir("release_test", c, 0))
+            fs = sorted(_g.glob(os.path.join(base, "seed_*", "predictions.csv")))
+            if not fs:
+                continue
+            dd = pd.concat([pd.read_csv(f) for f in fs]).groupby(["country", "year"], as_index=False)["abs_err_pp"].mean()
+            preds[mod] = dd
+        if "M0" not in preds:
+            continue
+        for mod, dd in preds.items():
+            for y, g in dd.groupby("year"):
+                rows.append({"pair": p, "model": mod, "year": int(y), "mae_pp": float(g["abs_err_pp"].mean()), "n": int(len(g))})
+            if mod == "M0":
+                continue
+            for lab, yrs in (("all", range(2020, 2025)), ("2022_2024", range(2022, 2025))):
+                j = dd.merge(preds["M0"], on=["country", "year"], suffixes=("_m", "_0"))
+                j = j[j["year"].isin(yrs)]
+                j["diff"] = j["abs_err_pp_m"] - j["abs_err_pp_0"]
+                rng = np.random.default_rng(20261208)
+                cs = j["country"].unique()
+                gg = {c_: x["diff"].to_numpy() for c_, x in j.groupby("country")}
+                nb = 1999 if mode == "full" else 50
+                bs = [np.mean(np.concatenate([gg[c_] for c_ in rng.choice(cs, len(cs))])) for _ in range(nb)]
+                out[f"vs_M0.{p}.{mod}.{lab}"] = {"diff_pp": float(j["diff"].mean()), "lo": float(np.percentile(bs, 2.5)),
+                                                 "hi": float(np.percentile(bs, 97.5)), "n": int(len(j))}
+    save_run(d, cfg, out, pd.DataFrame(rows), [], t0)
+    print("[a12] done", json.dumps(out, default=float)[:2500], flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11, "a12": exp_a12}
 
 
 def main():
