@@ -1190,9 +1190,62 @@ def exp_a10(mode, args, pairs, n_boot):
     print("[a10] done", json.dumps(out, default=float), flush=True)
 
 
+def exp_a11(mode, args, pairs, n_boot):
+    """Amendment A11 (post hoc, after R20; committed before running; development data only)."""
+    from scipy import stats as sst
+
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a11", "mode": mode, "version": 1}
+    d = run_dir("a11", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    dev = panel[panel["period"] == "dev"]
+
+    def verdict(lo, hi, b):
+        return "supported" if lo >= b else ("excluded" if hi < b else "not determinable")
+
+    big = "IT" if mode == "full" else None
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = dev[dev["pair"] == p]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        b = RB.required_beta(st, df, A.TARGETS[p])
+        G = df["country"].nunique()
+        # A11.1 country-trend model
+        r = RB.fit_spec(df, DL_TERMS, "fe_trend")
+        q = sst.t.ppf(0.975, G - 1) + sst.t.ppf(0.80, G - 1)
+        out[f"trend.{p}"] = {**{k: r[k] for k in ("est", "se", "lo", "hi", "G")}, "beta_star": b,
+                             "mde": float(q * r["se"]), "verdict": verdict(r["lo"], r["hi"], b)}
+        # A11.2 excluding the largest-weight country; matched weights
+        if big is None:
+            big = df[df["year"] == df["year"].max()].sort_values("R").iloc[-1]["country"]
+        sub = df[df["country"] != big]
+        s2 = A.fe_fit(sub, {}, DL_TERMS)
+        b2 = RB.required_beta(s2, sub, A.TARGETS[p])
+        r2 = RB.fit_spec(sub, DL_TERMS, "fe_w")
+        out[f"excl_{'IT' if mode == 'full' else 'top'}.{p}"] = {**{k: r2[k] for k in ("est", "lo", "hi", "G")}, "beta_star": b2,
+                                                               "verdict": verdict(r2["lo"], r2["hi"], b2)}
+        w_est = df.groupby("country")["N"].sum()
+        out[f"bstar_estweights.{p}"] = {"beta_star": RB.required_beta(st, df, A.TARGETS[p], weights=w_est),
+                                        "top_country": str(w_est.idxmax()), "top_share": float(w_est.max() / w_est.sum())}
+        # A11.3 t(G*-1)
+        gs = RB.effective_clusters(df, DL_TERMS)["G_star"]
+        lc = A.lincomb(st["res"], DL_TERMS)
+        dfree = max(gs - 1, 1)
+        qq = sst.t.ppf(0.975, dfree)
+        lo, hi = lc["est"] - qq * lc["se"], lc["est"] + qq * lc["se"]
+        out[f"tgstar.{p}"] = {"est": lc["est"], "lo": float(lo), "hi": float(hi), "df": float(dfree), "verdict": verdict(lo, hi, b)}
+    save_run(d, cfg, out, None, [], t0)
+    print("[a11] done", json.dumps(out, default=float), flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11}
 
 
 def main():
