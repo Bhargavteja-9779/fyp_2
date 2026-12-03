@@ -172,7 +172,7 @@ def main():
             dlt = g["beta_cum"] - e["beta_cum"]
             se = float(np.sqrt(se_g ** 2 + se_e ** 2))
             M[f"glass_minus_eu.{p}"] = {"diff": r(dlt), "lo": r(dlt - 1.96 * se), "hi": r(dlt + 1.96 * se)}
-    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6"):
+    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8"):
         for cfg, m, d in runs(exp_name):
             for k, v in m.items():
                 if isinstance(v, dict) and k not in ("longdiff",):
