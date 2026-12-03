@@ -10,3 +10,4 @@
 | R20 | R11 Final rejector | opus |
 | R21 | R12 Integrity, ethics and biosafety | sonnet |
 Each reviewer was told: "Previous reviewers were too lenient. Find what they missed."
+- R16 reported accidentally displaying two rows of REVIEW/issues_R13.csv (forbidden input); states they were not used.
