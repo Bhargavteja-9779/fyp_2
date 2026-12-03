@@ -131,3 +131,19 @@ def test_cluster_bootstrap_relabels_duplicates():
     seen = []
     cluster_bootstrap(df, DL_TERMS, 3, 1, lambda st, bd: seen.append(bd["country"].nunique()) or 0.0)
     assert all(n == df["country"].nunique() for n in seen)  # duplicates kept distinct
+
+
+def test_forecasts_do_not_depend_on_test_period_outcomes():
+    from amrtargets.models.models import MODELS
+    e, c = synthetic_panel(n_countries=8, seed=5)
+    p, _ = build_panel(e, c)
+    pp = p[p.pair == "MRSA"]
+    tr, te = pp[pp.year <= DEV_END], pp[pp.year > DEV_END]
+    te2 = te.copy()
+    te2["R"] = (te2["N"] - te2["R"])  # perturb test-period outcomes
+    cfgs = {"M1": {"window": 5, "phi": 1.0}, "M3": {"k": 3, "phi": 1.0}, "M5": {"k": 3, "phi": 1.0},
+            "M4": {"learning_rate": 0.1, "max_depth": 2, "max_iter": 50, "min_samples_leaf": 10, "l2_regularization": 0.0}}
+    for name, cfg in cfgs.items():
+        fit, pred = MODELS[name]
+        st = fit(tr, cfg)
+        assert np.allclose(pred(st, te), pred(st, te2))
