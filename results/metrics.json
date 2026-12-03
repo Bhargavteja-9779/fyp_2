@@ -435,6 +435,54 @@
   "fullperiod_pct": 25.37,
   "popweighted_pct": 36.925
  },
+ "a10.bstar_incidence.3GCREC": {
+  "delta_m1": 0.5909,
+  "delta_m1_required_prop_change": -0.0909,
+  "delta_m2": 0.5286,
+  "delta_m2_required_prop_change": -0.0816,
+  "delta_m5": 0.3367,
+  "delta_m5_required_prop_change": -0.0526,
+  "delta_p2": 0.7736,
+  "delta_p2_required_prop_change": -0.1176,
+  "primary": 0.6526
+ },
+ "a10.bstar_incidence.CRKP": {
+  "delta_m1": 0.2861,
+  "delta_m1_required_prop_change": -0.0404,
+  "delta_m2": 0.216,
+  "delta_m2_required_prop_change": -0.0306,
+  "delta_m5": 0.0,
+  "delta_m5_required_prop_change": 0.0,
+  "delta_p2": 0.491,
+  "delta_p2_required_prop_change": -0.0686,
+  "primary": 0.3553
+ },
+ "a10.bstar_incidence.MRSA": {
+  "delta_m1": 1.0264,
+  "delta_m1_required_prop_change": -0.1414,
+  "delta_m2": 0.9595,
+  "delta_m2_required_prop_change": -0.1327,
+  "delta_m5": 0.7535,
+  "delta_m5_required_prop_change": -0.1053,
+  "delta_p2": 1.2219,
+  "delta_p2_required_prop_change": -0.1667,
+  "primary": 1.0924
+ },
+ "a10.speccurve_perm999.3GCREC": {
+  "median_obs": -0.7804,
+  "n_perm": 999,
+  "p_two_sided": 0.056
+ },
+ "a10.speccurve_perm999.CRKP": {
+  "median_obs": 3.1824,
+  "n_perm": 999,
+  "p_two_sided": 0.209
+ },
+ "a10.speccurve_perm999.MRSA": {
+  "median_obs": -0.4619,
+  "n_perm": 999,
+  "p_two_sided": 0.369
+ },
  "a11.bstar_estweights.3GCREC": {
   "beta_star": 0.5933,
   "top_country": "FR",
