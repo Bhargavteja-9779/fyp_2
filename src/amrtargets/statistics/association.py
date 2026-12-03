@@ -61,7 +61,10 @@ def cluster_bootstrap(df, terms, n_boot, seed, stat_fn):
             vals.append(stat_fn(st, bd))
         except Exception:
             vals.append(np.nan)
-    return np.array(vals, dtype=float)
+    try:
+        return np.array(vals, dtype=float)
+    except (TypeError, ValueError):
+        return vals
 
 
 def beta_cum_from_state(st, _df):

@@ -240,3 +240,11 @@ A3.3 Multiverse verdict restricted to specifications with total J01 exposure (th
 A3.4 All reported confidence intervals recomputed from stored standard errors with a t(G−1) reference distribution.
 Retrospective access record: the full-period scenario refit (A1.5) and the nested comparison (A1.4) used 2020–2024
 outcomes at commit cc8665a (A1) without separate log entries; entries are added to the log, marked retrospective.
+
+## Amendment A4 — 2026-12-03T03:19:13Z (after R10; before running; post hoc)
+A4.1 Uncertainty in β*: country cluster bootstrap (499 replicates, seed 20261204) refitting the primary model and
+     recomputing both β_cum and β* in each replicate; report the 95% interval of β* and the share of replicates in
+     which β_cum ≥ β* (bootstrap probability that the target is reachable through consumption alone).
+A4.2 Residual autocorrelation: within-country lag-1 correlation of Pearson residuals of the primary model (pooled),
+     with a country-bootstrap 95% interval; cluster-robust standard errors already allow arbitrary within-country
+     correlation.

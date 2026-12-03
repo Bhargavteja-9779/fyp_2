@@ -719,9 +719,51 @@ def exp_a3(mode, args, pairs, n_boot):
     print("[a3] done", json.dumps(out, default=float)[:3000], flush=True)
 
 
+def exp_a4(mode, args, pairs, n_boot):
+    """Amendment A4 (post hoc, after R10): bootstrap uncertainty of beta*, residual autocorrelation."""
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a4", "mode": mode, "version": 1}
+    d = run_dir("a4", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    nb = 499 if mode == "full" else 10
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = panel[(panel["pair"] == p) & (panel["period"] == "dev")]
+        tgt = A.TARGETS[p]
+        vals = A.cluster_bootstrap(df, DL_TERMS, nb, 20261204,
+                                   lambda st, bd, tgt=tgt: (sum(st["res"].params[t] for t in DL_TERMS),
+                                                            RB.required_beta(st, bd, tgt)))
+        arr = np.array([v for v in vals if v is not None and not np.isnan(np.sum(v))], dtype=float).reshape(-1, 2)
+        out[f"bstar_boot.{p}"] = {"n": int(len(arr)), "bstar_lo": float(np.percentile(arr[:, 1], 2.5)),
+                                  "bstar_hi": float(np.percentile(arr[:, 1], 97.5)),
+                                  "p_reachable": float(np.mean(arr[:, 0] >= arr[:, 1]))}
+        st = A.fe_fit(df, {}, DL_TERMS)
+        res = st["res"]
+        r = pd.Series(np.asarray(res.resid_pearson), index=df.index)
+        dd = df.assign(r=r).sort_values(["country", "year"])
+        dd["r_l1"] = dd.groupby("country")["r"].shift(1)
+        dd = dd[dd.groupby("country")["year"].diff() == 1]
+        rho = float(np.corrcoef(dd["r"], dd["r_l1"])[0, 1])
+        rng = np.random.default_rng(20261204)
+        cs = dd["country"].unique()
+        g = {c: x for c, x in dd.groupby("country")}
+        bs = []
+        for _ in range(999):
+            s = pd.concat([g[c] for c in rng.choice(cs, len(cs))])
+            bs.append(np.corrcoef(s["r"], s["r_l1"])[0, 1])
+        out[f"autocorr.{p}"] = {"rho1": rho, "lo": float(np.percentile(bs, 2.5)), "hi": float(np.percentile(bs, 97.5)), "n": int(len(dd))}
+    save_run(d, cfg, out, None, [], t0)
+    print("[a4] done", json.dumps(out, default=float), flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4}
 
 
 def main():
