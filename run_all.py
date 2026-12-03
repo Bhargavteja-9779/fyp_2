@@ -1122,9 +1122,48 @@ def exp_a8(mode, args, pairs, n_boot):
     print("[a8] done", json.dumps(out, default=float)[:3000], flush=True)
 
 
+def exp_a9(mode, args, pairs, n_boot):
+    """Amendment A9 (post hoc, after R15): corrected reconciliation start point (log-log TWFE, EU-27, 2013-2023)."""
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a9", "mode": mode, "version": 1}
+    d = run_dir("a9", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    if not args.release or not args.reason:
+        print("[a9] REFUSED: uses 2020-2023 outcomes; needs --release and --reason", flush=True)
+        return
+    t0 = time.time()
+    log_test_access("a9_reconciliation", "Amendment A9.1 corrected reconciliation (log-log TWFE, EU-27, 2013-2023)", mode)
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    e = ears[ears["pair"] == "MRSA"].merge(cons, on=["country", "year"])
+    e = e[(e["N"] >= 30) & (e["R"] > 0) & ~e["country"].isin(["LI", "NO", "IS", "UK"])].copy()
+    e["ln_pct"] = np.log(100 * e["R"] / e["N"])
+    e["x"] = np.log(e["ddd"])
+    steps = []
+    s0 = e[(e["year"] >= 2013) & (e["year"] <= 2023)]
+    steps.append(("S0* their model: ln %R ~ ln DDD, TWFE, OLS, EU countries, 2013-2023", RB.fit_linear_twfe(s0, "ln_pct", ["x"])))
+    n = s0.groupby("country")["year"].nunique()
+    s0b = s0[s0["country"].isin(n[n == 11].index)]
+    steps.append(("S0*b balanced countries (all 11 years)", RB.fit_linear_twfe(s0b, "ln_pct", ["x"])))
+    s1 = e[(e["year"] >= 2005) & (e["year"] <= 2019)]
+    steps.append(("S1 + years 2005-2019", RB.fit_linear_twfe(s1, "ln_pct", ["x"])))
+    s2 = panel[(panel["pair"] == "MRSA") & (panel["period"] == "dev") & (panel["R"] > 0)].copy()
+    s2["ln_pct"] = np.log(100 * s2["R"] / s2["N"])
+    s2["y_logit"] = elogit(s2["R"], s2["N"])
+    steps.append(("S2 + primary sample (20 countries)", RB.fit_linear_twfe(s2, "ln_pct", ["x"])))
+    steps.append(("S3 + logit outcome", RB.fit_linear_twfe(s2, "y_logit", ["x"])))
+    steps.append(("S4 + lags 0-2", RB.fit_linear_twfe(s2, "y_logit", DL_TERMS)))
+    steps.append(("S5 + binomial weights (primary model)", RB.fit_spec(s2, DL_TERMS, "fe_w")))
+    out = {"reconcile": {k: {"est": v["est"], "lo": v["lo"], "hi": v["hi"], "p": v["p"], "G": v["G"], "n": v["n"]} for k, v in steps}}
+    save_run(d, cfg, out, None, [], t0)
+    print("[a9] done", json.dumps(out, default=float), flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9}
 
 
 def main():
