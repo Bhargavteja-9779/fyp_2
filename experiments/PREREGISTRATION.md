@@ -331,3 +331,15 @@ years by country and pathogen is openly available to us (stated as a limitation)
 because the class series cover fewer countries and are collinear with total (stated); Arellano–Bond GMM (R18-10)
 because with 20 clusters instrument proliferation makes it unreliable (A8.3 used instead).
 Run: `python run_all.py --mode full --only a8`.
+
+## Amendment A9 — 2026-12-03T15:21:33Z (after R15; committed and pushed before A9 code is written or run; post hoc; uses 2020–2023 outcomes and is logged in the test-access log)
+A9.1 Corrected reconciliation start point (R15-1): the published MRSA panel [Toprak Tuncer et al. 2026] modelled
+     ln(MRSA %) on ln(total-care DDD) with country and year effects, 27 EU countries, 2013–2023, balanced, Driscoll–Kraay
+     SEs, plus four covariates. Our Table S2 step S0 (linear % on DDD, 30 countries) misdescribed it. New step S0*:
+     ln(MRSA %) ~ ln(DDD total) + country + year effects, OLS, EU-27 countries present in our data (Norway, Iceland and
+     the UK removed), 2013–2023, cluster-robust by country (t(G−1)), without their covariates (not available to us); and
+     S0*b the same on the balanced subset of countries observed in all 11 years. The remaining steps (S1–S6) are then
+     re-run starting from S0*. Our total-consumption series is restricted to countries with community and hospital
+     sectors (machine-readable); their dashboard total-care values for community-only reporters are not available to
+     us in machine-readable form (R15-8; stated as a limitation).
+Run: `python run_all.py --mode full --only a9 --release --reason "A9 corrected reconciliation"`.
