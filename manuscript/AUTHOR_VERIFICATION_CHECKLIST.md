@@ -28,7 +28,8 @@ statement). The human authors are fully accountable. Tick each item yourself.
       `python scripts/style_lint.py manuscript/manuscript_rendered.md`, `python scripts/verify_state.py`.
 - [ ] Read every sentence that states a result and check it against results/metrics.json.
 - [ ] Confirm the interpretation of negative associations is not presented as a causal or protective effect.
-- [ ] Confirm the test-access log (results/test_access_log.csv) shows only the pre-registered release run.
+- [ ] Read the test-access log (results/test_access_log.csv): the pre-registered release run plus logged post hoc
+      analyses (8 entries; one retrospective) — confirm this matches Methods 2.10.
 
 ## References
 - [ ] Check every reference against the source (manuscript/references/verification_manuscript.csv lists Crossref
