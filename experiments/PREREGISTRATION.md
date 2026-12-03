@@ -349,3 +349,13 @@ A10.1 Incidence translation (R19-4): β* recomputed assuming that a 20% cut also
       pathogen by δ ∈ {−1%, −2%, −5%, +2%} by 2030, so the resistant proportion must change by (1 + target)/(1 + δ) − 1.
 A10.2 Specification-curve permutation test (A8.6) repeated with 999 permutations (seed 20261207).
 Run: `python run_all.py --mode full --only a10`.
+
+## Amendment A11 — 2026-12-03T21:16:39Z (after R20; committed and pushed before A11 code is written or run; post hoc; development data only)
+A11.1 Sign-independent comparison (R20-1, R20-8): verdicts against β* for the country-specific-trend model (protocol
+      sensitivity analysis), with its minimum detectable β_cum, for the three target combinations.
+A11.2 Heterogeneity of weights (R20-4): primary model β_cum and β* recomputed excluding Italy (51% of the 2019 MRSA
+      β* weight); β* recomputed with each country's estimation weight share (isolates in the development panel) as
+      weights, so that estimation and target weights refer to the same countries.
+A11.3 Few effective clusters (R20-6): primary-model t intervals and verdicts with G* − 1 degrees of freedom instead
+      of G − 1.
+Run: `python run_all.py --mode full --only a11`.
