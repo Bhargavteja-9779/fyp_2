@@ -223,3 +223,26 @@ def pct_change_scenario(st, df, weights_by=None):
 
 def implied_ratio(eta0, beta, dlogc):
     return expit(eta0 + beta * dlogc) / expit(eta0)
+
+
+def speccurve_permutation(df, nperm, seed, specs=None):
+    """A8.6/A10.2: median beta_cum across total-consumption specifications versus permutations in which whole
+    consumption series (x, x_l1, x_l2) are reassigned between countries (years aligned; non-overlapping years drop)."""
+    specs = specs or [(e, lg) for e in ("fe_w", "fe_uw", "fe_trend", "fd") for lg in (["x", "x_l1"], ["x", "x_l1", "x_l2"])]
+    obs = float(np.median([fit_spec(df, lg, e)["est"] for e, lg in specs]))
+    rng = np.random.default_rng(seed)
+    cs = sorted(df["country"].unique())
+    xcols = ["x", "x_l1", "x_l2"]
+    xs = {c: df[df["country"] == c].set_index("year")[xcols] for c in cs}
+    base = {c: df[df["country"] == c].drop(columns=xcols).set_index("year") for c in cs}
+    null = []
+    for _ in range(nperm):
+        perm = dict(zip(cs, rng.permutation(cs)))
+        pdf = pd.concat([base[c].join(xs[perm[c]], how="inner").reset_index() for c in cs], ignore_index=True)
+        try:
+            null.append(float(np.median([fit_spec(pdf, lg, e)["est"] for e, lg in specs])))
+        except Exception:
+            pass
+    null = np.array(null)
+    return {"median_obs": obs, "n_perm": int(len(null)),
+            "p_two_sided": float((np.sum(np.abs(null) >= abs(obs)) + 1) / (len(null) + 1))}

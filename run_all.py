@@ -1161,9 +1161,38 @@ def exp_a9(mode, args, pairs, n_boot):
     print("[a9] done", json.dumps(out, default=float), flush=True)
 
 
+def exp_a10(mode, args, pairs, n_boot):
+    """Amendment A10 (post hoc, after R19; committed before running; development data only)."""
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a10", "mode": mode, "version": 1}
+    d = run_dir("a10", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    dev = panel[panel["period"] == "dev"]
+    nperm = 999 if mode == "full" else 5
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = dev[dev["pair"] == p]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        tgt = A.TARGETS[p]
+        bs = {"primary": RB.required_beta(st, df, tgt)}
+        for dlt, lab in ((-0.01, "m1"), (-0.02, "m2"), (-0.05, "m5"), (0.02, "p2")):
+            req = (1 + tgt) / (1 + dlt) - 1
+            bs[f"delta_{lab}"] = RB.required_beta(st, df, req) if req < 0 else 0.0
+            bs[f"delta_{lab}_required_prop_change"] = req
+        out[f"bstar_incidence.{p}"] = bs
+        out[f"speccurve_perm999.{p}"] = RB.speccurve_permutation(df, nperm, 20261207)
+    save_run(d, cfg, out, None, [], t0)
+    print("[a10] done", json.dumps(out, default=float), flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10}
 
 
 def main():
