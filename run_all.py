@@ -811,9 +811,58 @@ def exp_a5(mode, args, pairs, n_boot):
     print("[a5] done", json.dumps(out, default=float), flush=True)
 
 
+def exp_a6(mode, args, pairs, n_boot):
+    """Amendment A6 (post hoc, after R11)."""
+    from amrtargets.data.load import ISO3_TO_ECDC
+    from amrtargets.data.load import ROOT as DROOT
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a6", "mode": mode, "version": 1}
+    d = run_dir("a6", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    mv = pd.read_csv(os.path.join(DROOT, "results", "multiverse_specs.csv")).dropna(subset=["est"])
+    import glob as _g
+    a2 = json.load(open(_g.glob(os.path.join(RUNS, "a2", "*", "seed_0", "metrics.json"))[0]))
+    pop = pd.read_csv(os.path.join(DROOT, "data", "raw", "owid", "population.csv"))
+    pop = pop[(pop["year"] == 2019) & pop["code"].isin(ISO3_TO_ECDC)]
+    popw = pd.Series(pop["population_historical"].to_numpy(float), index=pop["code"].map(ISO3_TO_ECDC))
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = panel[(panel["pair"] == p) & (panel["period"] == "dev")]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        b = RB.required_beta(st, df, A.TARGETS[p])
+        m = mv[(mv["pair"] == p) & (mv["exposure"] == "J01_total")]
+        by = {}
+        for est, g in m.groupby("estimator"):
+            by[est] = {"n": int(len(g)), "supported": int((g["lo"] >= b).sum()), "excluded": int((g["hi"] < b).sum()),
+                       "includes": int(((g["lo"] < b) & (g["hi"] >= b)).sum()), "max_hi": float(g["hi"].max())}
+        ld = a2[f"longdiff.{p}"]
+        by["long_difference"] = {"n": len(ld), "supported": int(sum(v["lo"] >= b for v in ld.values())),
+                                 "excluded": int(sum(v["hi"] < b for v in ld.values())),
+                                 "includes": int(sum((v["lo"] < b) and (v["hi"] >= b) for v in ld.values())),
+                                 "max_hi": float(max(v["hi"] for v in ld.values()))}
+        out[f"by_estimator.{p}"] = by
+        tot_sup = sum(v["supported"] for v in by.values())
+        tot_exc = sum(v["excluded"] for v in by.values())
+        tot_n = sum(v["n"] for v in by.values())
+        out[f"summary.{p}"] = {"n": tot_n, "supported": tot_sup, "excluded": tot_exc, "includes": tot_n - tot_sup - tot_exc,
+                               "max_total_est": float(m["est"].max()),
+                               "change_at_max_total_pct": 100 * RB.eu_change_for_beta(st, df, max(float(m["est"].max()), 0.0))}
+        base = df[df["year"] == 2019]
+        out[f"weights.{p}"] = {"top_country": str(base.loc[base["R"].idxmax(), "country"]),
+                               "top_share": float(base["R"].max() / base["R"].sum()),
+                               "bstar_popweights": RB.required_beta(st, df, A.TARGETS[p], weights=popw)}
+    save_run(d, cfg, out, None, [], t0)
+    print("[a6] done", json.dumps(out, default=float), flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6}
 
 
 def main():

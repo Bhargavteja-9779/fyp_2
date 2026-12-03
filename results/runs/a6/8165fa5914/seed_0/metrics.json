@@ -1,0 +1,153 @@
+{
+  "by_estimator.MRSA": {
+    "fd": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 0,
+      "includes": 4,
+      "max_hi": 1.966061793690985
+    },
+    "fe_trend": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 4,
+      "includes": 0,
+      "max_hi": 0.6358939546885225
+    },
+    "fe_uw": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 2,
+      "includes": 2,
+      "max_hi": 1.6800561712305322
+    },
+    "fe_w": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 4,
+      "includes": 0,
+      "max_hi": 0.0046420101770618
+    },
+    "long_difference": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 1,
+      "includes": 3,
+      "max_hi": 1.5981087455013627
+    }
+  },
+  "summary.MRSA": {
+    "n": 20,
+    "supported": 0,
+    "excluded": 11,
+    "includes": 9,
+    "max_total_est": 0.512620060175673,
+    "change_at_max_total_pct": -7.247737129322807
+  },
+  "weights.MRSA": {
+    "top_country": "IT",
+    "top_share": 0.5144007432641685,
+    "bstar_popweights": 0.9702014923095703
+  },
+  "by_estimator.3GCREC": {
+    "fd": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 2,
+      "includes": 2,
+      "max_hi": 0.7963968798197837
+    },
+    "fe_trend": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 4,
+      "includes": 0,
+      "max_hi": 0.4309382427267565
+    },
+    "fe_uw": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 4,
+      "includes": 0,
+      "max_hi": 0.6259314177741855
+    },
+    "fe_w": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 4,
+      "includes": 0,
+      "max_hi": 0.3529326792650236
+    },
+    "long_difference": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 1,
+      "includes": 3,
+      "max_hi": 1.6417257797003957
+    }
+  },
+  "summary.3GCREC": {
+    "n": 20,
+    "supported": 0,
+    "excluded": 15,
+    "includes": 5,
+    "max_total_est": -0.0809048542520596,
+    "change_at_max_total_pct": 0.0
+  },
+  "weights.3GCREC": {
+    "top_country": "IT",
+    "top_share": 0.45594607607125665,
+    "bstar_popweights": 0.6257343292236328
+  },
+  "by_estimator.CRKP": {
+    "fd": {
+      "n": 4,
+      "supported": 1,
+      "excluded": 0,
+      "includes": 3,
+      "max_hi": 10.537365772105272
+    },
+    "fe_trend": {
+      "n": 4,
+      "supported": 2,
+      "excluded": 0,
+      "includes": 2,
+      "max_hi": 5.488848881205343
+    },
+    "fe_uw": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 0,
+      "includes": 4,
+      "max_hi": 10.614457645895374
+    },
+    "fe_w": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 0,
+      "includes": 4,
+      "max_hi": 8.202497811804312
+    },
+    "long_difference": {
+      "n": 4,
+      "supported": 0,
+      "excluded": 0,
+      "includes": 4,
+      "max_hi": 12.219172368591156
+    }
+  },
+  "summary.CRKP": {
+    "n": 20,
+    "supported": 3,
+    "excluded": 0,
+    "includes": 17,
+    "max_total_est": 5.108738123910147,
+    "change_at_max_total_pct": -55.31397429636746
+  },
+  "weights.CRKP": {
+    "top_country": "IT",
+    "top_share": 0.7549764748461817,
+    "bstar_popweights": 0.2902507781982422
+  },
+  "runtime_s": 0.44
+}

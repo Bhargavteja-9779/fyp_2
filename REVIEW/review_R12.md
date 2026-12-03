@@ -1,0 +1,7 @@
+# R12 Integrity, ethics and biosafety audit
+
+Summary: The paper tests whether a 20% EU antibiotic consumption cut can deliver the 2030 MRSA, 3GC-R E. coli and CRKP targets, using EARS-Net/ESAC-Net panels, a required-coefficient comparison, a multiverse, a locked 2020-2024 forecast test and a GLASS replication. Core numbers trace to results/metrics.json (check_numbers: 0 unmatched; verify_state: 0 mismatches). The audit finds timing, logging and selective-reporting defects, listed in issues_R12.csv (R12-1..R12-9); the most consequential are R12-3 (omitted pre-registered CRKP results) and R12-1 (amendments not provably before results).
+
+Checks passed: no organism/gene/mutation/plasmid/sequence-level content (species names only; grep of src, scripts, config, manuscript); 10 of 10 Crossref spot-checks match (Giske 2026, Toprak Tuncer 2026, Singer 2026, Wang 2025, Rahman 2023 x2, Layan 2026, Bindel 2025, Vihta 2024, McSorley 2025; Hogberg 2026 also resolves), verification_manuscript.csv: 36 verified, 4 data sources, 2 needs_human_check (Holm 1979; Council Recommendation 2023/C 220/01); similarity report: 0 shared 12-grams; seeds and replicate counts otherwise match protocol; release run logged contemporaneously (8e1980a rows 1-2); amendments A1, A2.1-A2.6, A3 precede results.
+
+Recommendation: Reject until R12-1 to R12-3 are fixed (all findings FATAL by role definition; calibrated: R12-3 and R12-1 are substantive, R12-4, R12-6, R12-8, R12-9 are disclosure fixes).

@@ -257,3 +257,15 @@ A5.4 Splice agreement: median and maximum absolute relative difference of total 
      overlapping years.
 A5.5 Support for the scenario: share of country-periods (2008–2019, any 11-year or shorter window) with a fall in
      total consumption of 20% or more.
+
+## Amendment A6 — 2026-12-03T06:22:11Z (after R11; before running; post hoc)
+A6.1 Verdicts by estimator class restricted to total-consumption specifications (levels FE weighted/unweighted,
+     country trends, first differences) and long differences (2005/2010 × OLS/WLS): for each, whether the 95% CI
+     supports, excludes or includes β*.
+A6.2 Implied change at the largest total-consumption estimate (replacing the all-specification maximum).
+A6.3 β* weighting diagnostics: share of 2019 resistant-isolate weight held by the largest country; β* with
+     population weights (2019 population).
+Timing note (A6): A6 was appended to this file in the same command that ran it, seconds before the run, and committed
+together with its results, so its precedence cannot be verified from git history. The same applies to A1.6,
+A2.7–A2.9, A4 and A5 (see REVIEW/review_R12.md). From Amendment A7 onwards each amendment is committed and pushed in
+its own commit before the corresponding analysis is run.
