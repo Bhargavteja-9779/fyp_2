@@ -26,6 +26,13 @@ def runs(exp):
     return out
 
 
+def tci(d, G):
+    """t(G-1) interval from a stored {est, se} dict (A3.4)."""
+    from scipy import stats as _s
+    q = _s.t.ppf(0.975, max(G - 1, 1))
+    return d["est"] - q * d["se"], d["est"] + q * d["se"], float(2 * _s.t.sf(abs(d["est"] / d["se"]), max(G - 1, 1)))
+
+
 def r(x, k=3):
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), k)
 
@@ -38,6 +45,10 @@ def main():
         p = cfg["pair"]
         s, a = m["symmetric"], m["asymmetric"]
         bc = s["beta_cum"]
+        G = s["n_countries"]
+        bc = {**bc, **dict(zip(("lo", "hi", "p"), tci(bc, G)))}
+        for kk in ("beta_pos", "beta_neg", "pos_minus_neg"):
+            a[kk] = {**a[kk], **dict(zip(("lo", "hi", "p"), tci(a[kk], G)))}
         M[f"assoc.{p}"] = {"beta_cum": r(bc["est"]), "lo": r(bc["lo"]), "hi": r(bc["hi"]), "p": r(bc["p"], 4),
                            "boot_lo": r(s["beta_cum_boot"]["lo"]), "boot_hi": r(s["beta_cum_boot"]["hi"]),
                            "or_10pct": r(np.exp(bc["est"] * np.log(1.1))), "n_countries": s["n_countries"],
@@ -77,6 +88,10 @@ def main():
         if "beta_cum" not in m:
             M[f"sens.{cfg['sens']}.{cfg['pair']}"] = {"status": m.get("status")}
             continue
+        G = m["n_countries"]
+        m["beta_cum"] = {**m["beta_cum"], **dict(zip(("lo", "hi", "p"), tci(m["beta_cum"], G)))}
+        if "beta_leads" in m:
+            m["beta_leads"] = {**m["beta_leads"], **dict(zip(("lo", "hi", "p"), tci(m["beta_leads"], G)))}
         e = {"beta_cum": r(m["beta_cum"]["est"]), "lo": r(m["beta_cum"]["lo"]), "hi": r(m["beta_cum"]["hi"]),
              "n_countries": m["n_countries"], "n_rows": m["n_rows"]}
         if "beta_leads" in m:
@@ -127,6 +142,7 @@ def main():
                               "lo": r(np.percentile(bs, 2.5)), "hi": r(np.percentile(bs, 97.5))}
     for cfg, m, _ in runs("glass"):
         a = m["assoc"]
+        a["beta_cum"] = {**a["beta_cum"], **dict(zip(("lo", "hi", "p"), tci(a["beta_cum"], m["n_countries"])))}
         M[f"glass.{cfg['pair']}"] = {"beta_cum": r(a["beta_cum"]["est"]), "lo": r(a["beta_cum"]["lo"]),
                                      "hi": r(a["beta_cum"]["hi"]), "boot_lo": r(a["beta_cum_boot"]["lo"]),
                                      "boot_hi": r(a["beta_cum_boot"]["hi"]), "n_countries": m["n_countries"],
@@ -135,7 +151,7 @@ def main():
     for cfg, m, d in runs("a1"):
         for k, v in m.items():
             if k.startswith(("required.", "multiverse.")):
-                M[f"a1.{k}"] = {kk: (r(vv, 4) if isinstance(vv, float) else vv) for kk, vv in v.items()}
+                M[f"a1.{k}"] = {kk: (r(vv, 4) if isinstance(vv, float) else (vv.replace("contradicted", "not supported") if isinstance(vv, str) else vv)) for kk, vv in v.items()}
         for i, (k, v) in enumerate(m["reconcile"].items()):
             M[f"a1.reconcile.S{i}"] = {"label": k, **{kk: r(vv, 3) for kk, vv in v.items() if kk in ("est", "lo", "hi", "p")},
                                        "G": v["G"], "n": v["n"]}
@@ -156,16 +172,21 @@ def main():
             dlt = g["beta_cum"] - e["beta_cum"]
             se = float(np.sqrt(se_g ** 2 + se_e ** 2))
             M[f"glass_minus_eu.{p}"] = {"diff": r(dlt), "lo": r(dlt - 1.96 * se), "hi": r(dlt + 1.96 * se)}
+    for exp_name in ("a2", "a2b", "a3"):
+        for cfg, m, d in runs(exp_name):
+            for k, v in m.items():
+                if isinstance(v, dict) and k not in ("longdiff",):
+                    if k.startswith("longdiff."):
+                        for kk, vv in v.items():
+                            M[f"{exp_name}.{k}.{kk}"] = {a: (r(b, 3) if isinstance(b, float) else b) for a, b in vv.items()}
+                    else:
+                        M[f"{exp_name}.{k}"] = {a: (r(b, 4) if isinstance(b, float) else b) for a, b in v.items()}
     # t(G-1) inference for primary tests
     from scipy import stats as _st
     for p in ("MRSA", "3GCREC", "CRKP"):
         a = M.get(f"assoc.{p}")
         if a:
-            se = (a["hi"] - a["lo"]) / (2 * 1.96)
-            df_ = a["n_countries"] - 1
-            a["p_t"] = r(float(2 * _st.t.sf(abs(a["beta_cum"] / se), df_)), 4)
-            a["lo_t"] = r(a["beta_cum"] - _st.t.ppf(0.975, df_) * se)
-            a["hi_t"] = r(a["beta_cum"] + _st.t.ppf(0.975, df_) * se)
+            a["p_t"], a["lo_t"], a["hi_t"] = a["p"], a["lo"], a["hi"]
     pt = [M[f"assoc.{p}"]["p_t"] for p in ("MRSA", "3GCREC", "CRKP") if f"assoc.{p}" in M]
     if len(pt) == 3:
         _, padj, _, _ = multipletests(pt, method="holm")

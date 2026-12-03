@@ -59,21 +59,24 @@ for p in ORDER:
 save(pd.DataFrame(rows), "table2_associations",
      "Table 2. Within-country associations between log antibacterial consumption (lags 0–2, cumulative) and log-odds of resistance, development period")
 
-# Table 3 - required coefficient vs evidence (Amendment A1) + pre-registered scenario verdicts
+# Table 3 - required coefficient vs evidence (Amendments A1-A3, post hoc) + pre-registered scenario
 rows = []
 for p in ("MRSA", "3GCREC", "CRKP"):
-    q, mv, s = M[f"a1.required.{p}"], M[f"a1.multiverse.{p}"], M[f"scenario.{p}.symmetric"]
+    q, s = M[f"a1.required.{p}"], M[f"scenario.{p}.symmetric"]
+    bs, mvt, nyf, pl, mvv = M[f"a2.bstar_sens.{p}"], M[f"a3.mv_total.{p}"], M[f"a3.noyearfe.{p}"], M[f"a2.plain.{p}"], M[f"a2.mv_verdict.{p}"]
+    cm = M[f"a2b.community.{p}"]
     rows.append({"Pathogen–antimicrobial": LABEL[p], "EU 2030 target (%)": s["target_pct"],
-                 "Required β* for target from −20% consumption": round(q["beta_star"], 2),
-                 "Primary β_cum (95% CI, t19)": ci(q["beta_cum"], q["lo_t"], q["hi_t"]),
-                 "Required-coefficient verdict": q["verdict"],
-                 "Specifications (n)": mv["n_specs"], "Range of estimates": f"{mv['min']:.2f} to {mv['max']:.2f}",
-                 "Share of estimates ≥ β*": f"{mv['share_est_above_bstar']:.0%}",
-                 "Share of 95% CIs entirely ≥ β*": f"{mv['share_ci_above_bstar']:.0%}",
-                 "Pre-registered scenario: implied change (%)": ci(s["eu_change_pct"], s["lo_pct"], s["hi_pct"], 1),
-                 "Pre-registered verdict": s["verdict"]})
-save(pd.DataFrame(rows), "table3_targets",
-     "Table 3. Coefficient required for the −20% consumption target to deliver each resistance target, compared with the evidence")
+                 "β* (range over weighting/path/lag variants)": f"{q['beta_star']:.2f} ({bs['min_bstar']:.2f}–{max(bs['primary'], bs['lags04']):.2f})",
+                 "Primary β_cum (95% CI)": ci(q["beta_cum"], q["lo_t"], q["hi_t"]), "Primary verdict": q["verdict"].replace("contradicted", "not supported"),
+                 "Without year effects (95% CI); verdict": ci(nyf["beta_cum"], nyf["lo"], nyf["hi"]) + f"; {nyf['verdict']}",
+                 "23-country community sample (95% CI); verdict": ci(cm["beta_cum"], cm["lo"], cm["hi"]) + f"; {cm['verdict']}",
+                 "Total-J01 specifications not supported / supported (of n)": f"{mvt['n_not_supported']} / {mvt['n_supported']} (of {mvt['n']})",
+                 "All specifications not supported / supported (of n)": f"{mvv['n_not_supported']} / {int(round(mvv['share_supported'] * mvv['n']))} (of {mvv['n']})",
+                 "Best-case change with −20% consumption (%)": f"{pl['change_at_max_spec_pct']:.1f}",
+                 "Pre-registered scenario change (%) and verdict": ci(s["eu_change_pct"], s["lo_pct"], s["hi_pct"], 1) + f"; {s['verdict']}"})
+save_pd = pd.DataFrame(rows)
+save(save_pd, "table3_targets",
+     "Table 3. Coefficient required for the −20% consumption target to deliver each resistance target (β*), compared with the evidence")
 
 # Table 4 - locked test
 NAMES = {"M0": "Persistence", "M1": "Country linear trend", "M2": "Exponential smoothing", "M3": "Two-way FE, no consumption",
@@ -86,13 +89,12 @@ for p in ("MRSA", "3GCREC", "CRKP"):
             rows.append({"Pathogen–antimicrobial": LABEL[p], "Model": nm, "MAE (pp)": t["mae_pp"], "Isolate-weighted MAE (pp)": t["wmae_pp"],
                          "80% interval coverage": t["cover80"], "95% interval coverage": t["cover95"], "Mean log score": t["mean_log_score"]})
 for p in ("MRSA", "3GCREC", "CRKP"):
-    for mod in ("M5", "M6"):
-        for lab in ("all", "2022_2024"):
-            n = M.get(f"a1.nested.{p}.{mod}_vs_M3.{lab}")
-            if n:
-                rows.append({"Pathogen–antimicrobial": LABEL[p], "Model": f"{NAMES[mod]} minus FE without consumption ({'2020–2024' if lab == 'all' else '2022–2024, post hoc'})",
-                             "MAE (pp)": f"{n['diff_pp']:+.2f} ({n['lo']:.2f} to {n['hi']:.2f})", "Isolate-weighted MAE (pp)": "",
-                             "80% interval coverage": "", "95% interval coverage": "", "Mean log score": ""})
+    n = M.get(f"a3.nested_shared.{p}")
+    if n:
+        for mod, k in (("M5", "5"), ("M6", "6")):
+            rows.append({"Pathogen–antimicrobial": LABEL[p], "Model": f"{NAMES[mod]} minus FE without consumption, shared extrapolation (15 settings; post hoc)",
+                         "MAE (pp)": f"{n['d' + k + '_min']:+.2f} to {n['d' + k + '_max']:+.2f}; better in {n['n' + k + '_better']}/{n['n_cfg']}",
+                         "Isolate-weighted MAE (pp)": "", "80% interval coverage": "", "95% interval coverage": "", "Mean log score": ""})
 save(pd.DataFrame(rows), "table4_locked_test", "Table 4. Out-of-sample accuracy on the locked test period 2020–2024 (models fitted to 2019 and earlier)")
 
 # Supplementary - reconciliation with Toprak Tuncer 2026

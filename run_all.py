@@ -652,9 +652,76 @@ def exp_a2b(mode, args, pairs, n_boot):
     print("[a2b] done", json.dumps(out, default=float)[:3000], flush=True)
 
 
+def exp_a3(mode, args, pairs, n_boot):
+    """Amendment A3 (post hoc, after R04)."""
+    import statsmodels.api as sm
+
+    from amrtargets.evaluation.forecast import evaluate as ev_fn
+    from amrtargets.models.models import GRIDS
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a3", "mode": mode, "version": 1}
+    d = run_dir("a3", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    if not args.release or not args.reason:
+        print("[a3] REFUSED: uses locked test outcomes; needs --release and --reason", flush=True)
+        return
+    t0 = time.time()
+    log_test_access("a3_nested_shared_config", args.reason, mode)
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    # A3.1 nested comparison with shared extrapolation config
+    rows = []
+    for p in pairs:
+        pp = panel[panel["pair"] == p]
+        tr, te = pp[pp["year"] <= DEV_END], pp[pp["year"] > DEV_END]
+        for c in GRIDS["M3"]:
+            mae = {m: float(ev_fn(tr, te, m, c, {1: 0.3})["abs_err_pp"].mean()) for m in ("M3", "M5", "M6")}
+            rows.append({"pair": p, "k": c["k"], "phi": c["phi"], **{f"mae_{m}": v for m, v in mae.items()},
+                         "d5": mae["M5"] - mae["M3"], "d6": mae["M6"] - mae["M3"]})
+    nt = pd.DataFrame(rows)
+    for p, g in nt.groupby("pair"):
+        out[f"nested_shared.{p}"] = {"d5_min": float(g["d5"].min()), "d5_max": float(g["d5"].max()),
+                                     "n5_better": int((g["d5"] < 0).sum()), "d6_min": float(g["d6"].min()),
+                                     "d6_max": float(g["d6"].max()), "n6_better": int((g["d6"] < 0).sum()), "n_cfg": int(len(g))}
+    # A3.2 country FE + common linear trend (no year FE)
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = panel[(panel["pair"] == p) & (panel["period"] == "dev")].copy()
+        X = df[DL_TERMS].astype(float).copy()
+        cs = sorted(df["country"].unique())
+        for c in cs[1:]:
+            X[f"c_{c}"] = (df["country"] == c).astype(float)
+        X["trend"] = df["year"] - 2012.0
+        X = sm.add_constant(X, has_constant="add")
+        res = sm.GLM((df["R"] / df["N"]).to_numpy(float), X, family=sm.families.Binomial(),
+                     var_weights=df["N"].to_numpy(float)).fit(scale="X2", cov_type="cluster",
+                                                              cov_kwds={"groups": pd.factorize(df["country"])[0]})
+        st = {"res": res, "terms": DL_TERMS, "yeff": {2019: float(res.params["trend"] * 7)}}
+        e = A.lincomb(res, DL_TERMS)
+        ti = RB.t_inference(e["est"], e["se"], len(cs))
+        b = RB.required_beta(st, df, A.TARGETS[p])
+        out[f"noyearfe.{p}"] = {"beta_cum": ti["est"], "lo": ti["lo"], "hi": ti["hi"], "beta_star": b,
+                                "verdict": "supported" if ti["lo"] >= b else ("not supported" if ti["hi"] < b else "not determinable")}
+    # A3.3 multiverse verdict among total-J01 specifications
+    from amrtargets.data.load import ROOT as DROOT
+    mv = pd.read_csv(os.path.join(DROOT, "results", "multiverse_specs.csv")).dropna(subset=["est"])
+    import glob as _g
+    a1m = json.load(open(_g.glob(os.path.join(RUNS, "a1", "*", "seed_0", "metrics.json"))[0]))
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        b = a1m[f"required.{p}"]["beta_star"]
+        m = mv[(mv["pair"] == p) & (mv["exposure"] == "J01_total")]
+        out[f"mv_total.{p}"] = {"n": int(len(m)), "n_not_supported": int((m["hi"] < b).sum()),
+                                "n_supported": int((m["lo"] >= b).sum()), "n_est_ge_bstar": int((m["est"] >= b).sum()),
+                                "min": float(m["est"].min()), "max": float(m["est"].max())}
+    save_run(d, cfg, out, nt, [], t0)
+    print("[a3] done", json.dumps(out, default=float)[:3000], flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3}
 
 
 def main():

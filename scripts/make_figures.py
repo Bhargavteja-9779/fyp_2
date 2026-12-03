@@ -38,7 +38,7 @@ def save(fig, name):
 
 # Figure 1: study flow ----------------------------------------------------------------
 f = M["flow"]
-boxes = [f"EARS-Net country-year-pathogen rows\n(31 countries, 2000–2025): {f['ears_rows_all']}",
+boxes = [f"EARS-Net country-year-pathogen rows\n(30 countries excl. Liechtenstein, 2000–2025): {f['ears_rows_all']}",
          f"Within 2005–2024: {f['after_year_window']}",
          f"≥ 30 tested isolates: {f['after_min_isolates']}",
          f"Matched to ESAC-Net total consumption: {f['after_merge_consumption']}",

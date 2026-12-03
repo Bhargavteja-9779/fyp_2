@@ -1,6 +1,6 @@
 {
   "phase": "P9_review",
-  "step": "J_verify_cycle1",
+  "step": "J_cycle1b_fix",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -21,7 +21,7 @@
     "I",
     "E.6v1"
   ],
-  "next_action": "Independent verifier closes R00-R03 issues against evidence; then launch R04-R13",
+  "next_action": "Write response to R04-R07 + open cycle-1 items; add unit tests (R04-14); STROBE checklist update; verifier; then R08-R13",
   "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
   "topic": "Coherence of EU 2030 antimicrobial consumption and resistance targets: lagged asymmetric country-panel models of consumption -> resistant BSI incidence (MRSA, 3GC-R E. coli, CR K. pneumoniae), validated out-of-sample, with target scenarios",
@@ -30,7 +30,7 @@
     "ESAC-Net from ECDC AER 2019 xlsx / 2021 / 2025 text tables (machine-readable)",
     "WHO GLASS GHO (non-EU external validation)"
   ],
-  "review_round": 1,
+  "review_round": 2,
   "open_fatal": 0,
   "open_major": 0,
   "open_moderate": 0,
@@ -43,5 +43,5 @@
   "session_seq": 1,
   "working_branch": "claude/amazing-albattani-bepjw7",
   "last_commit": null,
-  "updated_utc": "2026-12-02T18:23:06Z"
+  "updated_utc": "2026-12-03T03:15:05Z"
 }
