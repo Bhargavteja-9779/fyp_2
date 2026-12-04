@@ -1,6 +1,6 @@
 {
   "phase": "P9_review",
-  "step": "J_cycle3",
+  "step": "J_cycle4",
   "status": "in_progress",
   "completed_steps": [
     "0.1",
@@ -22,7 +22,7 @@
     "I",
     "J.R00-R13"
   ],
-  "next_action": "Await verifier cycle 3 (REVIEW/verification_cycle3.md) and E.6 v4 scorer (then python scripts/benchmark_compare.py 4). Fix remaining open items. Cycle 3 had MAJOR issues, so run cycle 4 with NEW reviewers R30-R37 (R0,R2,R3,R5,R7,R10,R11,R12) on the fixed version. Exit needs two consecutive minor-only cycles.",
+  "next_action": "Cycle 4 running: R30-R33 (batch 1) then R34-R37 on v10.1 (roster REVIEW/cycle4_roles.md). Then merge, fix (amend before new analyses), respond (REVIEW/response_C4.md), verify. Exit needs two consecutive minor-only cycles.",
   "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
   "topic": "Coherence of EU 2030 antimicrobial consumption and resistance targets: lagged asymmetric country-panel models of consumption -> resistant BSI incidence (MRSA, 3GC-R E. coli, CR K. pneumoniae), validated out-of-sample, with target scenarios",
