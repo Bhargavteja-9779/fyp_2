@@ -246,3 +246,51 @@ def speccurve_permutation(df, nperm, seed, specs=None):
     null = np.array(null)
     return {"median_obs": obs, "n_perm": int(len(null)),
             "p_two_sided": float((np.sum(np.abs(null) >= abs(obs)) + 1) / (len(null) + 1))}
+
+
+def tau2_logit(df, terms):
+    """A13: between-country-year variance of the empirical logit beyond binomial variation (method of moments,
+    truncated at 0), from the primary weighted binomial fixed-effects model."""
+    d = df.dropna(subset=terms)
+    X = _fe_design(d, terms)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        res = sm.GLM((d["R"] / d["N"]).to_numpy(float), X, family=sm.families.Binomial(),
+                     var_weights=d["N"].to_numpy(float)).fit()
+    mu = np.asarray(res.fittedvalues, float)
+    eta = np.log(mu / (1 - mu))
+    y = np.asarray(elogit(d["R"], d["N"]), float)
+    vb = 1 / (d["N"].to_numpy(float) * mu * (1 - mu))
+    return float(max(np.mean((y - eta) ** 2 - vb), 0.0))
+
+
+def weight_vector(df, scheme, tau2=0.0):
+    N = df["N"].to_numpy(float)
+    if scheme == "N":
+        return N
+    if scheme == "sqrtN":
+        return np.sqrt(N)
+    if scheme == "none":
+        return None
+    if scheme == "vc":  # inverse of total logit-scale variance, rescaled to binomial var_weights
+        p = ((df["R"] + 0.5) / (df["N"] + 1)).to_numpy(float)
+        vb = 1 / (N * p * (1 - p))
+        return (1 / (vb + tau2)) / (p * (1 - p))
+    raise ValueError(scheme)
+
+
+def fit_weighted(df, terms, weights, trends=False, cluster=True):
+    """Binomial FE model (optionally with country trends) with given var_weights; returns est and t(G-1) inference."""
+    df = df.dropna(subset=terms)
+    X = _fe_design(df, terms, trends=trends)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        kw = {"cov_type": "cluster", "cov_kwds": {"groups": pd.factorize(df["country"])[0]}} if cluster else {}
+        res = sm.GLM((df["R"] / df["N"]).to_numpy(float), X, family=sm.families.Binomial(),
+                     var_weights=weights).fit(scale="X2", **kw)
+    a = np.array([1.0 if n in terms else 0.0 for n in res.params.index])
+    est = float(a @ res.params.to_numpy())
+    if not cluster:
+        return {"est": est}
+    se = float(np.sqrt(a @ res.cov_params().to_numpy() @ a))
+    return {**t_inference(est, se, df["country"].nunique()), "G": int(df["country"].nunique())}

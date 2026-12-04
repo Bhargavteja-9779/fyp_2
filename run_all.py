@@ -1288,9 +1288,60 @@ def exp_a12(mode, args, pairs, n_boot):
     print("[a12] done", json.dumps(out, default=float)[:2500], flush=True)
 
 
+def exp_a13(mode, args, pairs, n_boot):
+    """Amendment A13 (post hoc, after R24/R25; committed before running; development data only)."""
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a13", "mode": mode, "version": 1}
+    d = run_dir("a13", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    t0 = time.time()
+    out, rows = {}, []
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    dev = panel[panel["period"] == "dev"]
+    nb = 499 if mode == "full" else 5
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = dev[dev["pair"] == p].dropna(subset=DL_TERMS)
+        st = A.fe_fit(df, {}, DL_TERMS)
+        b = RB.required_beta(st, df, A.TARGETS[p])
+        tau2 = RB.tau2_logit(df, DL_TERMS)
+        out[f"tau2.{p}"] = {"tau2": tau2}
+        groups = {c: g for c, g in df.groupby("country")}
+        cs = list(groups)
+        for model, trends in (("levels", False), ("trend", True)):
+            for scheme in ("N", "sqrtN", "none", "vc"):
+                r = RB.fit_weighted(df, DL_TERMS, RB.weight_vector(df, scheme, tau2), trends=trends)
+                rng = np.random.default_rng(20261209)
+                bs = []
+                for _ in range(nb):
+                    pick = rng.choice(cs, len(cs))
+                    bd = pd.concat([groups[c].assign(country=f"{c}#{i}") for i, c in enumerate(pick)], ignore_index=True)
+                    try:
+                        bs.append(RB.fit_weighted(bd, DL_TERMS, RB.weight_vector(bd, scheme, tau2), trends=trends, cluster=False)["est"])
+                    except Exception:
+                        pass
+                bs = np.array(bs, float)
+                bs = bs[np.isfinite(bs)]
+                blo, bhi = float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
+                v = "supported" if blo >= b else ("excluded" if bhi < b else "not determinable")
+                vt = "supported" if r["lo"] >= b else ("excluded" if r["hi"] < b else "not determinable")
+                rows.append({"pair": p, "model": model, "weights": scheme, "est": r["est"], "lo_t": r["lo"], "hi_t": r["hi"],
+                             "boot_lo": blo, "boot_hi": bhi, "n_boot": int(len(bs)), "beta_star": b,
+                             "verdict_boot": v, "verdict_t": vt})
+        sub = [x for x in rows if x["pair"] == p]
+        out[f"summary.{p}"] = {"n": len(sub), "excluded_boot": sum(x["verdict_boot"] == "excluded" for x in sub),
+                               "nd_boot": sum(x["verdict_boot"] == "not determinable" for x in sub),
+                               "supported_boot": sum(x["verdict_boot"] == "supported" for x in sub),
+                               "weighting_independent": all(x["verdict_boot"] == "excluded" for x in sub)}
+    save_run(d, cfg, out, pd.DataFrame(rows), [], t0)
+    print("[a13] done", json.dumps(out, default=float), flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11, "a12": exp_a12}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11, "a12": exp_a12, "a13": exp_a13}
 
 
 def main():
