@@ -142,3 +142,14 @@ specification curve), A11 (country-trend verdicts with MDE; Italy excluded; esti
 | R11-15 | Figure 2 caption names the class for each combination | Fig 2 | fixed |
 | R11-17 | Long-difference OLS and WLS rows added to Table S1 | Table S1 | fixed |
 | R09-20 | Style lint: 0 failures; remaining warnings concern measured robustness | — | justified |
+
+## Third part: verifier 2b open items (manuscript v8)
+
+| Issue | Action | Where | Proposed status |
+|---|---|---|---|
+| R20-1 / R19-1 | Conclusions separated by pathogen: MRSA exclusion rests on the sign-independent trend model (estimate −0.16, upper bound below β*, MDE ≈ β*); for 3GC-R E. coli the text now says the verdict depends on negative estimates and the MDE exceeds β*, so the data give no support but cannot exclude β*; abstract, §3.3, Discussion, policy paragraph and Conclusions changed accordingly; estimand stated next to each conclusion | Abstract; §3.3; §4; §5 | fixed |
+| R19-2 | Policy sentence now: do not count on the consumption target for MRSA; contribution to E. coli and K. pneumoniae targets unknown | §4 | fixed |
+| R13-1 / R19-7 | Abstract states the K. pneumoniae forecasting gain was within sampling variation; single forecast origin stated as a limitation in §2.5 | Abstract; §2.5 | fixed |
+| R09-17 / R14-10 | Abstract 345 words (Frontiers limit 350); background/methods shortened | Abstract | fixed |
+| R19-16 / R09-20 | Post hoc analyses in §2.8 turned into a list; longest Methods sentences in §2.6, §2.8 and §2.10 split | §2.6; §2.8; §2.10 | fixed |
+| V2B-1 | "twelve amendments (A1–A12)"; front matter lists five supplementary tables | §2.1; title page | fixed |
