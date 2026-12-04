@@ -1,0 +1,33 @@
+{
+  "tau2.MRSA": {
+    "tau2": 0.10332908195110761
+  },
+  "summary.MRSA": {
+    "n": 8,
+    "excluded_boot": 6,
+    "nd_boot": 2,
+    "supported_boot": 0,
+    "weighting_independent": false
+  },
+  "tau2.3GCREC": {
+    "tau2": 0.04116117039464148
+  },
+  "summary.3GCREC": {
+    "n": 8,
+    "excluded_boot": 6,
+    "nd_boot": 2,
+    "supported_boot": 0,
+    "weighting_independent": false
+  },
+  "tau2.CRKP": {
+    "tau2": 0.0
+  },
+  "summary.CRKP": {
+    "n": 8,
+    "excluded_boot": 0,
+    "nd_boot": 8,
+    "supported_boot": 0,
+    "weighting_independent": false
+  },
+  "runtime_s": 290.19
+}
