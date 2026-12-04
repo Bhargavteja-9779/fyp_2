@@ -28,13 +28,17 @@ numbers in the manuscript come from `results/`.
 
 ## 2. ESAC-Net (consumption) — exposure
 - Source: ECDC European Surveillance of Antimicrobial Consumption Network. The interactive database
-  (amc.ecdc.europa.eu) is a Power BI embed without an export endpoint; values were therefore transcribed from the
-  official ECDC annual epidemiological report PDFs (www.ecdc.europa.eu), newest vintage per country-year.
+  (amc.ecdc.europa.eu) is a Power BI embed without an export endpoint; values were therefore taken from the
+  machine-readable tables of the ECDC annual epidemiological reports (2025 report for 2019–2025, 2021 report for
+  2012–2018, the 2019 report's downloadable tables for earlier years). Values printed only as images were transcribed
+  independently and used only as a cross-check, never in the analysis.
 - Derived files (versioned in Git, CC BY 4.0, ECDC attribution): data/derived/esac_consumption_long.csv (every
-  vintage, with report/table/page provenance) and esac_consumption_panel.csv (newest vintage).
+  vintage, with report/table/page provenance), esac_consumption_panel.csv and esac_exposure_machine.csv (analysed
+  exposure).
 - Unit: DDD (ATC/DDD index version used by ECDC in each report) per 1 000 inhabitants per day; sectors:
   community, hospital, total. Some countries report total care only or reimbursement data (flagged).
-- Coverage/extraction checks: see data/derived/ESAC_EXTRACTION_REPORT.md (to be finalised).
+- Coverage/extraction checks: data/derived/ESAC_EXTRACTION_REPORT.md; vintage agreement and reliability ratio
+  (Amendments A5.4, A14.4); information flows from the held-out period: data/INFORMATION_FLOWS.md.
 - Known biases: sales vs reimbursement data; DDD revisions by WHO over time; hospital data missing for some
   countries/years; vintages revised retrospectively.
 
