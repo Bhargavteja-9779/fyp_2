@@ -172,7 +172,7 @@ def main():
             dlt = g["beta_cum"] - e["beta_cum"]
             se = float(np.sqrt(se_g ** 2 + se_e ** 2))
             M[f"glass_minus_eu.{p}"] = {"diff": r(dlt), "lo": r(dlt - 1.96 * se), "hi": r(dlt + 1.96 * se)}
-    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13", "a14"):
+    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13", "a14", "a15"):
         for cfg, m, d in runs(exp_name):
             for k, v in m.items():
                 if isinstance(v, dict) and k not in ("longdiff",):
@@ -186,6 +186,13 @@ def main():
         for i, (k, v) in enumerate(M.pop("a9.reconcile").items()):
             M[f"a9.reconcile.S{i}"] = {"label": k, **{kk: r(vv, 3) for kk, vv in v.items() if kk in ("est", "lo", "hi", "p")},
                                        "G": v["G"], "n": v["n"]}
+    mvf = os.path.join(R, "multiverse_specs.csv")
+    if os.path.exists(mvf):
+        mv_ = pd.read_csv(mvf).dropna(subset=["est"])
+        for p_, g in mv_[mv_["exposure"] == "J01_total"].groupby("pair"):
+            M[f"mv_total_summary.{p_}"] = {"n": int(len(g)), "median": r(float(g["est"].median()), 4),
+                                           "min": r(float(g["est"].min()), 4), "max": r(float(g["est"].max()), 4),
+                                           "share_pos": r(float((g["est"] > 0).mean()), 4)}
     if "a7.tally_2x2" in M:
         for p_, cl in M["a7.tally_2x2"].items():
             for c_, v in cl.items():

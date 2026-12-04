@@ -56,7 +56,7 @@ for p in ORDER:
                  "Increases, β+": ci(a["beta_pos"], a["beta_pos_lo"], a["beta_pos_hi"]),
                  "Decreases, β−": ci(a["beta_neg"], a["beta_neg_lo"], a["beta_neg_hi"]),
                  "Class-specific exposure (class): β_cum": (f"{cl[1]}: " + ci(c["beta_cum"], c["lo"], c["hi"])) if c and "beta_cum" in c else "",
-                 "Non-EU GLASS, β_cum": ci(g["beta_cum"], g["lo"], g["hi"]) if g else ""})
+                 "Non-EU GLASS, β_cum (bootstrap 95% CI)": ci(g["beta_cum"], g["boot_lo"], g["boot_hi"]) if g else ""})
 save(pd.DataFrame(rows), "table2_associations",
      "Table 2. Within-country associations between log antibiotic consumption and log-odds of resistance, development period 2005–2019",
      "β_cum: cumulative coefficient over lags 0–2 (EU) or 0–1 (GLASS). Primary interval: percentile interval from 1 999 country-cluster bootstrap replicates, as the protocol specifies; cluster-robust intervals use a t distribution with G − 1 degrees of freedom. Holm-adjusted two-sided p (t reference) for the three target combinations only; the protocol hypothesis was a positive β_cum. β+ and β−: responses to cumulative rises and falls; the protocol-specified Wald test of β+ = β− is reported with Holm adjustment over the three target combinations (the comparison is weakly identified because the partial sums trend within countries). Class-specific exposures use 26–27 countries, 2009–2022 (exploratory).")
@@ -224,4 +224,30 @@ if os.path.exists(f12):
     save(pd.DataFrame(rows), "tableS5_forecast_by_year",
          "Table S5. Forecast error by year and paired differences from persistence, held-out period 2020–2024 (post hoc; Amendment A12)",
          "MAE in percentage points by forecast year. Paired differences: mean over country-years of the model's absolute error minus that of persistence; 95% intervals from 1 999 country-bootstrap replicates (negative = better than persistence). Gradient boosting averaged over its two seeds.")
+# Supplementary - pandemic windows, placebo windows and calibration (A14.6, A15)
+rows = []
+for p in ("MRSA", "3GCREC"):
+    for lab, nm in (("2019_2020_2021", "consumption 2019→2020, resistance 2019→2021"), ("2019_2021_2022", "consumption 2019→2021, resistance 2019→2022"),
+                    ("2019_2021_2023", "consumption 2019→2021, resistance 2019→2023"), ("2019_2022_2024", "consumption 2019→2022, resistance 2019→2024")):
+        w, u = M.get(f"a15.pandemic.{p}.{lab}_w"), M.get(f"a15.pandemic.{p}.{lab}_uw")
+        if w:
+            rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": f"Pandemic: {nm}", "Isolate-weighted (95% CI)": ci(w["est"], w["lo"], w["hi"]),
+                         "Unweighted (95% CI)": ci(u["est"], u["lo"], u["hi"]), "Note": f"mean change in log consumption {w['mean_dx']:.3f}; {w['n']} countries"})
+    for wk, wl in (("w", "Isolate-weighted"), ("uw", "Unweighted")):
+        pl = M.get(f"a15.placebo.{p}.{wk}")
+        if pl:
+            rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": f"Placebo windows 2006–2019 ({wl.lower()}): median (range)",
+                         "Isolate-weighted (95% CI)": f"{pl['median']:.2f} ({pl['min']:.2f} to {pl['max']:.2f})" if wk == "w" else "",
+                         "Unweighted (95% CI)": f"{pl['median']:.2f} ({pl['min']:.2f} to {pl['max']:.2f})" if wk == "uw" else "",
+                         "Note": f"{pl['n_windows']} windows; share ≥ pandemic 2022 coefficient {pl.get('share_ge_pandemic', float('nan')):.2f}"})
+for p in ("MRSA", "3GCREC", "CRKP"):
+    cb = M.get(f"a15.calibration.{p}")
+    if cb:
+        for k, nm in (("levels_N", "levels, isolate weights"), ("levels_none", "levels, unweighted"), ("trend_N", "country trends, isolate weights"), ("trend_none", "country trends, unweighted")):
+            rows.append({"Pathogen–antimicrobial": LABEL[p], "Analysis": f"Simulation with true β_cum = β*: {nm}",
+                         "Isolate-weighted (95% CI)": "", "Unweighted (95% CI)": "",
+                         "Note": f"interval below β* {cb[k]['below']:.3f}; includes {cb[k]['includes']:.3f}; above {cb[k]['above']:.3f} ({cb['nsim']} data sets)"})
+save(pd.DataFrame(rows), "tableS6_pandemic_calibration",
+     "Table S6. Pandemic comparison across windows and weightings, pre-pandemic placebo windows, and simulation calibration of the verdicts (post hoc; Amendments A14 and A15)",
+     "Pandemic and placebo rows: across-country regression of the change in the resistance logit on the change in log total consumption; HC3 intervals with t(n − 2); the intercept absorbs the common change, so the slope uses between-country differences in the change. Pandemic rows use held-out outcomes (logged). Simulation: data generated from the fitted primary model with β_cum = β* plus logit-normal extra variation (τ² from Amendment A13); a well-calibrated 95% interval would lie below β* in about 2.5% of data sets.")
 print("tables written:", sorted(os.listdir(OUT)))

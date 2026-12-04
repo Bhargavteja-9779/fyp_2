@@ -1,0 +1,25 @@
+Pathogen–antimicrobial,Analysis,Isolate-weighted (95% CI),Unweighted (95% CI),Note
+MRSA,"Pandemic: consumption 2019→2020, resistance 2019→2021",0.76 (-1.24 to 2.75),0.27 (-0.83 to 1.37),mean change in log consumption -0.168; 20 countries
+MRSA,"Pandemic: consumption 2019→2021, resistance 2019→2022",1.13 (-0.55 to 2.82),0.29 (-1.32 to 1.91),mean change in log consumption -0.173; 20 countries
+MRSA,"Pandemic: consumption 2019→2021, resistance 2019→2023",1.77 (-1.31 to 4.86),0.70 (-0.69 to 2.09),mean change in log consumption -0.174; 19 countries
+MRSA,"Pandemic: consumption 2019→2022, resistance 2019→2024",-2.14 (-6.78 to 2.50),-1.19 (-2.99 to 0.61),mean change in log consumption 0.006; 20 countries
+MRSA,Placebo windows 2006–2019 (isolate-weighted): median (range),-0.74 (-3.13 to 0.99),,11 windows; share ≥ pandemic 2022 coefficient 0.00
+MRSA,Placebo windows 2006–2019 (unweighted): median (range),,0.05 (-1.56 to 1.55),11 windows; share ≥ pandemic 2022 coefficient 0.36
+"E. coli, 3GC-R","Pandemic: consumption 2019→2020, resistance 2019→2021",-0.13 (-1.01 to 0.75),0.03 (-0.62 to 0.68),mean change in log consumption -0.168; 20 countries
+"E. coli, 3GC-R","Pandemic: consumption 2019→2021, resistance 2019→2022",1.04 (-0.25 to 2.33),0.46 (-0.47 to 1.38),mean change in log consumption -0.173; 20 countries
+"E. coli, 3GC-R","Pandemic: consumption 2019→2021, resistance 2019→2023",0.18 (-1.12 to 1.48),0.14 (-0.84 to 1.13),mean change in log consumption -0.174; 19 countries
+"E. coli, 3GC-R","Pandemic: consumption 2019→2022, resistance 2019→2024",-0.79 (-3.64 to 2.06),0.15 (-1.59 to 1.88),mean change in log consumption 0.006; 20 countries
+"E. coli, 3GC-R",Placebo windows 2006–2019 (isolate-weighted): median (range),-0.68 (-3.36 to 3.76),,11 windows; share ≥ pandemic 2022 coefficient 0.09
+"E. coli, 3GC-R",Placebo windows 2006–2019 (unweighted): median (range),,-0.28 (-2.74 to 1.22),11 windows; share ≥ pandemic 2022 coefficient 0.18
+MRSA,"Simulation with true β_cum = β*: levels, isolate weights",,,interval below β* 0.100; includes 0.845; above 0.055 (200 data sets)
+MRSA,"Simulation with true β_cum = β*: levels, unweighted",,,interval below β* 0.050; includes 0.905; above 0.045 (200 data sets)
+MRSA,"Simulation with true β_cum = β*: country trends, isolate weights",,,interval below β* 0.015; includes 0.950; above 0.035 (200 data sets)
+MRSA,"Simulation with true β_cum = β*: country trends, unweighted",,,interval below β* 0.010; includes 0.955; above 0.035 (200 data sets)
+"E. coli, 3GC-R","Simulation with true β_cum = β*: levels, isolate weights",,,interval below β* 0.075; includes 0.870; above 0.055 (200 data sets)
+"E. coli, 3GC-R","Simulation with true β_cum = β*: levels, unweighted",,,interval below β* 0.035; includes 0.910; above 0.055 (200 data sets)
+"E. coli, 3GC-R","Simulation with true β_cum = β*: country trends, isolate weights",,,interval below β* 0.010; includes 0.980; above 0.010 (200 data sets)
+"E. coli, 3GC-R","Simulation with true β_cum = β*: country trends, unweighted",,,interval below β* 0.035; includes 0.940; above 0.025 (200 data sets)
+"K. pneumoniae, carbapenem-R","Simulation with true β_cum = β*: levels, isolate weights",,,interval below β* 0.455; includes 0.135; above 0.410 (200 data sets)
+"K. pneumoniae, carbapenem-R","Simulation with true β_cum = β*: levels, unweighted",,,interval below β* 0.475; includes 0.130; above 0.395 (200 data sets)
+"K. pneumoniae, carbapenem-R","Simulation with true β_cum = β*: country trends, isolate weights",,,interval below β* 0.445; includes 0.030; above 0.525 (200 data sets)
+"K. pneumoniae, carbapenem-R","Simulation with true β_cum = β*: country trends, unweighted",,,interval below β* 0.345; includes 0.105; above 0.545 (200 data sets)
