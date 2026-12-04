@@ -22,3 +22,5 @@
 - 2026-12-03T03:15:05Z A3 run (nested shared config: CRKP improved 15/15; MRSA/3GCREC worse); all CIs t(G-1); manuscript v3 (claims limited to 20 countries; E. coli weakened).
 
 - 2026-12-03 cycle 2: R14–R18, R21 reviewed v5 (1 FATAL R21-1, 20 MAJOR). Amendments A7–A9 committed before running; v6 written; response_C2.md. Verifier + R19/R20 launched on v6.
+
+- 2026-12-04 cycle 3: R22,R24,R25 (R24/R25: MRSA verdict weighting-dependent). A13 (weights x model) running; A14 done: residual exposure SD 0.062 << 0.223; pandemic 2019-2022 cross-country change coefficients positive (MRSA 1.13, E. coli 1.04) with CIs including beta*. Headline to be reframed in v9: data cannot determine whether the target delivers.
