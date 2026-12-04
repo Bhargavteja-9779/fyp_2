@@ -1339,9 +1339,119 @@ def exp_a13(mode, args, pairs, n_boot):
     print("[a13] done", json.dumps(out, default=float), flush=True)
 
 
+def exp_a14(mode, args, pairs, n_boot):
+    """Amendment A14 (post hoc, after R24/R25; committed before running). A14.6 reads 2019-2022 outcomes (logged)."""
+    import statsmodels.api as sm
+
+    from amrtargets.data.load import ROOT as DROOT
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a14", "mode": mode, "version": 1}
+    d = run_dir("a14", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    if not args.release or not args.reason:
+        print("[a14] REFUSED: A14.6 reads 2019-2022 outcomes; needs --release and --reason", flush=True)
+        return
+    t0 = time.time()
+    out = {}
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    dev = panel[panel["period"] == "dev"]
+
+    def verdict(r, b):
+        return "supported" if r["lo"] >= b else ("excluded" if r["hi"] < b else "not determinable")
+
+    # A14.1 identifying variation
+    cy = dev[dev["pair"] == "MRSA"].drop_duplicates(["country", "year"])
+    X = RB._fe_design(cy.assign(z=0.0), ["z"]).drop(columns=["z"])
+    res = sm.OLS(cy["x"].to_numpy(float), X).fit()
+    resid = np.asarray(res.resid, float)
+    out["variation"] = {"sd_resid_x": float(resid.std(ddof=1)), "cut": float(abs(np.log(0.8))),
+                        "share_abs_resid_gt_cut": float(np.mean(np.abs(resid) > abs(np.log(0.8)))), "n": int(len(resid))}
+    # A14.4 reliability
+    if mode == "full":
+        L = pd.read_csv(os.path.join(DROOT, "data", "derived", "esac_consumption_long.csv"))
+        L = L[(L["indicator"] == "J01_total") & ~L["flag"].fillna("").str.contains("image")]
+        w = L.pivot_table(index=["country_code", "year"], columns="source_report_year", values="value", aggfunc="first")
+        diffs = []
+        for a_, b_ in ((2019, 2021), (2021, 2025)):
+            if a_ in w and b_ in w:
+                diffs += list(np.log(w[b_] / w[a_]).dropna())
+        su2 = float(np.var(diffs, ddof=1) / 2)
+    else:
+        su2 = 0.0
+    sx2 = float(resid.var(ddof=1))
+    lam = 1 - su2 / sx2
+    out["reliability"] = {"sigma2_u": su2, "sigma2_x_resid": sx2, "lambda": lam}
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = dev[dev["pair"] == p]
+        st = A.fe_fit(df, {}, DL_TERMS)
+        b = RB.required_beta(st, df, A.TARGETS[p])
+        r0 = RB.fit_spec(df, DL_TERMS, "fe_w")
+        out[f"reliability_corrected.{p}"] = {"est": r0["est"] / lam, "lo": r0["lo"] / lam, "hi": r0["hi"] / lam,
+                                             "verdict": verdict({"lo": r0["lo"] / lam, "hi": r0["hi"] / lam}, b)}
+        # A14.2 balanced
+        yrs = range(2008, 2020)
+        n = df[df["year"].isin(yrs)].groupby("country")["year"].nunique()
+        bal = df[df["country"].isin(n[n == len(yrs)].index) & df["year"].isin(yrs)]
+        if bal["country"].nunique() >= 5:
+            sb = A.fe_fit(bal, {}, DL_TERMS)
+            bb = RB.required_beta(sb, bal, A.TARGETS[p])
+            rb = RB.fit_spec(bal, DL_TERMS, "fe_w")
+            out[f"balanced.{p}"] = {**{k: rb[k] for k in ("est", "lo", "hi", "G")}, "beta_star": bb, "verdict": verdict(rb, bb)}
+        # A14.3 splice indicators
+        dd = df.copy()
+        extra = []
+        for c in sorted(dd["country"].unique())[1:]:
+            for yy in (2012, 2019):
+                nm = f"sp_{c}_{yy}"
+                dd[nm] = ((dd["country"] == c) & (dd["year"] >= yy)).astype(float)
+                if dd[nm].std() > 0:
+                    extra.append(nm)
+        Xs = RB._fe_design(dd, DL_TERMS + extra)
+        Xs = Xs.loc[:, Xs.std() > 0].assign(const=1.0)
+        import warnings as _w
+        with _w.catch_warnings():
+            _w.simplefilter("ignore")
+            rs = sm.GLM((dd["R"] / dd["N"]).to_numpy(float), Xs, family=sm.families.Binomial(), var_weights=dd["N"].to_numpy(float)).fit(
+                scale="X2", cov_type="cluster", cov_kwds={"groups": pd.factorize(dd["country"])[0]})
+        a = np.array([1.0 if nm in DL_TERMS else 0.0 for nm in rs.params.index])
+        ti = RB.t_inference(float(a @ rs.params.to_numpy()), float(np.sqrt(a @ rs.cov_params().to_numpy() @ a)), dd["country"].nunique())
+        out[f"splice.{p}"] = {**{k: ti[k] for k in ("est", "lo", "hi")}, "verdict": verdict(ti, b)}
+        # A14.5 coverage
+        rc = RB.fit_spec(df[~df["country"].isin(["IT", "FR", "NL"])], DL_TERMS, "fe_w")
+        out[f"excl_coverage.{p}"] = {**{k: rc[k] for k in ("est", "lo", "hi", "G")}, "verdict": verdict(rc, b)}
+        out[f"beta_star.{p}"] = {"beta_star": b}
+    # A14.6 pandemic natural experiment (logged)
+    log_test_access("a14_pandemic", "Amendment A14.6 pandemic natural experiment (2019-2022 changes)", mode)
+    inc = set(dev["country"])
+    c_ = cons.set_index(["country", "year"])["ddd"]
+    for p in ("MRSA", "3GCREC"):
+        e = ears[(ears["pair"] == p) & ears["country"].isin(inc) & (ears["N"] >= 30)].set_index(["country", "year"])
+        rows = []
+        for cc in sorted(inc):
+            if all(k in e.index for k in ((cc, 2019), (cc, 2022))) and all(k in c_.index for k in ((cc, 2019), (cc, 2021))):
+                y0 = np.log((e.loc[(cc, 2019), "R"] + 0.5) / (e.loc[(cc, 2019), "N"] - e.loc[(cc, 2019), "R"] + 0.5))
+                y1 = np.log((e.loc[(cc, 2022), "R"] + 0.5) / (e.loc[(cc, 2022), "N"] - e.loc[(cc, 2022), "R"] + 0.5))
+                rows.append({"country": cc, "dy": y1 - y0, "dx": np.log(c_[(cc, 2021)] / c_[(cc, 2019)]),
+                             "w": e.loc[(cc, 2019), "N"] + e.loc[(cc, 2022), "N"]})
+        j = pd.DataFrame(rows)
+        if len(j) >= 5:
+            rr = sm.WLS(j["dy"], sm.add_constant(j["dx"]), weights=j["w"]).fit(cov_type="HC3")
+            est, se = float(rr.params.iloc[1]), float(rr.bse.iloc[1])
+            from scipy import stats as sst
+            q = sst.t.ppf(0.975, len(j) - 2)
+            b = out[f"beta_star.{p}"]["beta_star"]
+            r_ = {"est": est, "lo": est - q * se, "hi": est + q * se}
+            out[f"pandemic.{p}"] = {**r_, "n": int(len(j)), "mean_dx": float(j["dx"].mean()), "verdict": verdict(r_, b)}
+    save_run(d, cfg, out, None, [], t0)
+    print("[a14] done", json.dumps(out, default=float), flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11, "a12": exp_a12, "a13": exp_a13}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11, "a12": exp_a12, "a13": exp_a13, "a14": exp_a14}
 
 
 def main():
