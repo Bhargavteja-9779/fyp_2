@@ -379,3 +379,20 @@ A13.2 Reporting rule fixed in advance: a "not supported" verdict is reported as 
 Note: the country-trend model was promoted in A11 after its estimate was known (R24); A13 assesses it under
 alternative weights and states this ordering.
 Run: `python run_all.py --mode full --only a13`.
+
+## Amendment A14 — 2026-12-04T03:26:09Z (after R24/R25; committed and pushed before A14 code is written or run; post hoc)
+Development data only (A14.1–A14.5):
+A14.1 Identifying variation (R24-4): SD of log total consumption after removing country and year effects, compared
+      with the 20% cut (|log 0.8| = 0.223); share of country-years whose residual exceeds 0.223 in absolute value.
+A14.2 Balanced panel (R25-4): primary model and β* on countries observed in every development year 2008–2019.
+A14.3 Splice indicators (R25-3): primary model plus country-specific level shifts from 2012 and from 2019 in
+      consumption-series vintage (country × [year ≥ 2012] and country × [year ≥ 2019] as covariates).
+A14.4 Measurement error (R24-5): reliability ratio λ = 1 − σ²_u / σ²_x̃, where σ²_u is the variance of log differences
+      between overlapping report vintages (halved, as each value has its own error) and σ²_x̃ the residual variance of x
+      after country and year effects; reliability-corrected β_cum = β_cum / λ for the primary model.
+A14.5 Coverage (R25-7): primary model excluding Italy, France and the Netherlands (documented EARS-Net coverage changes).
+Uses 2019–2022 outcomes, logged in the test-access log (A14.6):
+A14.6 Pandemic natural experiment (R25-6): across countries, change in the MRSA (and 3GC-R E. coli) empirical logit from
+      2019 to 2022 regressed on the change in log total consumption from 2019 to 2021 (lag 1), net of the EU-wide mean
+      change (intercept), weighted by isolates; coefficient with HC3 95% CI compared with β* and the primary estimate.
+Run: `python run_all.py --mode full --only a14 --release --reason "A14 robustness incl. pandemic natural experiment"`.
