@@ -396,3 +396,22 @@ A14.6 Pandemic natural experiment (R25-6): across countries, change in the MRSA 
       2019 to 2022 regressed on the change in log total consumption from 2019 to 2021 (lag 1), net of the EU-wide mean
       change (intercept), weighted by isolates; coefficient with HC3 95% CI compared with β* and the primary estimate.
 Run: `python run_all.py --mode full --only a14 --release --reason "A14 robustness incl. pandemic natural experiment"`.
+
+## Amendment A15 — 2026-12-04T09:25:57Z (after R26–R29; committed and pushed before A15 code is written or run; post hoc)
+Note (R29): the pandemic comparison (A14.6) was specified after the 2019–2024 outcomes had been seen in the release
+run; A15.1–A15.2 report all windows and weightings so that it can be judged against comparable periods.
+A15.1 Pandemic comparison variants (uses held-out outcomes; logged): cross-country regression of the change in the
+      resistance logit on the change in log total consumption, with isolate weights and unweighted, for windows
+      (consumption 2019→2020, resistance 2019→2021), (2019→2021, 2019→2022) [A14.6], (2019→2021, 2019→2023) and
+      (2019→2022, 2019→2024); MRSA and 3GC-R E. coli; HC3 intervals with t(n−2).
+A15.2 Placebo windows (development data): the same regression for every pre-pandemic window with consumption change
+      over years t0→t0+2 and resistance change over t0→t0+3, t0 = 2006…2016, both weightings; the distribution of
+      coefficients and the share of windows whose coefficient is at least the pandemic coefficient.
+A15.3 Simulation calibration (development data): 200 data sets generated from the primary model's fitted country
+      and year effects with β_cum fixed at β* (equal lag spreading), binomial sampling at the observed N plus logit-
+      normal noise with the A13 τ²; each analysed with the primary (isolate-weighted) and country-trend models,
+      isolate-weighted and unweighted; share of data sets in which the 95% t(G−1) interval lies below β* (false
+      "not supported"), includes it, or lies above it. Seed 20261210.
+A15.4 Spain (R28): community-consumption model in the 23-country set excluding Spain, and excluding Spain's years
+      from 2016 (data-source change).
+Run: `python run_all.py --mode full --only a15 --release --reason "A15 pandemic variants and calibration"`.
