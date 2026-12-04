@@ -62,3 +62,66 @@ the data neither support nor reliably exclude the expectation. New title states 
 | R25-7 | Coverage exclusion (IT, FR, NL; A14.5); testing-intensity adjustment described as crude | §4; S4 | fixed |
 | R25-8 | No open compilation of transition years; limitation stated | §4 | limitation_accepted |
 | R25-9 | DATASETS.md/INFORMATION_FLOWS.md updated | data/ | fixed |
+
+## Batch 2: R26–R29 (manuscript v10)
+
+New analyses: Amendment A15 (committed before running): pandemic comparison across four windows and two weightings
+(logged, entry 12), eleven pre-pandemic placebo windows, simulation calibration of the verdicts (200 data sets with true
+β_cum = β*), and the Spain data-source break. Results in Table S6 and §3.3.
+
+Headline after A15: the pandemic comparison is inconclusive (positive with isolate weights for windows ending 2021–2023,
+above all pre-pandemic windows weighted, but unweighted within the pre-pandemic range, negative for the window ending
+2024); the isolate-weighted levels verdicts are somewhat anti-conservative (false "not supported" 10% / 7.5% vs 2.5%);
+the wider-set non-determinable MRSA verdict was due to Spain's 2016 break. Conclusions: the data do not support the
+expectation but cannot reliably exclude it.
+
+| Issue | Action | Where | Proposed status |
+|---|---|---|---|
+| R26-1 | All windows (outcome end years 2021–2024) × weighted/unweighted reported; pandemic called inconclusive | §3.3; Table S6 | fixed |
+| R26-2 | Simulation calibration with true β_cum = β* (A15.3) | §3.3; Table S6 | fixed |
+| R26-3 | Formal weighted-vs-unweighted equality test not run; the paper now reports dependence descriptively (verdict flips across 8 pre-declared fits) and does not claim a difference in estimands | §3.3 | justified |
+| R26-4 | Abstract and §3.2 give median and range of the 16 total-consumption specifications; sign stated as "not positive" | Abstract | fixed |
+| R26-5 | Total-care values for community-only reporters are not machine-readable to us (ECDC dashboard); Spain break resolved (A15.4); limitation kept | §3.3; §4 | limitation_accepted |
+| R26-6 | Reliability claim reworded: vintage revisions negligible, independent measurement error not measured | §3.3 | fixed |
+| R26-7 | Frequency decomposition not run; Discussion states that estimates reflect short-run deviations and the target a sustained cut; long-difference and dynamic models reported | §4; Table S4 | justified |
+| R26-8 | Few-cluster inference: t(G*−1), bootstrap, CRKP called uninformative; WCR not established for binomial GLM | §3.3; §4 | limitation_accepted |
+| R26-9 | Implied change at bounds not added; β* comparison reported with CIs and the Singer-implied 4–8% range given in Discussion | §4 | justified |
+| R26-10 | Balanced/splice/coverage checks run for the isolate-weighted model only; text now says "primary verdicts" | §3.3 | justified |
+| R26-11 | Placeholders | — | human_required |
+| R27-1 | Abstract leads with "not supported" hypothesis, specification range and fragility; title declarative | Abstract; title | fixed |
+| R27-2 | Abstract states the β* analysis was added after the main results; amendments listed with commit status in §2.1 | Abstract; §2.1 | fixed |
+| R27-3 | Abstract/§4/§5 state that estimates rest on within-country variation much smaller than a 20% cut; pandemic examined and inconclusive | Abstract; §4 | fixed |
+| R27-4 | 23-country community analysis, Spain sensitivity, included-vs-excluded comparison in §3.2–3.3; conclusions limited to 20 countries | §3.2; §5 | fixed |
+| R27-5 | Lead placebo and autocorrelation reported with their limitations; Holm p reported as protocol-specified two-sided test | §3.2 | justified |
+| R27-6 | Table 2 GLASS column now bootstrap, as text and figure | Table 2 | fixed |
+| R27-7 | MRSA EU–GLASS difference with CI; "could not be distinguished" | §3.6 | fixed |
+| R27-8 | Pandemic described as compatible with zero, β* and the primary estimate; "differ from the pandemic pattern" removed | §3.3; Abstract; §5 | fixed |
+| R27-9 | Forecasting kept (protocol-specified RQ3; removing it would be selective reporting); limitation of FE backbone stated | §3.5 | justified |
+| R27-10 | Table 3 summarises the comparison per combination; all other specifications in supplements; Figure 3 distinguishes total from other exposures | Table 3; Fig 3 | partially fixed |
+| R27-11 | Isolate counts per country-year are in results/runs (predictions files) and Table 1; stable-reporting subset via coverage exclusion (A14.5) and weight cap (A7.6) | Table S4 | justified |
+| R27-12 | Class-switching analyses not added (exploratory class analyses already limited) | §3.4 | justified |
+| R27-13 | Policy wording: contribution cannot be quantified; plan for a range from none to the 4–8% implied by global elasticities | §4 | fixed |
+| R27-14 | Methods kept with post hoc list; process narrative condensed in §2.1/§2.10; full detail in protocol file and notes | §2 | partially fixed |
+| R27-15 | Weight definitions named (2019 resistant isolates for β*; isolates tested for estimation) | §2.6; §3.3 | fixed |
+| R27-16 | Figure 2 β* marks not added (β* differs by combination and is in Table 3 and Figure 3) | — | justified |
+| R27-17 | Title declarative | title | fixed |
+| R27-18 | Placeholders | — | human_required |
+| R28-1 | Pandemic weighting disclosed; unweighted and other windows reported; "differ from the pattern" removed | §3.3; Table S6 | fixed |
+| R28-2 | Spain break disclosed; without Spain MRSA −3.37, below β* | §3.3 | fixed |
+| R28-3 | MDE, calibration and weighting rule reported; the same weighting scrutiny applied to the pandemic comparison | §3.3 | fixed |
+| R28-4 | Text states the slope uses between-country differences in the fall; the common fall is absorbed by the intercept | §3.3 | fixed |
+| R28-5 | §2.1 now A1–A15 with commit-order caveat | §2.1 | fixed |
+| R28-6 | Abstract shortened (312 words); detail moved to Tables S4–S6 | Abstract | partially fixed |
+| R28-7 | τ² = 0 for CRKP stated in Table S6 note context; variance-component fits equal isolate-weighted fits for CRKP | Table S4 | fixed |
+| R28-8 | LT 2008–09 and EL 2005–06 breaks: EL is in the documented-change exclusion; LT not excluded (stated as limitation of the break list) | §2.8 | limitation_accepted |
+| R28-9 | "unweighted or variance-component weighted" | Abstract | fixed |
+| R28-10 | Placeholders | — | human_required |
+| R29-1 | §3.3 states that the pandemic window was specified after the held-out outcomes were seen; all end years reported (A15.1) | §3.3; Table S6 | fixed |
+| R29-2 | AI statement rewritten: the agent selected the question, wrote protocol and amendments, chose and ran analyses, drafted text; authors to state their decisions | AI statement; §2.1 | partially fixed (human) |
+| R29-3 | §2.1 A1–A15; checklist 12 entries | §2.1; checklist | fixed |
+| R29-4 | §2.1 states commit order is the only guarantee and code was sometimes drafted first | §2.1 | fixed |
+| R29-5 | Jeffrey and Meschiari reworded to match sources | §1; §4 | fixed |
+| R29-6 | DATA_LICENCE.md separates code (MIT), ECDC (CC BY 4.0), OWID, and WHO (terms unconfirmed; delete before release if not permitted) | DATA_LICENCE.md | human_required |
+| R29-7 | results/test_access_log_notes.md: outcome years read and status per entry; Figure 5/S1 display use noted | results/ | fixed |
+| R29-8 | Similarity report limitation stated; full-text check at submission | — | human_required |
+| R29-9 | Placeholders | — | human_required |
