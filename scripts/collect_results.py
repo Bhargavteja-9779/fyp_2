@@ -172,7 +172,7 @@ def main():
             dlt = g["beta_cum"] - e["beta_cum"]
             se = float(np.sqrt(se_g ** 2 + se_e ** 2))
             M[f"glass_minus_eu.{p}"] = {"diff": r(dlt), "lo": r(dlt - 1.96 * se), "hi": r(dlt + 1.96 * se)}
-    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12"):
+    for exp_name in ("a2", "a2b", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13", "a14"):
         for cfg, m, d in runs(exp_name):
             for k, v in m.items():
                 if isinstance(v, dict) and k not in ("longdiff",):
@@ -190,6 +190,12 @@ def main():
         for p_, cl in M["a7.tally_2x2"].items():
             for c_, v in cl.items():
                 v["nd"] = v["not determinable"]
+    for cfg, m, d in runs("a13"):
+        import shutil
+        shutil.copy(os.path.join(d, "predictions.csv"), os.path.join(R, "a13_specs.csv"))
+        for _, rr in pd.read_csv(os.path.join(d, "predictions.csv")).iterrows():
+            M[f"a13.{rr['model']}_{rr['weights']}.{rr['pair']}"] = {k: (r(rr[k], 4) if isinstance(rr[k], float) else rr[k])
+                                                                     for k in ("est", "boot_lo", "boot_hi", "lo_t", "hi_t", "verdict_boot")}
     for cfg, m, d in runs("a12"):
         import shutil
         shutil.copy(os.path.join(d, "predictions.csv"), os.path.join(R, "a12_mae_by_year.csv"))

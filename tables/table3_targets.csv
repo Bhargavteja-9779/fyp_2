@@ -1,4 +1,4 @@
-Pathogen–antimicrobial,2030 target (%),Required β* (95% CI),Estimated β_cum (bootstrap 95% CI); verdict,Effective clusters G* (of 20),Levels: weighted; unweighted,Differences: weighted; unweighted,Permutation p: protocol (primary model); specification curve
-MRSA,-15.0,1.09 (0.90 to 1.16),-1.97 (-3.02 to -0.67); not supported,9.6,W 2 / 0 / 0; U 2 / 0 / 0,W 4 / 0 / 0; U 0 / 4 / 0,0.019; 0.37
-"E. coli, 3GC-R",-10.0,0.65 (0.58 to 0.70),-0.99 (-1.69 to -0.35); not supported,10.7,W 2 / 0 / 0; U 2 / 0 / 0,W 4 / 0 / 0; U 3 / 1 / 0,0.027; 0.06
-"K. pneumoniae, carbapenem-R",-5.0,0.36 (0.28 to 0.47),3.27 (-6.55 to 9.91); not determinable,4.7,W 0 / 2 / 0; U 0 / 2 / 0,W 0 / 4 / 0; U 0 / 2 / 2,0.601; 0.21
+Pathogen–antimicrobial,2030 target (%),Required β* (95% CI),Estimated β_cum (bootstrap 95% CI); verdict,Effective clusters G* (of 20),Levels: weighted; unweighted,Differences: weighted; unweighted,Model × weighting fits below β* (of 8),Pandemic 2019–2022 cross-country change coefficient (95% CI),Permutation p: protocol (primary model); specification curve
+MRSA,-15.0,1.09 (0.90 to 1.16),-1.97 (-3.02 to -0.67); not supported,9.6,W 2 / 0 / 0; U 2 / 0 / 0,W 4 / 0 / 0; U 0 / 4 / 0,6,1.13 (-0.55 to 2.82),0.019; 0.37
+"E. coli, 3GC-R",-10.0,0.65 (0.58 to 0.70),-0.99 (-1.69 to -0.35); not supported,10.7,W 2 / 0 / 0; U 2 / 0 / 0,W 4 / 0 / 0; U 3 / 1 / 0,6,1.04 (-0.25 to 2.33),0.027; 0.06
+"K. pneumoniae, carbapenem-R",-5.0,0.36 (0.28 to 0.47),3.27 (-6.55 to 9.91); not determinable,4.7,W 0 / 2 / 0; U 0 / 2 / 0,W 0 / 4 / 0; U 0 / 2 / 2,0,not estimated,0.601; 0.21
