@@ -366,3 +366,16 @@ A12.1 Per-year MAE (2020–2024) for every model and target combination, from th
 A12.2 Paired MAE difference of every model minus persistence (M0), all test years and 2022–2024, with a 95% country
       bootstrap interval (1 999 replicates, seed 20261208).
 Run: `python run_all.py --mode full --only a12 --release --reason "A12 per-year MAE and paired differences"`.
+
+## Amendment A13 — 2026-12-04T03:25:11Z (after R24/R25; committed and pushed before A13 code is written or run; post hoc; development data only)
+A13.1 Weighting × model (R24, R25): for the three target combinations, the primary levels model and the country-trend
+      model are fitted with four weightings: isolates N (primary), √N, none, and variance-component weights
+      w = 1 / (1/(N·p̂(1−p̂)) + τ²) on the logit scale, where τ² is the between-country-year variance of the empirical
+      logit beyond binomial variation, estimated by method of moments from the primary model's Pearson residuals.
+      For each: β_cum, t(G−1) interval, country-cluster bootstrap 95% interval (499 replicates, seed 20261209), and
+      verdict against the primary β* (using the bootstrap interval).
+A13.2 Reporting rule fixed in advance: a "not supported" verdict is reported as weighting-independent only if it holds
+      under all four weightings in both models; otherwise the text reports it as dependent on weighting.
+Note: the country-trend model was promoted in A11 after its estimate was known (R24); A13 assesses it under
+alternative weights and states this ordering.
+Run: `python run_all.py --mode full --only a13`.
