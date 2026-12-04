@@ -1,0 +1,120 @@
+{
+  "variation": {
+    "sd_resid_x": 0.06172209072264224,
+    "cut": 0.2231435513142097,
+    "share_abs_resid_gt_cut": 0.0,
+    "n": 269
+  },
+  "reliability": {
+    "sigma2_u": 7.00141977544373e-05,
+    "sigma2_x_resid": 0.0038096164831740793,
+    "lambda": 0.981621720174808
+  },
+  "reliability_corrected.MRSA": {
+    "est": -2.007894197886924,
+    "lo": -3.137188936461014,
+    "hi": -0.8785994593128342,
+    "verdict": "excluded"
+  },
+  "balanced.MRSA": {
+    "est": -1.0872820170431359,
+    "lo": -2.1338055861663685,
+    "hi": -0.04075844791990324,
+    "G": 14,
+    "beta_star": 0.9191036224365234,
+    "verdict": "excluded"
+  },
+  "splice.MRSA": {
+    "est": -1.1420094131243173,
+    "lo": -2.604141421259996,
+    "hi": 0.32012259501136175,
+    "verdict": "excluded"
+  },
+  "excl_coverage.MRSA": {
+    "est": -1.7226828295639272,
+    "lo": -3.1914913010546666,
+    "hi": -0.2538743580731875,
+    "G": 17,
+    "verdict": "excluded"
+  },
+  "beta_star.MRSA": {
+    "beta_star": 1.092367172241211
+  },
+  "reliability_corrected.3GCREC": {
+    "est": -1.0091158786533174,
+    "lo": -1.77162321174187,
+    "hi": -0.24660854556476494,
+    "verdict": "excluded"
+  },
+  "balanced.3GCREC": {
+    "est": -0.38643868413833116,
+    "lo": -1.1249221015679294,
+    "hi": 0.3520447332912672,
+    "G": 14,
+    "beta_star": 0.5903720855712891,
+    "verdict": "excluded"
+  },
+  "splice.3GCREC": {
+    "est": -0.8015451014695644,
+    "lo": -1.0091201230555717,
+    "hi": -0.593970079883557,
+    "verdict": "excluded"
+  },
+  "excl_coverage.3GCREC": {
+    "est": -1.0540212801359283,
+    "lo": -1.8073132821321711,
+    "hi": -0.3007292781396854,
+    "G": 17,
+    "verdict": "excluded"
+  },
+  "beta_star.3GCREC": {
+    "beta_star": 0.6525707244873047
+  },
+  "reliability_corrected.CRKP": {
+    "est": 3.331399509611061,
+    "lo": -0.9841028966129225,
+    "hi": 7.646901915835044,
+    "verdict": "not determinable"
+  },
+  "balanced.CRKP": {
+    "est": 1.9296395399130324,
+    "lo": -7.3479679870774754,
+    "hi": 11.207247066903541,
+    "G": 11,
+    "beta_star": 0.4644298553466797,
+    "verdict": "not determinable"
+  },
+  "splice.CRKP": {
+    "est": 1.1862068896291258,
+    "lo": -2.08865077771093,
+    "hi": 4.461064556969182,
+    "verdict": "not determinable"
+  },
+  "excl_coverage.CRKP": {
+    "est": -2.2863347964313103,
+    "lo": -10.507953262478763,
+    "hi": 5.935283669616142,
+    "G": 17,
+    "verdict": "not determinable"
+  },
+  "beta_star.CRKP": {
+    "beta_star": 0.35531044006347656
+  },
+  "pandemic.MRSA": {
+    "est": 1.1333913336368906,
+    "lo": -0.5532580385609602,
+    "hi": 2.8200407058347414,
+    "n": 20,
+    "mean_dx": -0.17329621585567048,
+    "verdict": "not determinable"
+  },
+  "pandemic.3GCREC": {
+    "est": 1.0398367177515724,
+    "lo": -0.24925857064518575,
+    "hi": 2.3289320061483307,
+    "n": 20,
+    "mean_dx": -0.17329621585567048,
+    "verdict": "not determinable"
+  },
+  "runtime_s": 0.9
+}
