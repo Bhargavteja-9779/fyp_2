@@ -6,13 +6,13 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 (resistant/tested isolates) × ESAC-Net (DDD/1000/day, machine-readable report tables), 20 EU/EEA countries 2005–2019
 (development), locked test 2020–2024, WHO GLASS non-EU replication. Journal: Frontiers in Public Health (IDEP).
 
-## Current headline (manuscript v6, after review cycle 2 batch 1 = R14–R18, R21)
-- Protocol H1 (positive within-country association) NOT supported for MRSA/3GC-R E. coli; primary intervals now the
-  protocol's bootstrap intervals (deviation from A3.4 disclosed, R21-1 FATAL).
-- β*: MRSA 1.09, E. coli 0.65, CRKP 0.36. MRSA/E. coli: primary + all weighted estimators (levels and differences)
-  below β*; only unweighted differences cannot exclude (MRSA). Negative sign fragile (spec-curve permutation p 0.39/0.06).
-- CRKP uninformative: G* 4.7; excl. Greece → supported, excl. Italy → not determinable.
-- A9 corrected reconciliation (log-log published model on our data: +0.32, n.s.). Test-access log: 9 entries.
+## Current headline (manuscript v9, after cycle 3 batch 1 = R22–R25)
+- Title is now a question. Conclusion: 2005–2019 surveillance data neither support nor reliably exclude that a 20%
+  consumption cut delivers the MRSA / 3GC-R E. coli targets. Within-country associations not positive; exclusion of
+  β* is weighting-dependent (A13: 6/8 fits); identifying variation SD 0.062 vs cut 0.223 (A14.1); pandemic
+  2019–2022 cross-country coefficients MRSA 1.13, E. coli 1.04, CIs include β* (A14.6, logged). CRKP uninformative.
+- β*: MRSA 1.09, E. coli 0.65, CRKP 0.36. Singer 2026 elasticities (0.36, 0.19) also below β*.
+- Test-access log: 11 entries. Amendments A1–A14 (A7–A14 committed before running).
 
 ## Done
 - Journal selection, guidelines, landscape, candidates, literature matrix (55), novelty map, benchmark gate v1 passed.
@@ -21,7 +21,7 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 - Review cycle 1 complete: R00–R13, responses REVIEW/response_*.md, verifier rounds 1, 1b, 1c; tags review-R1..R4.
 
 ## Running (if the worker restarted, re-launch what is missing)
-- Cycle 3 batch 1: R22 (editor), R23 (novelty, opus), R24 (stats, opus), R25 (data) on v8. Batch 2 next: R26–R29.
+- Cycle 3 batch 2 on v9: R26 (competitor), R27 (AE), R28 (final rejector, opus), R29 (integrity).
 
 ## Next three actions
 1. Commit verifier 2b + scorer; `python scripts/benchmark_compare.py 3`; fix remaining open items.
@@ -39,7 +39,7 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 - Journal speed: median 70 d (meets ≤ 90, not ≤ 60 preference).
 - Git tag pushes refused by proxy; tag map in STATE/tags.md.
 - EARS-Net lacks coverage → proportions modelled; incidence translation assumes total BSI unaffected.
-- Test-access log: 10 entries (incl. A9 corrected reconciliation, A12 per-year MAE) — Methods 2.10 updated.
+- Test-access log: 11 entries — Methods 2.10 lists them.
 
 ## HUMAN BLOCKERS (only for final packaging; work continues)
 - Author names/affiliations/CRediT/funding/COI, repository DOI (Zenodo), ethics confirmation, exact AI model/version
