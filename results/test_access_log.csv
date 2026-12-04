@@ -10,3 +10,4 @@ time_utc,commit,experiment,method_version,mode,reason
 2026-12-03T15:21:54.790371+00:00,927a828c4d0179cf4deda13097857b771569fcbd,a9_reconciliation,amrtargets-0.1.0,full,"Amendment A9.1 corrected reconciliation (log-log TWFE, EU-27, 2013-2023)"
 2026-12-03T21:17:56.234342+00:00,203a4058d3b64bf31368ec2c46f4ecfdff96a6b7,a12_peryear,amrtargets-0.1.0,full,"Amendment A12 per-year MAE and paired differences vs persistence (released predictions)"
 2026-12-04T03:27:01.784815+00:00,0a4c9ab0f3bf0c32961bb11d251f4eb0d995f390,a14_pandemic,amrtargets-0.1.0,full,"Amendment A14.6 pandemic natural experiment (2019-2022 changes)"
+2026-12-04T09:28:37.856384+00:00,7eccdf506abf806495c44a40e7c520b192f37a15,a15_pandemic_variants,amrtargets-0.1.0,full,"Amendment A15.1 pandemic comparison windows and weightings"
