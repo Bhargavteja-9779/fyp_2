@@ -126,7 +126,7 @@ save(fig, "fig3_specification_curve")
 # Figure 4: locked test accuracy -----------------------------------------------------
 NAMES = {"M0": "Persistence", "M1": "Linear trend", "M2": "Exp. smoothing", "M3": "FE, no consumption",
          "M4": "Gradient boosting", "M5": "FE + consumption", "M6": "FE + asym. consumption"}
-fig, axes = plt.subplots(1, 3, figsize=(170 * MM, 70 * MM), sharey=True)
+fig, axes = plt.subplots(1, 3, figsize=(150 * MM, 72 * MM), sharey=True)
 for ax, p in zip(axes, prim):
     vals = [M[f"test.{p}.{m}"]["mae_pp"] for m in NAMES]
     cols = [C2 if m in ("M4", "M5", "M6") else C1 for m in NAMES]
