@@ -1449,9 +1449,114 @@ def exp_a14(mode, args, pairs, n_boot):
     print("[a14] done", json.dumps(out, default=float), flush=True)
 
 
+def exp_a15(mode, args, pairs, n_boot):
+    """Amendment A15 (post hoc, after R26-R29; committed before running). A15.1 reads held-out outcomes (logged)."""
+    import statsmodels.api as sm
+    from scipy import stats as sst
+
+    from amrtargets.models.models import expit
+    from amrtargets.preprocessing.panel import build_panel as bp
+    from amrtargets.statistics import robustness as RB
+    cfg = {"exp": "a15", "mode": mode, "version": 1}
+    d = run_dir("a15", cfg, 0)
+    if os.path.exists(os.path.join(d, "DONE")) and args.resume:
+        return
+    if not args.release or not args.reason:
+        print("[a15] REFUSED: A15.1 reads held-out outcomes; needs --release and --reason", flush=True)
+        return
+    t0 = time.time()
+    out, rows = {}, []
+    ears, cons = load_data(mode)
+    panel, _ = bp(ears, cons)
+    dev = panel[panel["period"] == "dev"]
+    inc = sorted(set(dev["country"]))
+    c_ = cons.set_index(["country", "year"])["ddd"]
+
+    def change_reg(p, xc0, xc1, yr0, yr1, weighted):
+        e = ears[(ears["pair"] == p) & ears["country"].isin(inc) & (ears["N"] >= 30)].set_index(["country", "year"])
+        rr = []
+        for cc in inc:
+            ks = ((cc, yr0), (cc, yr1))
+            if all(k in e.index for k in ks) and all((cc, y) in c_.index for y in (xc0, xc1)):
+                lg = [np.log((e.loc[k, "R"] + 0.5) / (e.loc[k, "N"] - e.loc[k, "R"] + 0.5)) for k in ks]
+                rr.append({"dy": lg[1] - lg[0], "dx": np.log(c_[(cc, xc1)] / c_[(cc, xc0)]), "w": e.loc[ks[0], "N"] + e.loc[ks[1], "N"]})
+        j = pd.DataFrame(rr)
+        if len(j) < 6:
+            return None
+        m = sm.WLS(j["dy"], sm.add_constant(j["dx"]), weights=j["w"] if weighted else 1.0).fit(cov_type="HC3")
+        est, se = float(m.params.iloc[1]), float(m.bse.iloc[1])
+        q = sst.t.ppf(0.975, len(j) - 2)
+        return {"est": est, "lo": est - q * se, "hi": est + q * se, "n": int(len(j)), "mean_dx": float(j["dx"].mean())}
+
+    bstar = {}
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = dev[dev["pair"] == p]
+        bstar[p] = RB.required_beta(A.fe_fit(df, {}, DL_TERMS), df, A.TARGETS[p])
+    # A15.2 placebo windows (development data)
+    for p in ("MRSA", "3GCREC"):
+        for w in (True, False):
+            co = []
+            for s in range(2006, 2017):
+                r = change_reg(p, s, s + 2, s, s + 3, w)
+                if r:
+                    co.append(r["est"])
+                    rows.append({"block": "A15.2", "pair": p, "weighted": w, "window": f"{s}-{s + 3}", **r})
+            out[f"placebo.{p}.{'w' if w else 'uw'}"] = {"n_windows": len(co), "median": float(np.median(co)),
+                                                       "min": float(np.min(co)), "max": float(np.max(co)), "coefs": co}
+    # A15.3 simulation calibration (development data)
+    nsim = 200 if mode == "full" else 3
+    rng = np.random.default_rng(20261210)
+    for p in ("MRSA", "3GCREC", "CRKP"):
+        df = dev[dev["pair"] == p].dropna(subset=DL_TERMS).copy()
+        st = A.fe_fit(df, {}, DL_TERMS)
+        mu = np.clip(np.asarray(st["res"].fittedvalues, float), 1e-6, 1 - 1e-6)
+        eta = np.log(mu / (1 - mu)) - sum(st["res"].params[t_] * df[t_].to_numpy(float) for t_ in DL_TERMS)
+        tau2 = RB.tau2_logit(df, DL_TERMS)
+        b = bstar[p]
+        res = {f"{m}_{w}": {"below": 0, "includes": 0, "above": 0} for m in ("levels", "trend") for w in ("N", "none")}
+        for _ in range(nsim):
+            e2 = eta + (b / len(DL_TERMS)) * sum(df[t_].to_numpy(float) for t_ in DL_TERMS) + rng.normal(0, np.sqrt(tau2), len(df))
+            sim = df.assign(R=rng.binomial(df["N"].astype(int).to_numpy(), expit(e2)).astype(float))
+            for m, tr in (("levels", False), ("trend", True)):
+                for w in ("N", "none"):
+                    try:
+                        r = RB.fit_weighted(sim, DL_TERMS, RB.weight_vector(sim, w), trends=tr)
+                    except Exception:
+                        continue
+                    k = "below" if r["hi"] < b else ("above" if r["lo"] >= b else "includes")
+                    res[f"{m}_{w}"][k] += 1
+        out[f"calibration.{p}"] = {"beta_star": b, "tau2": tau2, "nsim": nsim,
+                                   **{k: {kk: vv / nsim for kk, vv in v.items()} for k, v in res.items()}}
+    # A15.4 Spain (development data)
+    e2_, c2_ = load_data(mode, "J01_community")
+    pc, _ = bp(e2_, c2_)
+    pc = pc[(pc["period"] == "dev") & (pc["pair"] == "MRSA")]
+    for lab, sub in (("excl_ES", pc[pc["country"] != "ES"]), ("excl_ES_2016on", pc[~((pc["country"] == "ES") & (pc["year"] >= 2016))])):
+        r = RB.fit_spec(sub, DL_TERMS, "fe_w")
+        out[f"spain.{lab}"] = {**{k: r[k] for k in ("est", "lo", "hi", "G")},
+                               "verdict": "supported" if r["lo"] >= bstar["MRSA"] else ("excluded" if r["hi"] < bstar["MRSA"] else "not determinable")}
+    # A15.1 pandemic variants (held-out outcomes; logged)
+    log_test_access("a15_pandemic_variants", "Amendment A15.1 pandemic comparison windows and weightings", mode)
+    for p in ("MRSA", "3GCREC"):
+        for (x0, x1, y0, y1) in ((2019, 2020, 2019, 2021), (2019, 2021, 2019, 2022), (2019, 2021, 2019, 2023), (2019, 2022, 2019, 2024)):
+            for w in (True, False):
+                r = change_reg(p, x0, x1, y0, y1, w)
+                if r:
+                    lab = f"{x0}_{x1}_{y1}_{'w' if w else 'uw'}"
+                    out[f"pandemic.{p}.{lab}"] = r
+                    rows.append({"block": "A15.1", "pair": p, "weighted": w, "window": lab, **r})
+        for w in ("w", "uw"):
+            pe = out.get(f"pandemic.{p}.2019_2021_2022_{w}")
+            if pe:
+                co = out[f"placebo.{p}.{w}"]["coefs"]
+                out[f"placebo.{p}.{w}"]["share_ge_pandemic"] = float(np.mean(np.array(co) >= pe["est"]))
+    save_run(d, cfg, out, pd.DataFrame(rows), [], t0)
+    print("[a15] done", json.dumps({k: v for k, v in out.items() if not k.startswith("placebo")}, default=float)[:3000], flush=True)
+
+
 EXPERIMENTS = {"assoc": exp_assoc, "scenario": exp_scenario, "sens": exp_sensitivity, "loo": exp_loo,
                "devcv": exp_devcv, "release_test": exp_release_test,
-               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11, "a12": exp_a12, "a13": exp_a13, "a14": exp_a14}
+               "glass": exp_glass, "a1": exp_a1, "a2": exp_a2, "a2b": exp_a2b, "a3": exp_a3, "a4": exp_a4, "a5": exp_a5, "a6": exp_a6, "a7": exp_a7, "a8": exp_a8, "a9": exp_a9, "a10": exp_a10, "a11": exp_a11, "a12": exp_a12, "a13": exp_a13, "a14": exp_a14, "a15": exp_a15}
 
 
 def main():
