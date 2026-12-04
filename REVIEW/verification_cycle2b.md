@@ -18,7 +18,7 @@ Amendment order verified: A10 amendment 38ac1af, code bc0f8ca, results 2e07a79; 
 - R19-7: paired CIs and per-year MAE done (S5, a12 metrics match text); abstract exception and single-origin limitation absent; rolling origins not run.
 - R09-17 / R14-10: abstract grew to 337 words and about 23 numbers (was 311/318); asked for at most 12.
 - R19-16 / R09-20: 15 sentences over 60 words in Methods (206 and 162 words); sentence-length SD 19.8 (was 17.9); no pre-specified versus post hoc box.
-- V2B-1 (new): stale amendment and log counts (see issues.csv).
+- V2B-1 (new): Sec 2.10 log count is now correct (ten, A12 listed, da1355b). Still stale: Sec 2.1 "nine amendments (A1-A9)" without A10-A12; front matter "Supplementary tables: 4" (S1-S5).
 
 ## Closed or accepted (reasons)
 R11-7, R11-15, R11-17, R14-3, R17-10, R19-4, R19-5, R19-11, R19-12, R19-13, R19-17, R19-18, R20-2, R20-3, R20-5, R20-7 to R20-13: fix present and matches results/figures. Limitation accepted: R16-15, R19-9, R19-14, R20-4, R20-6 (WCR not available for binomial GLM; country slopes not estimable; stated). Justified: R19-6, R19-8, R19-10. Human: R19-3, R19-15, R20-14.
