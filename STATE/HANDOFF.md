@@ -21,7 +21,7 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 - Review cycle 1 complete: R00–R13, responses REVIEW/response_*.md, verifier rounds 1, 1b, 1c; tags review-R1..R4.
 
 ## Running (if the worker restarted, re-launch what is missing)
-- Verifier 2b on v7 (REVIEW/verification_cycle2b.md); E.6 scorer v3 (benchmark/our_scores.csv).
+- Cycle 3 batch 1: R22 (editor), R23 (novelty, opus), R24 (stats, opus), R25 (data) on v8. Batch 2 next: R26–R29.
 
 ## Next three actions
 1. Commit verifier 2b + scorer; `python scripts/benchmark_compare.py 3`; fix remaining open items.
