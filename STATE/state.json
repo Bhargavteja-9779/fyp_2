@@ -22,7 +22,7 @@
     "I",
     "J.R00-R13"
   ],
-  "next_action": "Cycle 4 running: R30-R33 (batch 1) then R34-R37 on v10.1 (roster REVIEW/cycle4_roles.md). Then merge, fix (amend before new analyses), respond (REVIEW/response_C4.md), verify. Exit needs two consecutive minor-only cycles.",
+  "next_action": "PAUSED by user (moving to a new account). Resume cycle 4 on manuscript v10.1: R30 done (REVIEW/review_R30.md, issues_R30.csv; fixes pending). R31 (novelty, opus), R32 (statistics, opus), R33 (data, sonnet) were interrupted by the weekly limit: re-launch them fresh with the prompts in REVIEW/cycle4_roles.md roles (brief REVIEW/reviewer_brief.md; outputs REVIEW/review_R3x.md / issues_R3x.csv, round C4). REVIEW/issues_R33.csv is PARTIAL (no review file) - delete it before re-running R33. Then batch 2: R34 competitor, R35 AE (+busy reader), R36 final rejector (opus), R37 integrity. Then merge (scripts/merge_issues.py), fix (amend before new analyses: next is A16), respond in REVIEW/response_C4.md, verify. Exit needs two consecutive minor-only cycles, then Part K.",
   "target_journal": "Frontiers in Public Health (Infectious Diseases: Epidemiology and Prevention)",
   "publisher": "Frontiers Media SA",
   "topic": "Coherence of EU 2030 antimicrobial consumption and resistance targets: lagged asymmetric country-panel models of consumption -> resistant BSI incidence (MRSA, 3GC-R E. coli, CR K. pneumoniae), validated out-of-sample, with target scenarios",

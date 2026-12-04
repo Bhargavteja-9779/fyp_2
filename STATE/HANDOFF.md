@@ -22,12 +22,17 @@ deliver the EU 2030 resistant-BSI targets (MRSA −15%, 3GC-R E. coli −10%, CR
 - Review cycle 1 complete: R00–R13, responses REVIEW/response_*.md, verifier rounds 1, 1b, 1c; tags review-R1..R4.
 
 ## Running (if the worker restarted, re-launch what is missing)
-- Cycle 4 batch 1: R30 (editor), R31 (novelty, opus), R32 (stats, opus), R33 (data) on v10.1. Batch 2 next: R34–R37.
+- NOTHING running. PAUSED by the user on 2026-12-04 (weekly usage limit; user continues from a new account).
+- Cycle 4 state: R30 done (fixes pending). R31, R32, R33 interrupted: re-launch fresh. REVIEW/issues_R33.csv is
+  a partial leftover without review_R33.md — delete it before re-running R33.
 
 ## Next three actions
-1. Commit verifier + scorer; `python scripts/benchmark_compare.py 4`; fix remaining open items.
-2. Cycle 4 with NEW reviewers R30–R37 (roles R0,R2,R3,R5,R7,R10,R11,R12).
-3. Loop until two consecutive minor-only cycles, then Part K.
+1. Re-run cycle-4 batch 1 (R31 novelty/opus, R32 statistics/opus, R33 data/sonnet; roster REVIEW/cycle4_roles.md),
+   then batch 2 (R34 competitor, R35 AE + busy reader, R36 final rejector/opus, R37 integrity).
+2. Fix R30 items (see REVIEW/issues_R30.csv): word count (~8,300, recompute by script), checklist version/"8 entries"
+   in AUTHOR_VERIFICATION_CHECKLIST.md, abstract "protocol-specified" vs post hoc wording, tool sentence in §2.1,
+   scope statement/cover letter (Part K), EUR-Lex URL for ref 5. Then merge, respond (REVIEW/response_C4.md), verify.
+3. Loop until two consecutive minor-only cycles, then Part K (final audit, cover letter, packaging).
 
 ## Pipeline commands
 `bash scripts/launch_dev_runs.sh` (dev runs, resumable) · `python run_all.py --mode full --only a1` (Amendment A1)

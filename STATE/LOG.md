@@ -26,3 +26,5 @@
 - 2026-12-04 cycle 3: R22,R24,R25 (R24/R25: MRSA verdict weighting-dependent). A13 (weights x model) running; A14 done: residual exposure SD 0.062 << 0.223; pandemic 2019-2022 cross-country change coefficients positive (MRSA 1.13, E. coli 1.04) with CIs including beta*. Headline to be reframed in v9: data cannot determine whether the target delivers.
 
 - 2026-12-04 cycle 3 complete (R22–R29; 0 FATAL, many MAJOR). A13–A15 run; v10: conclusion "do not support, cannot reliably exclude"; pandemic inconclusive. Verifier C3 + E.6 v4 running.
+
+- 2026-12-04 PAUSED by user (weekly limit; moving to new account). Cycle 4: R30 done; R31-R33 interrupted (re-run); issues_R33.csv partial. Manuscript v10.1 with claim-level citation fixes committed.
