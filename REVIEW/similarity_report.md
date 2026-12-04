@@ -10,7 +10,7 @@ Threshold: any shared 12-gram is a failure; shared 8-grams are listed for review
 | CARTER2017 | 10.1162/rest_a_00639 | no abstract | 0 | 0 |  |
 | CRAVO2019 | 10.2807/1560-7917.ES.2019.24.20.1800445 | ok | 0 | 0 |  |
 | JEFFREY2020 | 10.12688/wellcomeopenres.16153.1 | no abstract | 0 | 0 |  |
-| JIACRA4 | 10.2903/j.efsa.2024.8589 | ok | 1 | 0 | in bacteria from humans and food producing animals |
+| JIACRA4 | 10.2903/j.efsa.2024.8589 | ok | 0 | 0 |  |
 | KACHALOV2021 | 10.1371/journal.pcbi.1008446 | ok | 0 | 0 |  |
 | LAUPLAND2018 | 10.1016/j.cmi.2017.12.021 | ok | 0 | 0 |  |
 | LAWES2015 | 10.1016/S1473-3099(15)00315-1 | ok | 0 | 0 |  |
@@ -32,7 +32,7 @@ Threshold: any shared 12-gram is a failure; shared 8-grams are listed for review
 | P12 | 10.2807/1560-7917.ES.2026.31.46.2600974 | ok | 4 | 0 | cephalosporin resistant escherichia coli and carbapenem resistant klebsiella; generation cephalosporin resistant escherichia coli and carbapenem resistant; resistant escherichia coli and carbapenem resistant klebsiella pneumoniae; third generation cephalosporin resistant escherichia coli and carbape |
 | P13 | 10.1007/s00210-025-03887-5 | ok | 0 | 0 |  |
 | P14 | 10.2807/1560-7917.ES.2026.31.34.2500976 | ok | 2 | 0 | european surveillance of antimicrobial consumption network esac net; the european surveillance of antimicrobial consumption network esac |
-| P15 | 10.2903/j.efsa.2024.8589 | ok | 1 | 0 | in bacteria from humans and food producing animals |
+| P15 | 10.2903/j.efsa.2024.8589 | ok | 0 | 0 |  |
 | P16 | 10.1371/journal.pmed.1004301 | ok | 2 | 0 | from the european antimicrobial resistance surveillance network ears; the european antimicrobial resistance surveillance network ears net |
 | P17 | 10.1038/s41429-023-00601-6 | ok | 0 | 0 |  |
 | P18 | 10.1371/journal.ppat.1012945 | ok | 0 | 0 |  |
@@ -84,4 +84,4 @@ Threshold: any shared 12-gram is a failure; shared 8-grams are listed for review
 | WATERLOW2025 | 10.1371/journal.pmed.1004579 | ok | 0 | 0 |  |
 | ZHANG2019 | 10.3389/fphar.2019.01145 | ok | 0 | 0 |  |
 
-Total shared 8-grams: 23; references with any 12-gram overlap: 0.
+Total shared 8-grams: 21; references with any 12-gram overlap: 0.
